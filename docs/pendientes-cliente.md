@@ -13,15 +13,31 @@
 | Datos de contacto, dirección, horarios y redes confirmados | Lanzamiento | `src/content/ajustes/sitio.json` | ⏳ |
 | Acceso a Search Console o lista de las URLs con más tráfico | Migración | `public/_redirects` | ⏳ |
 | Revisión del aviso de privacidad | Lanzamiento | `src/content/paginas/` | ⏳ |
+| Cómo se cotiza: ¿formulario al CRM, WhatsApp o ambos? Número de WhatsApp y a quién llega cada sucursal | Diseño | `src/content/ajustes/sitio.json` | ⏳ |
+| ¿Cada diseño necesita página propia o basta con la cuadrícula con ampliación? | Catálogo | decisión `0004-modelo-del-catalogo.md` | ⏳ |
+| Qué catálogos de proveedores se publican completos (hoy hay 226 diseños; podrían ser hasta ~2,000) | Catálogo | `docs/catalogo-actual.md` | ⏳ |
+| Permiso para usar las imágenes de fabricantes (muestras y ambientes) y los renders de Brucco | Catálogo | `src/assets/imagenes/` | ⏳ |
+| Material de **Brucco** (diseños y renders) y de **lambrín acústico** y **cuarzo**: hoy no están en el sitio | Catálogo | `src/content/` | ⏳ |
+| Paleta oficial: el sitio actual usa `#00325F`, `#00A2E3` y `#3BBD00` (tema de Elementor). Confirmar si son los oficiales | Dirección visual | `src/styles/global.css` | ⏳ |
 
 ## Contenido y marca
 
 | Pendiente | Dónde se carga | Estado |
 |---|---|---|
-| | | |
+| Competidores y cliente ideal (carpintero, fabricante, despacho, público general) | `docs/brief.md` | ⏳ |
+| Si **Madelam** también es marca propia (como Mademel) | `docs/brief.md` | ⏳ |
+| Vigencia y condiciones de "Envíos a todo México" | `docs/brief.md` | ⏳ |
+| Horarios de cada sucursal y número de WhatsApp | `src/content/ajustes/sitio.json` | ⏳ |
+| Fotos de ambientes ("La inspiración que necesitas" está vacía hoy) | `src/assets/imagenes/ambientes/` | ⏳ |
+| Lista oficial de marcas que manejan, con logos en vector | `src/assets/imagenes/marcas/` | ⏳ |
+| Fichas técnicas en PDF por línea (el sitio actual tiene "Descargar ficha técnica") | `public/documentos/` | ⏳ |
+| Razón social y datos fiscales para el pie y los avisos legales | `src/content/ajustes/sitio.json` | ⏳ |
 
 ## Ya recibido
 
 | Dato | Dónde está |
 |---|---|
-| | |
+| Estructura del menú autorizada por el cliente (vía Manolo, 2026-12-09) | `docs/marca/estructura-menu-autorizada.png` ✅ |
+| Contacto, sucursales, servicios y textos del sitio actual | `docs/referencia-sitio-actual.md` ✅ |
+| Catálogo del sitio actual: 74 productos, 226 diseños, imágenes y URLs | `docs/sitio-anterior/` ✅ |
+| Logo en PNG (sitio actual) | `docs/marca/logo-sitio-anterior.png` ✅ |

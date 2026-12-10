@@ -11,7 +11,7 @@
 | Giro | Comercializadora de tableros, maderas y herrajes para la fabricación de muebles |
 | Ubicación | Torreón, Coahuila |
 | Descripción | Comercializadora de tableros, maderas, herrajes y complementos para la fabricación de muebles y espacios, con servicios de corte, enchapado y maquinado CNC. |
-| Dominio | grupomadeira.com |
+| Dominio | grupomadeira.com (sitio anterior en WordPress + WooCommerce, mismo dominio) |
 | Repositorio | Enzo-Marketing-LLC/grupo-madeira |
 | Agencia | ENZO Marketing |
 | Responsable de la cuenta | Luis Alan |
@@ -19,6 +19,27 @@
 | Tipo de proyecto | astro-cms (creado con enzo-start el 2026-12-10) |
 
 Más contexto del negocio: `docs/brief.md`. Contactos y accesos: `docs/responsables.md` y `docs/accesos.md`.
+
+## Fuentes de contenido (fuente de verdad)
+
+Antes de redactar o cambiar textos, consulta estos archivos. Son la **única** fuente para datos del negocio:
+
+| Archivo | Úsalo para |
+|---|---|
+| `docs/brief.md` | Negocio, objetivos, menú autorizado, catálogo y lo que está **[POR CONFIRMAR]** |
+| `docs/marca/estructura-menu-autorizada.png` | Estructura del menú **autorizada por el cliente** (manda sobre las categorías del sitio anterior) |
+| `docs/referencia-sitio-actual.md` | Textos del sitio anterior, sucursales y teléfonos, servicios con sus datos técnicos |
+| `docs/catalogo-actual.md` | Tamaño del catálogo, líneas y diseños, diferencias con el menú autorizado |
+| `docs/sitio-anterior/*.json` | Datos para importar: productos, diseños (con imagen), categorías |
+| `docs/sitio-anterior/urls-*.txt` | URLs del sitio anterior que necesitan 301 |
+| `docs/sitio-anterior/*.jpg` | Capturas del sitio anterior (referencia de lo que hay, no de cómo debe verse) |
+| `docs/decisiones/0004-modelo-del-catalogo.md` | Modelo propuesto: marcas, tipos, líneas y diseños |
+
+Reglas:
+
+- **Fidelidad:** no inventes cifras, marcas, medidas, sucursales ni datos legales. Lo marcado [POR CONFIRMAR] no se publica como dato firme; si falta algo, deja el marcador y agrégalo a `docs/pendientes-cliente.md`.
+- No se publican precios (como en el sitio anterior) salvo que el cliente lo pida.
+- El catálogo **no se programa** hasta aceptar la decisión 0004 (cambia las colecciones de la plantilla).
 
 ## Marca
 
@@ -133,10 +154,11 @@ docs/                   brief, guía de diseño, pendientes del cliente, mapa de
 
 ## Por completar
 
-- [ ] Brief del negocio en `docs/brief.md`, con referencias visuales
+- [ ] Brief del negocio en `docs/brief.md`: primera versión lista (2026-12-10); faltan referencias visuales y los [POR CONFIRMAR]
 - [ ] Dirección visual aceptada (`docs/decisiones/0002-direccion-visual.md`)
 - [ ] Pendientes del cliente al día (`docs/pendientes-cliente.md`)
-- [ ] Datos reales de contacto, dirección y redes en `src/content/ajustes/sitio.json`
+- [ ] Modelo del catálogo aceptado (`docs/decisiones/0004-modelo-del-catalogo.md`) e importación del catálogo actual
+- [ ] Datos de contacto en `src/content/ajustes/sitio.json`: matriz y redes cargadas del sitio anterior; faltan WhatsApp, horario y sucursales
 - [ ] Logo real (ver `src/components/Logo.astro`) y fotos reales (reemplazar marcadores grises)
 - [ ] Texto de `aviso-de-privacidad` revisado por el cliente
 - [ ] IDs de GTM / GA4 / Meta Pixel
