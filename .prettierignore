@@ -1,0 +1,9 @@
+dist/
+.astro/
+.wrangler/
+.lighthouseci/
+package-lock.json
+# El contenido lo escribe el panel (Keystatic) con su propio formato.
+src/content/
+# Documentos en Markdown: se editan a mano (Prettier realinearía todas las tablas).
+*.md

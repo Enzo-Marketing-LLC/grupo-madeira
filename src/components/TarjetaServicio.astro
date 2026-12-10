@@ -1,0 +1,31 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import Icono from './Icono.astro';
+interface Props {
+  servicio: CollectionEntry<'servicios'>;
+}
+const { servicio } = Astro.props;
+const { titulo, resumen, imagen } = servicio.data;
+---
+
+<article class="group flex flex-col overflow-hidden rounded-2xl border border-borde bg-white transition hover:-translate-y-1 hover:shadow-lg">
+  {imagen && <Image src={imagen} alt="" width={600} height={400} class="aspect-[3/2] w-full object-cover" />}
+  <div class="flex flex-1 flex-col p-6">
+    <h3 class="text-xl">
+      <a href={`/servicios/${servicio.id}`} class="after:absolute after:inset-0">
+        {titulo}
+      </a>
+    </h3>
+    <p class="mt-2 flex-1 text-suave">{resumen}</p>
+    <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-marca-oscuro">
+      Ver más <Icono nombre="flecha" clase="size-4 transition group-hover:translate-x-1" />
+    </span>
+  </div>
+</article>
+
+<style>
+  article {
+    position: relative;
+  }
+</style>

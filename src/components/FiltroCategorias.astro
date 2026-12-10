@@ -1,0 +1,34 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props {
+  categorias: CollectionEntry<'categorias'>[];
+  actual?: string;
+}
+const { categorias, actual } = Astro.props;
+const clase = (activa: boolean) =>
+  [
+    'rounded-full border px-4 py-2 text-sm font-medium transition',
+    activa ? 'border-marca-oscuro bg-marca-oscuro text-white' : 'border-borde bg-white hover:border-marca',
+  ].join(' ');
+---
+
+<nav aria-label="Categorías" class="mb-10">
+  <ul class="flex flex-wrap gap-2">
+    <li>
+      <a href="/productos" class={clase(!actual)} aria-current={!actual ? 'page' : undefined}>
+        Todos
+      </a>
+    </li>
+    {categorias.map((c) => (
+      <li>
+        <a
+          href={`/productos/categoria/${c.id}`}
+          class={clase(actual === c.id)}
+          aria-current={actual === c.id ? 'page' : undefined}
+        >
+          {c.data.nombre}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

@@ -1,0 +1,159 @@
+---
+// Formulario de contacto → /api/lead (servidor) → ENZO CRM.
+// Uso: <FormularioContacto form="contacto" />  ·  <FormularioContacto form="servicio-x" campaign="promo-verano" />
+// - `form` identifica el formulario en el CRM (obligatorio, único por ubicación).
+// - `campaign` es opcional; si no se pasa, se usa la campaña por defecto de sitio.json.
+// - Los utm_*, gclid y fbclid se agregan solos (ver src/scripts/atribucion.ts).
+// - Funciona sin JavaScript (envío normal del formulario y redirección a /gracias).
+import { obtenerSitio } from '@/lib/sitio';
+
+interface Props {
+  form: string;
+  campaign?: string;
+  titulo?: string;
+  textoBoton?: string;
+  mensajePorDefecto?: string;
+  redireccion?: string;
+}
+const sitio = await obtenerSitio();
+const {
+  form,
+  campaign = sitio.crm.campania,
+  titulo,
+  textoBoton = 'Enviar',
+  mensajePorDefecto = '',
+  redireccion = '/gracias',
+} = Astro.props;
+const uid = `f-${form}`;
+const estiloCampo =
+  'mt-1 block w-full rounded-xl border border-borde bg-white px-4 py-3 text-base outline-none transition focus:border-marca focus:ring-2 focus:ring-marca/30';
+---
+
+<form
+  action="/api/lead"
+  method="post"
+  class="formulario-lead rounded-2xl border border-borde bg-white p-6 shadow-sm sm:p-8"
+  data-redireccion={redireccion}
+  novalidate
+>
+  {titulo && <h2 class="mb-6 text-2xl">{titulo}</h2>}
+  <input type="hidden" name="form" value={form} />
+  <input type="hidden" name="campaign" value={campaign} />
+  <input type="hidden" name="redireccion" value={redireccion} />
+
+  <!-- Trampa para bots: los humanos no ven este campo. -->
+  <div class="absolute -left-[9999px]" aria-hidden="true">
+    <label>
+      No llenar <input type="text" name="sitio_web" tabindex="-1" autocomplete="off" />
+    </label>
+  </div>
+
+  <div class="grid gap-4 sm:grid-cols-2">
+    <label class="block sm:col-span-2">
+      <span class="text-sm font-semibold">Nombre *</span>
+      <input name="name" required minlength="2" autocomplete="name" class={estiloCampo} id={`${uid}-name`} />
+    </label>
+    <label class="block">
+      <span class="text-sm font-semibold">Teléfono / WhatsApp</span>
+      <input
+        name="phone"
+        type="tel"
+        inputmode="tel"
+        autocomplete="tel"
+        placeholder="10 dígitos"
+        class={estiloCampo}
+      />
+    </label>
+    <label class="block">
+      <span class="text-sm font-semibold">Correo</span>
+      <input name="email" type="email" autocomplete="email" class={estiloCampo} />
+    </label>
+    <label class="block sm:col-span-2">
+      <span class="text-sm font-semibold">Mensaje</span>
+      <textarea name="message" rows="4" class={estiloCampo}>{mensajePorDefecto}</textarea>
+    </label>
+  </div>
+
+  <label class="mt-4 flex items-start gap-3 text-sm text-suave">
+    <input type="checkbox" name="acepta_privacidad" required class="mt-1 size-4 accent-marca" />
+    <span>
+      Acepto el{' '}
+      <a href="/aviso-de-privacidad" class="underline" target="_blank">
+        aviso de privacidad
+      </a>
+      .
+    </span>
+  </label>
+
+  <p class="estado mt-4 hidden rounded-xl px-4 py-3 text-sm" role="alert"></p>
+
+  <button type="submit" class="boton mt-6 w-full sm:w-auto">
+    {textoBoton}
+  </button>
+</form>
+
+<script>
+  import { leerAtribucion } from '@/scripts/atribucion';
+
+  type Respuesta = { ok: boolean; errores?: string[]; prueba?: boolean };
+
+  document.querySelectorAll<HTMLFormElement>('form.formulario-lead').forEach((formulario) => {
+    const estado = formulario.querySelector<HTMLParagraphElement>('.estado')!;
+    const boton = formulario.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const textoOriginal = boton.textContent;
+
+    const mostrar = (mensaje: string, tipo: 'error' | 'ok') => {
+      estado.textContent = mensaje;
+      estado.classList.remove('hidden', 'bg-red-50', 'text-red-800', 'bg-green-50', 'text-green-800');
+      estado.classList.add(
+        ...(tipo === 'error' ? ['bg-red-50', 'text-red-800'] : ['bg-green-50', 'text-green-800']),
+      );
+    };
+
+    formulario.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const datos = Object.fromEntries(new FormData(formulario)) as Record<string, string>;
+
+      // Validación rápida en el navegador (el servidor vuelve a validar).
+      if (!datos.name || datos.name.trim().length < 2) return mostrar('Escribe tu nombre.', 'error');
+      if (!datos.phone && !datos.email)
+        return mostrar('Déjanos un teléfono o un correo para contactarte.', 'error');
+      if (!datos.acepta_privacidad) return mostrar('Debes aceptar el aviso de privacidad.', 'error');
+
+      boton.disabled = true;
+      boton.textContent = 'Enviando…';
+      try {
+        const respuesta = await fetch('/api/lead', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ ...datos, ...leerAtribucion() }),
+        });
+        const resultado = (await respuesta.json()) as Respuesta;
+        if (!resultado.ok) throw new Error(resultado.errores?.join(' ') || 'No pudimos enviar tu mensaje.');
+
+        const w = window as unknown as { dataLayer?: unknown[]; fbq?: (...a: unknown[]) => void };
+        w.dataLayer?.push({ event: 'generate_lead', form: datos.form, campaign: datos.campaign });
+        w.fbq?.('track', 'Lead');
+
+        formulario.reset();
+        const destino = formulario.dataset.redireccion;
+        if (destino) {
+          // Pequeña espera para que las etiquetas de analítica alcancen a enviar el evento.
+          setTimeout(() => (window.location.href = destino), 300);
+        } else {
+          mostrar('¡Gracias! Recibimos tu mensaje y te contactaremos pronto.', 'ok');
+        }
+      } catch (error) {
+        mostrar(
+          error instanceof Error && error.message
+            ? error.message
+            : 'Ocurrió un error. Intenta de nuevo o escríbenos por WhatsApp.',
+          'error',
+        );
+      } finally {
+        boton.disabled = false;
+        boton.textContent = textoOriginal;
+      }
+    });
+  });
+</script>

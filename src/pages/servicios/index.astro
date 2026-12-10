@@ -1,0 +1,34 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import Portada from '@/components/Portada.astro';
+import Seccion from '@/components/Seccion.astro';
+import Migas from '@/components/Migas.astro';
+import TarjetaServicio from '@/components/TarjetaServicio.astro';
+import LlamadoAccion from '@/components/LlamadoAccion.astro';
+import { obtenerSitio } from '@/lib/sitio';
+
+const sitio = await obtenerSitio();
+const servicios = (await getCollection('servicios')).sort((a, b) => a.data.orden - b.data.orden);
+---
+
+<Base
+  titulo="Servicios"
+  descripcion={`Servicios de ${sitio.nombre} en ${sitio.direccion.ciudad}, ${sitio.direccion.estado}.`}
+>
+  <Portada titulo="Servicios" subtitulo={sitio.descripcion} compacta />
+  <Migas items={[{ texto: 'Servicios' }]} />
+  <Seccion>
+    <h2 class="sr-only">Lista de servicios</h2>
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {servicios.map((s) => (
+        <TarjetaServicio servicio={s} />
+      ))}
+    </div>
+  </Seccion>
+  <LlamadoAccion
+    titulo="¿Tienes dudas sobre algún servicio?"
+    texto="Cuéntanos qué necesitas y te asesoramos sin compromiso."
+    form="servicios"
+  />
+</Base>

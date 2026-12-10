@@ -1,0 +1,143 @@
+# Grupo Madeira · contexto para Claude Code
+
+> Este archivo es el contexto que lee Claude Code al iniciar cada sesión en este repositorio.
+> Mantenlo al día: si una decisión cambia, actualízalo en el mismo PR.
+
+## Cliente
+
+| | |
+|---|---|
+| Cliente | Grupo Madeira |
+| Giro | Comercializadora de tableros, maderas y herrajes para la fabricación de muebles |
+| Ubicación | Torreón, Coahuila |
+| Descripción | Comercializadora de tableros, maderas, herrajes y complementos para la fabricación de muebles y espacios, con servicios de corte, enchapado y maquinado CNC. |
+| Dominio | grupomadeira.com |
+| Repositorio | Enzo-Marketing-LLC/grupo-madeira |
+| Agencia | ENZO Marketing |
+| Responsable de la cuenta | Luis Alan |
+| Responsable de desarrollo | Josué (revisa y aprueba todos los PR) |
+| Tipo de proyecto | astro-cms (creado con enzo-start el 2026-12-10) |
+
+Más contexto del negocio: `docs/brief.md`. Contactos y accesos: `docs/responsables.md` y `docs/accesos.md`.
+
+## Marca
+
+- Color primario: `#00325f` · color secundario: `#00a2e3`
+- Los colores y la tipografía se definen SOLO en `src/styles/global.css` (bloque `@theme`). Usa las clases `bg-marca`, `text-marca-oscuro`, `bg-marca-claro`, `text-tinta`, `text-suave`, `bg-fondo-alt`, `border-borde`. No pongas colores hex sueltos en los componentes.
+- Tono de voz: español de México, cercano y profesional, de "tú" (ajustar según `docs/brief.md`).
+
+## Diseño (sin cara de plantilla de IA)
+
+- Lee `docs/diseno.md` antes de crear o cambiar cualquier pantalla. Tiene los **patrones prohibidos** (degradados de relleno, antetítulos en mayúsculas en cada sección, filas de cifras, tarjetas de 3 columnas con ícono, bloques "01 · 02 · 03" repetidos, testimonios o cifras inventadas…) y las reglas de texto.
+- **No se diseña ninguna página** mientras `docs/decisiones/0002-direccion-visual.md` no esté aceptada. Para proponerla: `/direccion-visual`.
+- Datos, fotos y textos salen solo del cliente (`docs/brief.md`, `docs/`). Lo que falte va a `docs/pendientes-cliente.md`; en el sitio queda un marcador honesto, nunca un dato inventado.
+- Antes de abrir un PR con cambios visuales: `npm run build && npm run capturas` y `/revisar-diseno`. Pon las capturas principales en la descripción del PR.
+
+## Reglas de trabajo (metodología IA first de ENZO)
+
+1. Todo cambio empieza en un **issue** y se hace en una **rama** (`claude/…`, `feat/…`, `fix/…`), nunca directo en `main`.
+2. Cada rama termina en un **pull request** con vista previa. **Josué revisa y aprueba**: no se hace merge sin revisión humana.
+3. **Secretos**: nunca en el repo ni en el chat. Van en Cloudflare (Variables and secrets) o en GitHub (Secrets). Si necesitas uno, pídelo y explica dónde cargarlo.
+4. **Nunca** uses credenciales ni bases de datos de producción en una sesión de IA. Para probar, usa claves de prueba o el modo prueba.
+5. Antes de abrir el PR corre los comandos de verificación (abajo) y explica en la descripción qué cambió y cómo probarlo.
+6. Si una tarea implica una decisión de arquitectura, regístrala en `docs/decisiones/` (copia la plantilla).
+
+## Stack
+
+- [Astro](https://docs.astro.build) 7 (sitio estático; solo `/api/*` corre en servidor) + TypeScript
+- Tailwind CSS 4 (configuración en CSS, sin `tailwind.config`)
+- [Keystatic](https://keystatic.com/docs) como panel de edición (`/keystatic`); el contenido vive en el repo como Markdown/JSON
+- Cloudflare Workers (archivos estáticos + Worker) con `@astrojs/cloudflare`; vista previa por PR con Workers Builds
+- Formularios → `/api/lead` → ENZO CRM (API de intake, header `X-Api-Key`)
+- Analítica GTM / GA4 / Meta Pixel con aviso de consentimiento (Consent Mode v2)
+
+## Comandos
+
+```bash
+npm install          # instalar dependencias (Node 22)
+npm run dev          # sitio en http://localhost:4321 simulando Cloudflare (incluye /api/lead)
+npm run panel        # sitio + panel de edición en http://localhost:4321/keystatic (corre en Node)
+npm run check        # verificación de tipos y contenido
+npm run build        # build de producción (dist/)
+npm run enlaces      # revisa enlaces internos rotos (después de build)
+npm run lighthouse   # Lighthouse local (después de build)
+npm run capturas     # capturas en 390 y 1440 px en capturas/ (después de build; requiere Playwright)
+npm run format       # formatear con Prettier
+```
+
+Verificación mínima antes de un PR: `npm run check && npm run build && npm run enlaces`.
+
+## Estructura
+
+```
+src/
+  content/              contenido (Markdown y JSON). Esquemas en src/content.config.ts
+    ajustes/sitio.json  datos del negocio: teléfono, WhatsApp, dirección, redes, IDs de analítica, campaña CRM
+    ajustes/inicio.json textos de la página de inicio
+    servicios/*.md      un archivo por servicio
+    paginas/*.md        páginas sueltas (nosotros, aviso de privacidad…) → /<slug>
+    productos/*.md      catálogo → /productos/<slug>
+    categorias/*.json   categorías del catálogo → /productos/categoria/<slug>
+  assets/imagenes/      imágenes (Astro las optimiza en el build)
+  components/           componentes reutilizables (en español: Portada, Seccion, FormularioContacto…)
+  layouts/Base.astro    layout de todas las páginas (SEO, analítica, encabezado, pie)
+  pages/                rutas. pages/api/lead.ts = envío de formularios al CRM
+  lib/                  utilidades (sitio.ts, crm.ts, catalogo.ts)
+  config/navegacion.ts  menús
+  styles/global.css     marca (colores, tipografía) y estilos base
+public/_redirects       redirecciones 301 (migración desde WordPress)
+public/_headers         encabezados HTTP
+keystatic.config.ts     campos del panel; DEBE coincidir con src/content.config.ts
+docs/                   brief, guía de diseño, pendientes del cliente, mapa del sitio, decisiones
+```
+
+## Convenciones
+
+- Código, componentes y textos en **español**. Nombres de archivo en minúsculas con guiones.
+- Contenido nuevo = archivo nuevo en `src/content/…` (no se hardcodean textos de negocio en componentes).
+- Imágenes en `src/assets/imagenes/<sección>/` y siempre con `<Image>` de `astro:assets` (nunca `<img>` con archivos locales). Texto alternativo descriptivo.
+- Cada página nueva usa `Base.astro` con `titulo` y `descripcion` únicos. Un solo `<h1>` por página.
+- Formularios: usa `<FormularioContacto form="identificador-unico" />`. El `form` identifica la ubicación en el CRM (ej. `contacto`, `servicio-<slug>`, `landing-promo-x`). Para campañas, pasa `campaign="nombre-campaña"`.
+- Al agregar o mover páginas, actualiza `docs/mapa-del-sitio.md` y, si cambian URLs públicas, agrega la 301 en `public/_redirects`.
+- Accesibilidad: contraste suficiente, `label` en todos los campos, foco visible. Lighthouse en CI exige ≥ 90 en SEO, accesibilidad y buenas prácticas.
+
+## Formularios y CRM
+
+- El navegador envía a `/api/lead` (mismo dominio). El servidor agrega `X-Api-Key` y reenvía al CRM. La clave **nunca** llega al navegador.
+- Campos enviados al CRM: `name, phone, email, campaign, form, message, utm_source, utm_medium, utm_campaign, utm_content, utm_term, gclid, fbclid`.
+- `utm_*`, `gclid` y `fbclid` se capturan de la URL de llegada y se guardan durante la visita (`src/scripts/atribucion.ts`).
+- Variables: `CRM_API_KEY` (secreto) y `CRM_INTAKE_URL`. Sin ellas, `/api/lead` trabaja en **modo prueba** (registra y no envía). En local van en `.dev.vars` (o `.env` con `npm run panel`); ver `.dev.vars.example`.
+- Al enviar con éxito se dispara `generate_lead` en `dataLayer` (y `Lead` en Meta Pixel) y se redirige a `/gracias` (conversión).
+
+## Analítica y consentimiento
+
+- IDs en `src/content/ajustes/sitio.json` → `analitica` (`gtmId`, `ga4Id`, `metaPixelId`). Vacíos = no se carga nada y no aparece el aviso.
+- Nada se carga hasta que el visitante acepta el aviso (Consent Mode v2 en "denied" por defecto). No agregues scripts de terceros fuera de `src/components/Analitica.astro`.
+- Eventos ya instrumentados: `generate_lead`, `clic_whatsapp`, `clic_telefono`, `clic_correo`.
+
+## SEO
+
+- `<title>` = `titulo | Grupo Madeira`, salvo que el contenido tenga `seo.titulo` (se usa tal cual; así conservamos los títulos de WordPress).
+- `seo.descripcion` → meta descripción; si está vacía, se usa el resumen.
+- Sitemap automático (`/sitemap-index.xml`), `robots.txt`, canonical, Open Graph y JSON-LD (LocalBusiness, Service, Product, BreadcrumbList, FAQPage).
+
+## Qué NO tocar sin consultar a Josué o Luis Alan
+
+- `src/pages/api/lead.ts` y `src/lib/crm.ts` (integración con el CRM: afecta los leads del cliente).
+- `src/components/Analitica.astro` y `AvisoConsentimiento.astro` (cumplimiento de privacidad).
+- `public/_redirects` existentes (rompen SEO si se borran).
+- `wrangler.jsonc`, `astro.config.mjs` y `.github/workflows/` (infraestructura).
+- Nombres de campos en `keystatic.config.ts` / `src/content.config.ts` (renombrar rompe el contenido existente).
+- `docs/accesos.md` y `docs/responsables.md` (los actualiza ENZO).
+- Cualquier cosa que requiera credenciales, pagos, DNS o datos de producción.
+
+## Por completar
+
+- [ ] Brief del negocio en `docs/brief.md`, con referencias visuales
+- [ ] Dirección visual aceptada (`docs/decisiones/0002-direccion-visual.md`)
+- [ ] Pendientes del cliente al día (`docs/pendientes-cliente.md`)
+- [ ] Datos reales de contacto, dirección y redes en `src/content/ajustes/sitio.json`
+- [ ] Logo real (ver `src/components/Logo.astro`) y fotos reales (reemplazar marcadores grises)
+- [ ] Texto de `aviso-de-privacidad` revisado por el cliente
+- [ ] IDs de GTM / GA4 / Meta Pixel
+- [ ] Secretos `CRM_API_KEY` y `CRM_INTAKE_URL` en Cloudflare

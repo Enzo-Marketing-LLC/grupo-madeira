@@ -1,0 +1,31 @@
+---
+interface Props {
+  titulo?: string;
+  subtitulo?: string;
+  fondo?: 'blanco' | 'alterno' | 'marca';
+  id?: string;
+  centrado?: boolean;
+}
+const { titulo, subtitulo, fondo = 'blanco', id, centrado = true } = Astro.props;
+---
+
+<section
+  id={id}
+  class:list={[
+    'py-16 sm:py-20',
+    fondo === 'alterno' && 'bg-fondo-alt',
+    fondo === 'marca' && 'bg-marca-oscuro text-white',
+  ]}
+>
+  <div class="contenedor">
+    {(titulo || subtitulo) && (
+      <div class:list={['mb-10 max-w-2xl', centrado && 'mx-auto text-center']}>
+        {titulo && <h2 class="text-3xl sm:text-4xl">{titulo}</h2>}
+        {subtitulo && (
+          <p class:list={['mt-3 text-lg', fondo === 'marca' ? 'text-white/85' : 'text-suave']}>{subtitulo}</p>
+        )}
+      </div>
+    )}
+    <slot />
+  </div>
+</section>

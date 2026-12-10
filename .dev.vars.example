@@ -1,0 +1,5 @@
+# Copia este archivo a .dev.vars para probar el formulario en local.
+# .dev.vars está en .gitignore. Usa SOLO claves de prueba, nunca la de producción.
+# Si CRM_API_KEY está vacía, /api/lead funciona en "modo prueba" (registra el lead en consola y no lo envía).
+CRM_API_KEY=
+CRM_INTAKE_URL=

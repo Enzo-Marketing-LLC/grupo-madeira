@@ -1,0 +1,68 @@
+---
+import Logo from './Logo.astro';
+import Icono from './Icono.astro';
+import { menuPrincipal } from '@/config/navegacion';
+
+interface Props {
+  nombre: string;
+}
+const { nombre } = Astro.props;
+const actual = Astro.url.pathname.replace(/\/$/, '') || '/';
+const activo = (href: string) => (href === '/' ? actual === '/' : actual.startsWith(href));
+---
+
+<header class="sticky top-0 z-40 border-b border-borde bg-white/90 backdrop-blur">
+  <div class="contenedor flex h-16 items-center justify-between gap-4">
+    <a href="/" title="Ir al inicio">
+      <Logo nombre={nombre} />
+    </a>
+
+    <nav aria-label="Principal" class="hidden md:block">
+      <ul class="flex items-center gap-1">
+        {menuPrincipal.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              aria-current={activo(item.href) ? 'page' : undefined}
+              class:list={[
+                'rounded-full px-4 py-2 text-sm font-medium transition hover:bg-fondo-alt',
+                activo(item.href) && 'text-marca-oscuro',
+              ]}
+            >
+              {item.texto}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <a href="/contacto" class="boton hidden px-5 py-2 text-sm md:inline-flex">
+      Contáctanos
+    </a>
+
+    <!-- Menú móvil sin JavaScript -->
+    <details class="group relative md:hidden">
+      <summary
+        class="list-none rounded-full p-2 hover:bg-fondo-alt [&::-webkit-details-marker]:hidden"
+        aria-label="Abrir menú"
+      >
+        <Icono nombre="menu" clase="size-6 group-open:hidden" />
+        <Icono nombre="cerrar" clase="hidden size-6 group-open:block" />
+      </summary>
+      <nav
+        aria-label="Móvil"
+        class="absolute right-0 mt-2 w-60 rounded-2xl border border-borde bg-white p-2 shadow-xl"
+      >
+        <ul>
+          {menuPrincipal.map((item) => (
+            <li>
+              <a href={item.href} class="block rounded-xl px-4 py-3 font-medium hover:bg-fondo-alt">
+                {item.texto}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>

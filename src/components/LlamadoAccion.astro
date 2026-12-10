@@ -1,0 +1,22 @@
+---
+// Bloque final de llamada a la acción con formulario.
+import FormularioContacto from './FormularioContacto.astro';
+interface Props {
+  titulo: string;
+  texto: string;
+  form: string;
+  campaign?: string;
+}
+const { titulo, texto, form, campaign } = Astro.props;
+---
+
+<section class="bg-fondo-alt py-16 sm:py-20" id="contacto">
+  <div class="contenedor grid items-center gap-10 lg:grid-cols-2">
+    <div>
+      <h2 class="text-3xl sm:text-4xl">{titulo}</h2>
+      <p class="mt-4 text-lg text-suave">{texto}</p>
+      <slot />
+    </div>
+    <FormularioContacto form={form} campaign={campaign} />
+  </div>
+</section>

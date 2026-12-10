@@ -1,0 +1,12 @@
+// Configuración del Worker en Cloudflare para Grupo Madeira.
+// El adaptador @astrojs/cloudflare completa `main` y `assets` automáticamente.
+// Los secretos (CRM_API_KEY, etc.) NO van aquí: se cargan en Cloudflare → Settings → Variables and secrets.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "grupo-madeira",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  // Conserva las variables y secretos cargados en el panel de Cloudflare al publicar.
+  "keep_vars": true,
+}

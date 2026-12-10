@@ -1,0 +1,19 @@
+---
+import Icono from './Icono.astro';
+interface Props {
+  items: { titulo: string; texto: string }[];
+}
+const { items } = Astro.props;
+---
+
+<ul class="grid gap-6 md:grid-cols-3">
+  {items.map((b) => (
+    <li class="rounded-2xl border border-borde bg-white p-6">
+      <span class="grid size-11 place-items-center rounded-xl bg-marca-claro text-marca-oscuro">
+        <Icono nombre="check" />
+      </span>
+      <h3 class="mt-4 text-lg">{b.titulo}</h3>
+      <p class="mt-2 text-suave">{b.texto}</p>
+    </li>
+  ))}
+</ul>

@@ -1,0 +1,107 @@
+---
+import Logo from './Logo.astro';
+import Icono from './Icono.astro';
+import { menuPrincipal, menuLegal } from '@/config/navegacion';
+import { type Sitio, formatoTelefono, direccionEnTexto } from '@/lib/sitio';
+
+interface Props {
+  sitio: Sitio;
+  analiticaActiva: boolean;
+}
+const { sitio, analiticaActiva } = Astro.props;
+const redes = Object.entries(sitio.redes).filter(([, url]) => url);
+const etiquetasRedes: Record<string, string> = {
+  facebook: 'Facebook',
+  instagram: 'Instagram',
+  tiktok: 'TikTok',
+  linkedin: 'LinkedIn',
+  youtube: 'YouTube',
+};
+const anio = new Date().getFullYear();
+---
+
+<footer class="mt-24 bg-tinta text-white/80">
+  <div class="contenedor grid gap-10 py-14 md:grid-cols-3">
+    <div>
+      <Logo nombre={sitio.nombre} claro />
+      <p class="mt-4 max-w-xs text-sm leading-relaxed">{sitio.descripcion}</p>
+    </div>
+    <nav aria-label="Pie de página">
+      <h2 class="text-sm font-semibold uppercase tracking-wider text-white">Navegación</h2>
+      <ul class="mt-4 space-y-2 text-sm">
+        {menuPrincipal.map((item) => (
+          <li>
+            <a href={item.href} class="hover:text-white">
+              {item.texto}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <div>
+      <h2 class="text-sm font-semibold uppercase tracking-wider text-white">Contacto</h2>
+      <ul class="mt-4 space-y-3 text-sm">
+        {sitio.telefono && (
+          <li class="flex items-center gap-2">
+            <Icono nombre="telefono" clase="size-4" />
+            <a href={`tel:+52${sitio.telefono}`} class="hover:text-white">
+              {formatoTelefono(sitio.telefono)}
+            </a>
+          </li>
+        )}
+        {sitio.email && (
+          <li class="flex items-center gap-2">
+            <Icono nombre="correo" clase="size-4" />
+            <a href={`mailto:${sitio.email}`} class="hover:text-white">
+              {sitio.email}
+            </a>
+          </li>
+        )}
+        <li class="flex items-start gap-2">
+          <Icono nombre="ubicacion" clase="mt-0.5 size-4 shrink-0" />
+          {direccionEnTexto(sitio)}
+        </li>
+        {sitio.horario && (
+          <li class="flex items-center gap-2">
+            <Icono nombre="reloj" clase="size-4" />
+            {sitio.horario}
+          </li>
+        )}
+      </ul>
+      {redes.length > 0 && (
+        <ul class="mt-5 flex flex-wrap gap-3 text-sm">
+          {redes.map(([red, url]) => (
+            <li>
+              <a href={url} rel="noopener" target="_blank" class="font-semibold hover:text-white">
+                {etiquetasRedes[red] ?? red}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <div class="contenedor flex flex-col gap-3 py-6 text-xs sm:flex-row sm:items-center sm:justify-between">
+      <p>
+        © {anio} {sitio.nombre}. Todos los derechos reservados.
+      </p>
+      <ul class="flex flex-wrap gap-4">
+        {menuLegal.map((item) => (
+          <li>
+            <a href={item.href} class="hover:text-white">
+              {item.texto}
+            </a>
+          </li>
+        ))}
+        {analiticaActiva && (
+          <li>
+            <button type="button" data-abrir-consentimiento class="hover:text-white">
+              Preferencias de cookies
+            </button>
+          </li>
+        )}
+      </ul>
+    </div>
+  </div>
+</footer>

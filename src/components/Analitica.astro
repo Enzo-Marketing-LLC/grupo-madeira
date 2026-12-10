@@ -1,0 +1,81 @@
+---
+// Analítica con consentimiento (Google Consent Mode v2, modo básico).
+// - Por defecto todo está DENEGADO y no se carga ninguna etiqueta.
+// - Solo si el visitante acepta en el aviso, se cargan GTM / GA4 / Meta Pixel.
+// - La decisión se guarda en localStorage ("enzo_consentimiento") y se puede cambiar
+//   desde el enlace "Preferencias de cookies" del pie de página.
+// Los IDs se configuran en src/content/ajustes/sitio.json (o en el panel, sección "Ajustes del sitio").
+interface Props {
+  gtmId: string;
+  ga4Id: string;
+  metaPixelId: string;
+}
+const { gtmId, ga4Id, metaPixelId } = Astro.props;
+const activa = Boolean(gtmId || ga4Id || metaPixelId);
+---
+
+{activa && <script is:inline define:vars={{ gtmId, ga4Id, metaPixelId }}>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {
+    window.dataLayer.push(arguments);
+  }
+  window.gtag = gtag;
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied',
+    wait_for_update: 500,
+  });
+
+  let cargada = false;
+  function cargarScript(src) {
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = src;
+    document.head.appendChild(s);
+  }
+  window.enzoCargarAnalitica = function () {
+    if (cargada) return;
+    cargada = true;
+    document.documentElement.dataset.analiticaCargada = '1';
+    gtag('consent', 'update', {
+      ad_storage: 'granted',
+      ad_user_data: 'granted',
+      ad_personalization: 'granted',
+      analytics_storage: 'granted',
+    });
+    if (gtmId) {
+      window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+      cargarScript('https://www.googletagmanager.com/gtm.js?id=' + gtmId);
+    }
+    if (ga4Id) {
+      gtag('js', new Date());
+      gtag('config', ga4Id);
+      cargarScript('https://www.googletagmanager.com/gtag/js?id=' + ga4Id);
+    }
+    if (metaPixelId) {
+      !(function (f, b, e, v, n, t, s) {
+        if (f.fbq) return;
+        n = f.fbq = function () {
+          n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+        };
+        if (!f._fbq) f._fbq = n;
+        n.push = n;
+        n.loaded = !0;
+        n.version = '2.0';
+        n.queue = [];
+        t = b.createElement(e);
+        t.async = !0;
+        t.src = v;
+        s = b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t, s);
+      })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+      window.fbq('init', metaPixelId);
+      window.fbq('track', 'PageView');
+    }
+  };
+  try {
+    if (localStorage.getItem('enzo_consentimiento') === 'aceptado') window.enzoCargarAnalitica();
+  } catch (e) {}
+</script>}

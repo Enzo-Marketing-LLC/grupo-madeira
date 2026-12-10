@@ -1,0 +1,62 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '@/layouts/Base.astro';
+import Migas from '@/components/Migas.astro';
+import FormularioContacto from '@/components/FormularioContacto.astro';
+import { obtenerSitio } from '@/lib/sitio';
+
+export async function getStaticPaths() {
+  const servicios = await getCollection('servicios');
+  return servicios.map((servicio) => ({ params: { slug: servicio.id }, props: { servicio } }));
+}
+
+const { servicio } = Astro.props as { servicio: CollectionEntry<'servicios'> };
+const { titulo, resumen, imagen, seo } = servicio.data;
+const { Content } = await render(servicio);
+const sitio = await obtenerSitio();
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: titulo,
+  description: resumen,
+  provider: { '@type': 'LocalBusiness', name: sitio.nombre },
+  areaServed: `${sitio.direccion.ciudad}, ${sitio.direccion.estado}`,
+};
+---
+
+<Base
+  titulo={titulo}
+  tituloSeo={seo.titulo}
+  descripcion={seo.descripcion || resumen}
+  imagen={imagen}
+  jsonLd={jsonLd}
+>
+  <Migas items={[{ texto: 'Servicios', href: '/servicios' }, { texto: titulo }]} />
+  <article class="contenedor grid gap-12 py-10 lg:grid-cols-[1fr_380px]">
+    <div>
+      <h1 class="text-4xl sm:text-5xl">{titulo}</h1>
+      <p class="mt-4 text-xl text-suave">{resumen}</p>
+      {imagen && (
+        <Image
+          src={imagen}
+          alt={titulo}
+          width={1200}
+          height={800}
+          class="mt-8 aspect-[3/2] w-full rounded-2xl object-cover"
+        />
+      )}
+      <div class="prosa mt-8">
+        <Content />
+      </div>
+    </div>
+    <aside class="lg:sticky lg:top-24 lg:self-start">
+      <FormularioContacto
+        form={`servicio-${servicio.id}`}
+        titulo="Solicita información"
+        mensajePorDefecto={`Me interesa el servicio: ${titulo}`}
+      />
+    </aside>
+  </article>
+</Base>

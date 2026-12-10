@@ -1,0 +1,17 @@
+---
+// Mapa de Google Maps embebido (carga diferida, sin API key).
+interface Props {
+  direccion: string;
+  titulo?: string;
+}
+const { direccion, titulo = 'Ubicación en el mapa' } = Astro.props;
+const src = `https://www.google.com/maps?q=${encodeURIComponent(direccion)}&output=embed`;
+---
+
+<iframe
+  src={src}
+  title={titulo}
+  loading="lazy"
+  referrerpolicy="no-referrer-when-downgrade"
+  class="aspect-[4/3] w-full rounded-2xl border border-borde"
+></iframe>

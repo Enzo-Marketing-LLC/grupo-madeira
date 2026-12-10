@@ -1,0 +1,51 @@
+---
+// Hero / portada con imagen de fondo optimizada.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Props {
+  titulo: string;
+  subtitulo?: string;
+  ctaTexto?: string;
+  ctaEnlace?: string;
+  imagen?: ImageMetadata;
+  /** Usa h1 solo en la portada principal de cada página. */
+  compacta?: boolean;
+}
+const { titulo, subtitulo, ctaTexto, ctaEnlace, imagen, compacta = false } = Astro.props;
+---
+
+<section
+  class:list={[
+    'relative isolate overflow-hidden bg-tinta text-white',
+    compacta ? 'py-16 sm:py-20' : 'py-24 sm:py-36',
+  ]}
+>
+  {imagen && (
+    <Image
+      src={imagen}
+      alt=""
+      widths={[640, 1024, 1600]}
+      sizes="100vw"
+      loading="eager"
+      fetchpriority="high"
+      class="absolute inset-0 -z-10 size-full object-cover opacity-45"
+    />
+  )}
+  <div class="absolute inset-0 -z-10 bg-gradient-to-r from-tinta/85 to-tinta/30"></div>
+  <div class="contenedor">
+    <div class="max-w-2xl">
+      <h1 class:list={['text-white', compacta ? 'text-4xl sm:text-5xl' : 'text-4xl sm:text-6xl']}>
+        {titulo}
+      </h1>
+      {subtitulo && <p class="mt-5 text-lg text-white/85 sm:text-xl">{subtitulo}</p>}
+      {ctaTexto && ctaEnlace && (
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href={ctaEnlace} class="boton">
+            {ctaTexto}
+          </a>
+          <slot name="acciones" />
+        </div>
+      )}
+    </div>
+  </div>
+</section>

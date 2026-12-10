@@ -1,0 +1,53 @@
+# CI de cada pull request: build, enlaces rotos y Lighthouse.
+# La publicación (producción y vista previa) la hace Cloudflare Workers Builds, no este workflow.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build, enlaces y Lighthouse
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Verificar tipos y contenido
+        run: npm run check
+
+      - name: Build
+        run: npm run build
+
+      - name: Enlaces rotos (internos)
+        run: npm run enlaces
+
+      - name: Lighthouse
+        run: npm run lighthouse
+        env:
+          LHCI_BUILD_CONTEXT__CURRENT_BRANCH: ${{ github.head_ref || github.ref_name }}
+
+      - name: Guardar reportes de Lighthouse
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse
+          path: .lighthouseci/
+          retention-days: 14

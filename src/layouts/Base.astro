@@ -1,0 +1,95 @@
+---
+// Layout base de TODAS las páginas: SEO, analítica con consentimiento, encabezado, pie y WhatsApp.
+import '@/styles/global.css';
+import type { ImageMetadata } from 'astro';
+import SEO from '@/components/SEO.astro';
+import JsonLd from '@/components/JsonLd.astro';
+import Analitica from '@/components/Analitica.astro';
+import AvisoConsentimiento from '@/components/AvisoConsentimiento.astro';
+import Encabezado from '@/components/Encabezado.astro';
+import PiePagina from '@/components/PiePagina.astro';
+import BotonWhatsApp from '@/components/BotonWhatsApp.astro';
+import { obtenerSitio, obtenerInicio } from '@/lib/sitio';
+
+interface Props {
+  /** Título visible de la página (se le agrega " | Nombre del sitio"). */
+  titulo: string;
+  descripcion: string;
+  /** Si se define, se usa TAL CUAL como <title> (sin agregar el nombre del sitio). */
+  tituloSeo?: string;
+  imagen?: ImageMetadata | null;
+  noindex?: boolean;
+  tipo?: 'website' | 'article' | 'product';
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const { titulo, descripcion, tituloSeo, imagen, noindex, tipo, jsonLd } = Astro.props;
+const sitio = await obtenerSitio();
+const inicio = await obtenerInicio();
+const { gtmId, ga4Id, metaPixelId } = sitio.analitica;
+const analiticaActiva = Boolean(gtmId || ga4Id || metaPixelId);
+const tituloFinal = tituloSeo || (titulo === sitio.nombre ? titulo : `${titulo} | ${sitio.nombre}`);
+---
+
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#ffffff" />
+    <SEO
+      titulo={tituloFinal}
+      descripcion={descripcion}
+      imagen={imagen ?? inicio.hero.imagen}
+      noindex={noindex}
+      tipo={tipo}
+      nombreSitio={sitio.nombre}
+    />
+    {jsonLd && <JsonLd datos={jsonLd} />}
+    <Analitica gtmId={gtmId} ga4Id={ga4Id} metaPixelId={metaPixelId} />
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <a
+      href="#contenido"
+      class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded focus:bg-white focus:p-3"
+    >
+      Saltar al contenido
+    </a>
+    <Encabezado nombre={sitio.nombre} />
+    <main id="contenido" class="flex-1">
+      <slot />
+    </main>
+    <PiePagina sitio={sitio} analiticaActiva={analiticaActiva} />
+    <BotonWhatsApp numero={sitio.whatsapp} mensaje={sitio.mensajeWhatsapp} />
+    <AvisoConsentimiento activa={analiticaActiva} />
+
+    <script>
+      import { capturarAtribucion } from '@/scripts/atribucion';
+      capturarAtribucion();
+
+      // Eventos de clic para analítica: WhatsApp, teléfono y correo.
+      document.addEventListener('click', (e) => {
+        const enlace = (e.target as HTMLElement).closest('a');
+        if (!enlace) return;
+        const href = enlace.getAttribute('href') ?? '';
+        const evento =
+          enlace.dataset.evento ??
+          (href.startsWith('tel:')
+            ? 'clic_telefono'
+            : href.startsWith('mailto:')
+              ? 'clic_correo'
+              : href.includes('wa.me')
+                ? 'whatsapp'
+                : '');
+        if (!evento) return;
+        const w = window as unknown as { dataLayer?: unknown[] };
+        w.dataLayer?.push({
+          event: evento === 'whatsapp' ? 'clic_whatsapp' : evento,
+          ubicacion: location.pathname,
+        });
+      });
+    </script>
+  </body>
+</html>

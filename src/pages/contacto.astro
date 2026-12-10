@@ -1,0 +1,67 @@
+---
+import Base from '@/layouts/Base.astro';
+import Portada from '@/components/Portada.astro';
+import Migas from '@/components/Migas.astro';
+import Icono from '@/components/Icono.astro';
+import IconoWhatsApp from '@/components/IconoWhatsApp.astro';
+import Mapa from '@/components/Mapa.astro';
+import FormularioContacto from '@/components/FormularioContacto.astro';
+import { obtenerSitio, enlaceWhatsApp, formatoTelefono, direccionEnTexto } from '@/lib/sitio';
+
+const sitio = await obtenerSitio();
+const direccion = direccionEnTexto(sitio);
+const whatsapp = enlaceWhatsApp(sitio.whatsapp, sitio.mensajeWhatsapp);
+---
+
+<Base
+  titulo="Contacto"
+  descripcion={`Contacta a ${sitio.nombre} en ${sitio.direccion.ciudad}. Teléfono, WhatsApp, correo y ubicación.`}
+>
+  <Portada titulo="Contacto" subtitulo="Escríbenos y te respondemos a la brevedad." compacta />
+  <Migas items={[{ texto: 'Contacto' }]} />
+  <div class="contenedor grid gap-12 py-12 lg:grid-cols-2">
+    <div>
+      <h2 class="text-2xl">Datos de contacto</h2>
+      <ul class="mt-6 space-y-4 text-lg">
+        {sitio.telefono && (
+          <li class="flex items-center gap-3">
+            <Icono nombre="telefono" clase="size-6 text-marca" />
+            <a href={`tel:+52${sitio.telefono}`} class="hover:underline">
+              {formatoTelefono(sitio.telefono)}
+            </a>
+          </li>
+        )}
+        {whatsapp && (
+          <li class="flex items-center gap-3">
+            <IconoWhatsApp clase="size-6 text-[#25D366]" />
+            <a href={whatsapp} target="_blank" rel="noopener" class="hover:underline">
+              WhatsApp
+            </a>
+          </li>
+        )}
+        {sitio.email && (
+          <li class="flex items-center gap-3">
+            <Icono nombre="correo" clase="size-6 text-marca" />
+            <a href={`mailto:${sitio.email}`} class="hover:underline">
+              {sitio.email}
+            </a>
+          </li>
+        )}
+        <li class="flex items-start gap-3">
+          <Icono nombre="ubicacion" clase="mt-1 size-6 shrink-0 text-marca" />
+          {direccion}
+        </li>
+        {sitio.horario && (
+          <li class="flex items-center gap-3">
+            <Icono nombre="reloj" clase="size-6 text-marca" />
+            {sitio.horario}
+          </li>
+        )}
+      </ul>
+      <div class="mt-8">
+        <Mapa direccion={direccion} />
+      </div>
+    </div>
+    <FormularioContacto form="contacto" titulo="Envíanos un mensaje" />
+  </div>
+</Base>

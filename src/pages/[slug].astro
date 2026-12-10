@@ -1,0 +1,35 @@
+---
+// Páginas genéricas (Nosotros, Aviso de privacidad, etc.) desde src/content/paginas/*.md
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '@/layouts/Base.astro';
+import Migas from '@/components/Migas.astro';
+import FormularioContacto from '@/components/FormularioContacto.astro';
+
+export async function getStaticPaths() {
+  const paginas = await getCollection('paginas');
+  return paginas.map((pagina) => ({ params: { slug: pagina.id }, props: { pagina } }));
+}
+
+const { pagina } = Astro.props as { pagina: CollectionEntry<'paginas'> };
+const { titulo, descripcion, imagen, mostrarFormulario, seo } = pagina.data;
+const { Content } = await render(pagina);
+---
+
+<Base titulo={titulo} tituloSeo={seo.titulo} descripcion={seo.descripcion || descripcion} imagen={imagen}>
+  <Migas items={[{ texto: titulo }]} />
+  <article class="contenedor max-w-3xl py-10">
+    <h1 class="text-4xl sm:text-5xl">{titulo}</h1>
+    {imagen && (
+      <Image src={imagen} alt="" width={1200} height={700} class="mt-8 w-full rounded-2xl object-cover" />
+    )}
+    <div class="prosa mt-8">
+      <Content />
+    </div>
+    {mostrarFormulario && (
+      <div class="mt-12">
+        <FormularioContacto form={`pagina-${pagina.id}`} titulo="Contáctanos" />
+      </div>
+    )}
+  </article>
+</Base>

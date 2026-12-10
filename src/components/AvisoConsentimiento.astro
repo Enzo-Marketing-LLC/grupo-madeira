@@ -1,0 +1,69 @@
+---
+// Aviso de cookies. Solo aparece si hay analítica configurada y el visitante no ha decidido.
+interface Props {
+  activa: boolean;
+}
+const { activa } = Astro.props;
+---
+
+{activa && (
+  <div
+    id="aviso-consentimiento"
+    role="dialog"
+    aria-live="polite"
+    aria-label="Aviso de cookies"
+    hidden
+    class="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-xl rounded-2xl border border-borde bg-white p-5 shadow-2xl sm:bottom-5"
+  >
+    <p class="text-sm leading-relaxed text-tinta">
+      Usamos cookies de analítica y publicidad para medir el sitio y mejorar nuestras campañas. Puedes
+      aceptarlas o rechazarlas. Más información en nuestro{' '}
+      <a href="/aviso-de-privacidad" class="font-semibold underline">
+        aviso de privacidad
+      </a>
+      .
+    </p>
+    <div class="mt-4 flex flex-wrap justify-end gap-2">
+      <button type="button" data-consentimiento="rechazado" class="boton-secundario px-5 py-2 text-sm">
+        Rechazar
+      </button>
+      <button type="button" data-consentimiento="aceptado" class="boton px-5 py-2 text-sm">
+        Aceptar
+      </button>
+    </div>
+  </div>
+)}
+
+<script>
+  const aviso = document.getElementById('aviso-consentimiento');
+  const CLAVE = 'enzo_consentimiento';
+  const leer = () => {
+    try {
+      return localStorage.getItem(CLAVE);
+    } catch {
+      return null;
+    }
+  };
+  if (aviso) {
+    if (!leer()) aviso.hidden = false;
+    aviso.querySelectorAll<HTMLButtonElement>('[data-consentimiento]').forEach((boton) => {
+      boton.addEventListener('click', () => {
+        const decision = boton.dataset.consentimiento!;
+        try {
+          localStorage.setItem(CLAVE, decision);
+        } catch {}
+        aviso.hidden = true;
+        const w = window as unknown as { enzoCargarAnalitica?: () => void };
+        if (decision === 'aceptado') w.enzoCargarAnalitica?.();
+        // Si antes había aceptado y ahora rechaza, recargamos para descargar las etiquetas.
+        else if (decision === 'rechazado' && document.documentElement.dataset.analiticaCargada)
+          location.reload();
+      });
+    });
+    document.querySelectorAll('[data-abrir-consentimiento]').forEach((el) =>
+      el.addEventListener('click', () => {
+        aviso.hidden = false;
+      }),
+    );
+  }
+</script>

@@ -1,0 +1,32 @@
+---
+// Preguntas frecuentes con <details> (accesible y sin JavaScript) + JSON-LD FAQPage.
+import JsonLd from './JsonLd.astro';
+interface Props {
+  items: { pregunta: string; respuesta: string }[];
+}
+const { items } = Astro.props;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: items.map((i) => ({
+    '@type': 'Question',
+    name: i.pregunta,
+    acceptedAnswer: { '@type': 'Answer', text: i.respuesta },
+  })),
+};
+---
+
+<div class="mx-auto max-w-3xl divide-y divide-borde rounded-2xl border border-borde bg-white">
+  {items.map((i) => (
+    <details class="group p-5">
+      <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold [&::-webkit-details-marker]:hidden">
+        {i.pregunta}
+        <span class="text-2xl leading-none text-marca transition group-open:rotate-45" aria-hidden="true">
+          +
+        </span>
+      </summary>
+      <p class="mt-3 text-suave">{i.respuesta}</p>
+    </details>
+  ))}
+</div>
+{items.length > 0 && <JsonLd datos={jsonLd} />}

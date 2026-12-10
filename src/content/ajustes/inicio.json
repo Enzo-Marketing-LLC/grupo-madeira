@@ -1,0 +1,29 @@
+{
+  "seo": {
+    "titulo": "Grupo Madeira | Comercializadora de tableros, maderas y herrajes para la fabricación de muebles en Torreón",
+    "descripcion": "Comercializadora de tableros, maderas, herrajes y complementos para la fabricación de muebles y espacios, con servicios de corte, enchapado y maquinado CNC."
+  },
+  "hero": {
+    "titulo": "Grupo Madeira",
+    "subtitulo": "Comercializadora de tableros, maderas, herrajes y complementos para la fabricación de muebles y espacios, con servicios de corte, enchapado y maquinado CNC.",
+    "ctaTexto": "Solicita información",
+    "ctaEnlace": "/contacto",
+    "imagen": "../../assets/imagenes/inicio/hero.jpg"
+  },
+  "beneficios": [
+    { "titulo": "Atención personalizada", "texto": "Te acompañamos desde la primera llamada hasta la entrega." },
+    { "titulo": "Experiencia comprobable", "texto": "Años de trabajo con clientes en Torreón y alrededores." },
+    { "titulo": "Respuesta rápida", "texto": "Te contestamos el mismo día hábil por WhatsApp o teléfono." }
+  ],
+  "testimonios": [
+    { "nombre": "Cliente de ejemplo", "texto": "Reemplaza este testimonio por uno real del cliente." }
+  ],
+  "preguntas": [
+    { "pregunta": "¿En qué zonas dan servicio?", "respuesta": "Atendemos Torreón, Coahuila y su zona metropolitana." },
+    { "pregunta": "¿Cómo puedo cotizar?", "respuesta": "Llena el formulario de contacto o escríbenos por WhatsApp." }
+  ],
+  "ctaFinal": {
+    "titulo": "¿Listo para empezar?",
+    "texto": "Déjanos tus datos y te contactamos a la brevedad."
+  }
+}

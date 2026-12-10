@@ -1,0 +1,47 @@
+{
+  "name": "grupo-madeira",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "enlaces": "node scripts/revisar-enlaces.mjs",
+    "lighthouse": "lhci autorun",
+    "capturas": "node scripts/capturas.mjs",
+    "deploy": "astro build && wrangler deploy",
+    "panel": "astro dev --mode panel"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "14.4.9",
+    "@astrojs/sitemap": "3.7.6",
+    "@tailwindcss/vite": "4.3.5",
+    "astro": "7.4.13",
+    "tailwindcss": "4.3.5",
+    "@astrojs/react": "7.1.9",
+    "@keystatic/astro": "6.0.0",
+    "@keystatic/core": "0.6.10",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@lhci/cli": "0.16.1",
+    "prettier": "3.10.1",
+    "prettier-plugin-astro": "1.1.2",
+    "typescript": "5.9.3",
+    "wrangler": "4.166.0",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0"
+  },
+  "overrides": {
+    "@astrojs/vite-plugin-astro": "0.1.4"
+  }
+}

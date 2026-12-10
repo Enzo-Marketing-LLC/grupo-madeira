@@ -1,0 +1,115 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import Portada from '@/components/Portada.astro';
+import Seccion from '@/components/Seccion.astro';
+import TarjetaServicio from '@/components/TarjetaServicio.astro';
+import Beneficios from '@/components/Beneficios.astro';
+import Testimonios from '@/components/Testimonios.astro';
+import PreguntasFrecuentes from '@/components/PreguntasFrecuentes.astro';
+import LlamadoAccion from '@/components/LlamadoAccion.astro';
+import TarjetaProducto from '@/components/TarjetaProducto.astro';
+import { obtenerSitio, obtenerInicio, direccionEnTexto } from '@/lib/sitio';
+
+const sitio = await obtenerSitio();
+const inicio = await obtenerInicio();
+const servicios = (await getCollection('servicios'))
+  .filter((s) => s.data.destacado)
+  .sort((a, b) => a.data.orden - b.data.orden)
+  .slice(0, 6);
+const productos = (await getCollection('productos'))
+  .filter((p) => p.data.destacado)
+  .sort((a, b) => a.data.orden - b.data.orden)
+  .slice(0, 4);
+
+// Datos estructurados del negocio (LocalBusiness). Ajusta "@type" al giro si aplica
+// (p. ej. Dentist, Restaurant, FurnitureStore): https://schema.org/LocalBusiness
+const negocio = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: sitio.nombre,
+  description: sitio.descripcion,
+  url: Astro.site?.href,
+  telephone: sitio.telefono ? `+52${sitio.telefono}` : undefined,
+  email: sitio.email || undefined,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: [sitio.direccion.calle, sitio.direccion.colonia].filter(Boolean).join(', ') || undefined,
+    addressLocality: sitio.direccion.ciudad,
+    addressRegion: sitio.direccion.estado,
+    postalCode: sitio.direccion.codigoPostal || undefined,
+    addressCountry: 'MX',
+  },
+  sameAs: Object.values(sitio.redes).filter(Boolean),
+};
+---
+
+<Base
+  titulo={sitio.nombre}
+  tituloSeo={inicio.seo.titulo}
+  descripcion={inicio.seo.descripcion || sitio.descripcion}
+  imagen={inicio.hero.imagen}
+  jsonLd={negocio}
+>
+  <Portada
+    titulo={inicio.hero.titulo}
+    subtitulo={inicio.hero.subtitulo}
+    ctaTexto={inicio.hero.ctaTexto}
+    ctaEnlace={inicio.hero.ctaEnlace}
+    imagen={inicio.hero.imagen}
+  >
+    <a slot="acciones" href="/servicios" class="boton-secundario text-white">
+      Ver servicios
+    </a>
+  </Portada>
+
+  {servicios.length > 0 && (
+    <Seccion
+      titulo="Servicios"
+      subtitulo={`Lo que hacemos por nuestros clientes en ${sitio.direccion.ciudad}.`}
+    >
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {servicios.map((s) => (
+          <TarjetaServicio servicio={s} />
+        ))}
+      </div>
+    </Seccion>
+  )}
+
+  {inicio.beneficios.length > 0 && (
+    <Seccion titulo="¿Por qué elegirnos?" fondo="alterno">
+      <Beneficios items={inicio.beneficios} />
+    </Seccion>
+  )}
+
+  {productos.length > 0 && (
+    <Seccion titulo="Productos destacados" subtitulo="Una muestra de nuestro catálogo.">
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {productos.map((p) => (
+          <TarjetaProducto producto={p} />
+        ))}
+      </div>
+      <div class="mt-10 text-center">
+        <a href="/productos" class="boton">
+          Ver catálogo completo
+        </a>
+      </div>
+    </Seccion>
+  )}
+
+  {inicio.testimonios.length > 0 && (
+    <Seccion titulo="Lo que dicen nuestros clientes">
+      <Testimonios items={inicio.testimonios} />
+    </Seccion>
+  )}
+
+  {inicio.preguntas.length > 0 && (
+    <Seccion titulo="Preguntas frecuentes" fondo="alterno">
+      <PreguntasFrecuentes items={inicio.preguntas} />
+    </Seccion>
+  )}
+
+  <LlamadoAccion titulo={inicio.ctaFinal.titulo} texto={inicio.ctaFinal.texto} form="inicio">
+    <p class="mt-6 text-suave">{direccionEnTexto(sitio)}</p>
+  </LlamadoAccion>
+</Base>

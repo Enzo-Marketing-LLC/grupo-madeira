@@ -1,0 +1,5 @@
+# Redirecciones 301 (por ejemplo, URLs viejas de WordPress → URLs nuevas).
+# Una por línea:  /ruta-vieja  /ruta-nueva  301
+# Docs: https://developers.cloudflare.com/workers/static-assets/redirects/
+#
+# /quienes-somos  /nosotros  301
