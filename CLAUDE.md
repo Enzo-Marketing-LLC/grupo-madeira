@@ -15,7 +15,7 @@
 | Repositorio | Enzo-Marketing-LLC/grupo-madeira |
 | Agencia | ENZO Marketing |
 | Responsable de la cuenta | Luis Alan |
-| Responsable de desarrollo | Josué (revisa y aprueba todos los PR) |
+| Responsable de desarrollo | Luis Alan revisa y aprueba los PR por ahora (Josué se incorporará después) |
 | Tipo de proyecto | astro-cms (creado con enzo-start el 2026-12-10) |
 
 Más contexto del negocio: `docs/brief.md`. Contactos y accesos: `docs/responsables.md` y `docs/accesos.md`.
@@ -60,7 +60,7 @@ Reglas:
 ## Reglas de trabajo (metodología IA first de ENZO)
 
 1. Todo cambio empieza en un **issue** y se hace en una **rama** (`claude/…`, `feat/…`, `fix/…`), nunca directo en `main`.
-2. Cada rama termina en un **pull request** con vista previa. **Josué revisa y aprueba**: no se hace merge sin revisión humana.
+2. Cada rama termina en un **pull request** con vista previa. **Luis Alan revisa y aprueba** (por ahora; después Josué): no se hace merge sin revisión humana.
 3. **Secretos**: nunca en el repo ni en el chat. Van en Cloudflare (Variables and secrets) o en GitHub (Secrets). Si necesitas uno, pídelo y explica dónde cargarlo.
 4. **Nunca** uses credenciales ni bases de datos de producción en una sesión de IA. Para probar, usa claves de prueba o el modo prueba.
 5. Antes de abrir el PR corre los comandos de verificación (abajo) y explica en la descripción qué cambió y cómo probarlo.
