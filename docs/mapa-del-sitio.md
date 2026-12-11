@@ -6,6 +6,22 @@
 
 Melaminas · MDF · Aglomerado · Triplay · Maderas · Piedras y Cuarzo · Herrajes y complementos · Más productos · Servicios · Ambientes · Contacto
 
+**Una sola barra, sin submenús** (Luis Alan, 2026-12-11). Cada elemento abre su página; las líneas, marcas y colores se filtran dentro de ella. Estilo de la barra: ver `docs/decisiones/0002-direccion-visual.md`.
+
+| Elemento del menú | URL (propuesta) |
+|---|---|
+| Melaminas | `/melaminas` |
+| MDF | `/mdf` |
+| Aglomerado | `/aglomerado` |
+| Triplay | `/triplay` |
+| Maderas | `/maderas` |
+| Piedras y Cuarzo | `/piedras-y-cuarzo` |
+| Herrajes y complementos | `/herrajes-y-complementos` |
+| Más productos | `/mas-productos` |
+| Servicios | `/servicios` |
+| Ambientes | `/ambientes` |
+| Contacto | `/contacto` |
+
 ## Páginas
 
 | URL (propuesta) | Página | Fuente del contenido | Formulario (`form`) |
@@ -15,7 +31,7 @@ Melaminas · MDF · Aglomerado · Triplay · Maderas · Piedras y Cuarzo · Herr
 | `/<tipo>` | Tipo de material (MDF, aglomerado, triplay, maderas, piedras y cuarzo, herrajes, más productos) | `src/content/tipos/` + `lineas/` | — |
 | `/<tipo>/<linea>` | Línea (ej. Arauco, Gizir Technomatt) con ficha técnica y sus diseños | `src/content/lineas/<slug>.md` | `cotizar-<linea>` |
 | `/<tipo>/<linea>/<diseno>` | Diseño [POR CONFIRMAR si lleva página propia] | `src/content/disenos/` | `cotizar-<linea>` |
-| `/marcas` y `/marcas/<marca>` | Todas las marcas | `src/content/marcas/` | — |
+| `/marcas` y `/marcas/<marca>` | Todas las marcas (fuera del menú; se enlaza desde el pie y desde los filtros) [POR CONFIRMAR si se publica] | `src/content/marcas/` | — |
 | `/servicios` y `/servicios/<slug>` | Corte, dimensionado, enchapado de cantos, enchapado de tableros, CNC | `src/content/servicios/` | `servicio-<slug>` |
 | `/ambientes` | Ambientes (inspiración) | [POR DEFINIR] | — |
 | `/nosotros` | Empresa | `src/content/paginas/nosotros.md` | — |

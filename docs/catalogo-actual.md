@@ -50,11 +50,13 @@ Algunas categorías son en realidad **marcas** (Arauco, Kronospan, Mademel, Made
 | Placa PVC Mármol | Revestimiento de muros | 9 |
 | Lambrín WPC | Revestimiento de muros | 7 |
 
-**159 diseños de melamina** de 5 marcas: es la sección más grande y la que pide "filtro por color y marca" en el menú autorizado.
+**159 diseños de melamina** de 5 marcas: es la sección más grande; la página de Melaminas necesita filtro por color y marca (lo pedía el submenú tachado y lo exige el tamaño).
 
 ## Diferencias con el menú autorizado
 
-| Menú autorizado | Qué hay hoy | Qué falta resolver |
+> El menú queda **solo con la barra superior** (Luis Alan, 2026-12-11). La columna "Menú autorizado" conserva lo que decían los submenús tachados como **pistas de contenido** para cada página, no como menú: se resuelven con filtros dentro de la página y se confirman con el cliente.
+
+| Menú autorizado (y submenú tachado) | Qué hay hoy | Qué falta resolver |
 |---|---|---|
 | Melaminas · todos los diseños, filtro por color y marca | 159 diseños en 5 líneas | Asignar **familia de color** a cada diseño (hoy solo tienen nombre) |
 | MDF · alto brillo y supermate, espejo, enchapados, triplay, MDF, aglomerado, panel ranurado, OSB | Repartido en 7 categorías | Confirmar que "Triplay" y "Aglomerado" van dentro de MDF y además como menú propio |

@@ -27,12 +27,14 @@ Antes de redactar o cambiar textos, consulta estos archivos. Son la **única** f
 | Archivo | Úsalo para |
 |---|---|
 | `docs/brief.md` | Negocio, objetivos, menú autorizado, catálogo y lo que está **[POR CONFIRMAR]** |
-| `docs/marca/estructura-menu-autorizada.png` | Estructura del menú **autorizada por el cliente** (manda sobre las categorías del sitio anterior) |
+| `docs/marca/estructura-menu-autorizada.png` | Estructura del menú **autorizada por el cliente**: **solo la barra superior**; lo tachado en amarillo (submenús, pie, logo de ENZO) no aplica |
 | `docs/referencia-sitio-actual.md` | Textos del sitio anterior, sucursales y teléfonos, servicios con sus datos técnicos |
 | `docs/catalogo-actual.md` | Tamaño del catálogo, líneas y diseños, diferencias con el menú autorizado |
 | `docs/sitio-anterior/*.json` | Datos para importar: productos, diseños (con imagen), categorías |
 | `docs/sitio-anterior/urls-*.txt` | URLs del sitio anterior que necesitan 301 |
+| `docs/referencias/*.jpg` | Capturas de las referencias: El Sabino (estilo del menú) y Cosentino (estilo del inicio). Se toma la idea, no la composición exacta |
 | `docs/sitio-anterior/*.jpg` | Capturas del sitio anterior (referencia de lo que hay, no de cómo debe verse) |
+| `docs/decisiones/0002-direccion-visual.md` | Dirección visual propuesta: tipografía, paleta, menú, inicio y firmas |
 | `docs/decisiones/0004-modelo-del-catalogo.md` | Modelo propuesto: marcas, tipos, líneas y diseños |
 
 Reglas:
@@ -154,8 +156,9 @@ docs/                   brief, guía de diseño, pendientes del cliente, mapa de
 
 ## Por completar
 
-- [ ] Brief del negocio en `docs/brief.md`: primera versión lista (2026-12-10); faltan referencias visuales y los [POR CONFIRMAR]
-- [ ] Dirección visual aceptada (`docs/decisiones/0002-direccion-visual.md`)
+- [ ] Brief del negocio en `docs/brief.md`: primera versión lista (2026-12-10), referencias El Sabino y Cosentino (2026-12-11); faltan los [POR CONFIRMAR]
+- [ ] Dirección visual aceptada (`docs/decisiones/0002-direccion-visual.md`, propuesta 2026-12-11)
+- [ ] Corregir `--color-tinta` en `src/styles/global.css` (hoy `#00a2e3`, contraste 2.89: error del arranque) al aplicar la dirección visual
 - [ ] Pendientes del cliente al día (`docs/pendientes-cliente.md`)
 - [ ] Modelo del catálogo aceptado (`docs/decisiones/0004-modelo-del-catalogo.md`) e importación del catálogo actual
 - [ ] Datos de contacto en `src/content/ajustes/sitio.json`: matriz y redes cargadas del sitio anterior; faltan WhatsApp, horario y sucursales

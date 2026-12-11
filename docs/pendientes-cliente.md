@@ -7,13 +7,15 @@
 
 | Pendiente | Para qué fase | Dónde se carga | Estado |
 |---|---|---|---|
-| Referencias visuales (3 a 5) con lo que le gusta de cada una | Dirección visual | `docs/brief.md` | ⏳ |
+| Referencias visuales | Dirección visual | `docs/brief.md` | ✅ El Sabino (menú) y Cosentino (inicio), vía Luis Alan 2026-12-11. Falta saber qué **no** le gusta al cliente y sus competidores |
 | Logo en vector (SVG o PDF) y manual de marca, si existe | Dirección visual | `src/assets/marca/` | ⏳ |
 | Fotos propias con derechos de uso (producto, lugar, equipo) | Diseño | `src/assets/imagenes/<sección>/` | ⏳ |
 | Datos de contacto, dirección, horarios y redes confirmados | Lanzamiento | `src/content/ajustes/sitio.json` | ⏳ |
 | Acceso a Search Console o lista de las URLs con más tráfico | Migración | `public/_redirects` | ⏳ |
 | Revisión del aviso de privacidad | Lanzamiento | `src/content/paginas/` | ⏳ |
 | Cómo se cotiza: ¿formulario al CRM, WhatsApp o ambos? Número de WhatsApp y a quién llega cada sucursal | Diseño | `src/content/ajustes/sitio.json` | ⏳ |
+| Paleta oficial: ¿el azul marino `#00325F`, el azul `#00A2E3` y el verde `#3BBD00` del sitio actual son los colores de marca? | Dirección visual | `src/styles/global.css` | ⏳ |
+| Fotos de ambientes (cocinas, clósets, baños, comercios) hechas con sus materiales: la portada estilo Cosentino depende de ellas | Diseño | `src/assets/imagenes/ambientes/` | ⏳ |
 | ¿Cada diseño necesita página propia o basta con la cuadrícula con ampliación? | Catálogo | decisión `0004-modelo-del-catalogo.md` | ⏳ |
 | Qué catálogos de proveedores se publican completos (hoy hay 226 diseños; podrían ser hasta ~2,000) | Catálogo | `docs/catalogo-actual.md` | ⏳ |
 | Permiso para usar las imágenes de fabricantes (muestras y ambientes) y los renders de Brucco | Catálogo | `src/assets/imagenes/` | ⏳ |

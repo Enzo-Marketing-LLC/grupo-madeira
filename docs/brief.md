@@ -27,16 +27,10 @@
 
 ## Oferta
 
-- **Menú autorizado por el cliente** (imagen en `docs/marca/estructura-menu-autorizada.png`):
-  - **Melaminas:** todos los diseños, con filtro por color y marca.
-  - **MDF:** alto brillo y supermate, espejo, enchapados, triplay, MDF, aglomerado, panel ranurado, OSB.
-  - **Aglomerado.**
-  - **Triplay.**
-  - **Maderas.**
-  - **Piedras y Cuarzo:** lambrín acústico, lambrín WPC, PVC mármol.
-  - **Herrajes y complementos:** Brucco (todos los diseños y renders).
-  - **Más productos:** todos los tipos de madera.
-  - **Servicios** · **Ambientes** · **Contacto**; "Todas las marcas" como acceso aparte.
+- **Menú autorizado por el cliente** (imagen en `docs/marca/estructura-menu-autorizada.png`). **Solo la barra superior, sin submenús** (indicación de Luis Alan, 2026-12-11: lo tachado en amarillo de la imagen no aplica):
+  - Melaminas · MDF · Aglomerado · Triplay · Maderas · Piedras y Cuarzo · Herrajes y complementos · Más productos · Servicios · Ambientes · Contacto
+  - Cada elemento lleva a su página; las subdivisiones (líneas, marcas, colores) se resuelven **dentro** de esa página con filtros, no en menús desplegables.
+  - Lo que estaba en los submenús tachados (filtro por color y marca, Brucco, lambrín acústico, "Todas las marcas"…) no se descarta como contenido, pero tampoco se da por autorizado: queda en `docs/pendientes-cliente.md`.
   - Nota: la agrupación del menú no coincide del todo con las categorías actuales de WooCommerce (ver `docs/catalogo-actual.md`). Manda el menú autorizado.
 - **Precios:** no se publican (igual que hoy) [POR CONFIRMAR].
 - **Promociones vigentes:** [POR CONFIRMAR]
@@ -55,9 +49,9 @@
 
 | Referencia (URL) | Qué se toma | Qué no |
 |---|---|---|
-| Propuesta de estructura de ENZO (`docs/marca/estructura-menu-autorizada.png`) | Barra oscura con categorías en color y submenú en columnas con línea de acento; fondo cálido | — |
-| [POR CONFIRMAR: 3 a 5 referencias del cliente o de ENZO] | | |
-
+| Propuesta de estructura de ENZO (`docs/marca/estructura-menu-autorizada.png`) | Orden y nombres de la barra superior | Submenús, pie "Propuesta de nueva página web" y logo de ENZO (tachados) |
+| [Grupo El Sabino](https://www.grupoelsabino.com.mx/) · capturas en `docs/referencias/sabino-*.jpg` | **Estilo del menú** (indicación de Luis Alan, 2026-12-11): logo centrado, categorías en una sola fila debajo, en mayúsculas pequeñas con espaciado; menú transparente sobre la foto de portada; buscador a la vista; en móvil, menú a la izquierda, logo al centro y buscador a la derecha | Barra de anuncios en carrusel, carrito, flechas de desplegable, fila de íconos de redes arriba, portada en carrusel con puntos, tipografía Poppins |
+| [Cosentino](https://www.cosentino.com/es/) · capturas en `docs/referencias/cosentino-*.jpg` | **Estilo de la página de inicio** (indicación de Luis Alan, 2026-12-11): portada a sangre con lista de aplicaciones en mayúsculas grandes, carriles de imágenes altas con pestañas, explorador de colores con filtro por marca a la izquierda, galería de ambientes con pestañas, bloques partidos foto/texto, mucho aire, esquinas rectas, sin sombras | Sus textos, fotos y tipografía delgada y ancha; su paleta gris-beige tal cual; el boletín y los bloques corporativos. Vitalab ya usa Cosentino como referencia: Madeira debe verse distinto (ver `docs/decisiones/0002-direccion-visual.md`) |
 - **Competidores cuyo sitio NO queremos parecernos:** [POR CONFIRMAR]
 - **Lo que el cliente dijo que no quiere ver:** [POR CONFIRMAR]
 
