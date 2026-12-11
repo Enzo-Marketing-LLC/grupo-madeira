@@ -72,6 +72,7 @@ Reglas:
 - Tailwind CSS 4 (configuración en CSS, sin `tailwind.config`)
 - [Keystatic](https://keystatic.com/docs) como panel de edición (`/keystatic`); el contenido vive en el repo como Markdown/JSON
 - Cloudflare Workers (archivos estáticos + Worker) con `@astrojs/cloudflare`; vista previa por PR con Workers Builds
+- **Pre-producción** en GitHub Pages (`.github/workflows/preprod.yml`): estático, sin formularios, `noindex`; se publica al hacer merge a `main` o a mano. `scripts/preparar-preprod.mjs` ajusta las rutas a la subcarpeta de Pages. No sustituye a producción
 - Formularios → `/api/lead` → ENZO CRM (API de intake, header `X-Api-Key`)
 - Analítica GTM / GA4 / Meta Pixel con aviso de consentimiento (Consent Mode v2)
 

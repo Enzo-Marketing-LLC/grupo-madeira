@@ -1,0 +1,64 @@
+# Pre-producción en GitHub Pages: el sitio estático para revisión interna (pedido por Luis Alan, 2026-12-11).
+# - NO es producción: producción y vistas previas por PR siguen en Cloudflare (ver ci.yml y docs/accesos.md).
+# - Los formularios no envían (Pages no corre /api/lead) y nada se indexa (scripts/preparar-preprod.mjs).
+# - Se publica al hacer merge a main, o a mano desde Actions → "Pre-producción" → Run workflow (cualquier rama
+#   permitida en Settings → Environments → github-pages).
+# Requisito único: Settings → Pages → Source: "GitHub Actions".
+name: Pre-producción
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: preprod
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build para Pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Configurar Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Preparar pre-producción (subcarpeta, noindex y aviso)
+        run: node scripts/preparar-preprod.mjs
+        env:
+          BASE: ${{ steps.pages.outputs.base_path }}
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/client
+
+  deploy:
+    name: Publicar
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
