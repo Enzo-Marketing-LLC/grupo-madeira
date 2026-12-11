@@ -2,7 +2,7 @@
   "ci": {
     "collect": {
       "staticDistDir": "./dist/client",
-      "url": ["/", "/servicios", "/contacto", "/productos"],
+      "url": ["/", "/servicios", "/contacto", "/melaminas", "/melaminas/arauco"],
       "numberOfRuns": 1,
       "settings": {
         "preset": "desktop",
