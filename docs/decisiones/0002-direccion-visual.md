@@ -1,7 +1,7 @@
 # 0002 · Dirección visual
 
 - **Fecha:** 2026-12-11
-- **Estado:** propuesta (no se diseña ninguna página hasta que esté aceptada)
+- **Estado:** aceptada por Luis Alan el 2026-12-11
 - **Decide:** Luis Alan
 
 > Reglas generales: `docs/diseno.md`. Referencias y material del cliente: `docs/brief.md`, `docs/referencias/`, `docs/sitio-anterior/`.
@@ -38,7 +38,7 @@ Una sola familia con eje de ancho: **Archivo** (variable, autoalojada con `@font
 |---|---|---|---|---|
 | Lista de la portada (MELAMINAS / MDF / MADERAS / HERRAJES) | 125 (expandida) | 300 la inactiva, 600 la activa | 44 → 112 px | Mayúsculas. Único lugar con títulos muy grandes |
 | Títulos de sección (h2) | 112 | 600 | 28 → 44 px | Frase normal, sin mayúsculas forzadas |
-| Menú | 112 | 500 | 13 px | Mayúsculas, espaciado 0.06em. Único otro lugar con mayúsculas |
+| Menú | 100 | 500 | 12 px (13 px desde 1536 px) | Mayúsculas, espaciado 0.05em. Único otro lugar con mayúsculas. Con 11 entradas es lo máximo que cabe en una fila a 1280 px |
 | Texto | 100 | 400 | 17 px, interlínea 1.55 | Ancho de línea máximo 68 caracteres |
 | **Datos técnicos** (medidas, espesores, formato, sustrato) | 75 (condensada) | 500 | 14 px | Números tabulares (`font-variant-numeric: tabular-nums`). Es la "letra de ficha técnica" |
 
@@ -75,7 +75,7 @@ Escritorio (desde 1280 px):
 
 1. **Fila 1** (72 px): buscador a la izquierda (lupa con la palabra "Buscar"; abre la búsqueda sobre el índice del catálogo), **logo centrado**, a la derecha el teléfono de la matriz y el botón **Cotizar** (→ `/contacto`).
 2. **Fila 2** (48 px): las 11 entradas en una sola línea centrada, separadas 28 px, mayúsculas 13 px. La página actual lleva una línea de 2 px en `acento` debajo (no cambia de color el texto). **Sin flechas ni desplegables.**
-3. **En la portada:** transparente sobre la foto con texto blanco y un velo oscuro **uniforme** de 30 % en la foto (no degradado). Al bajar 80 px se vuelve sólido hueso con texto marino y se compacta en una fila de 64 px (logo a la izquierda, entradas, Cotizar).
+3. **En la portada:** transparente sobre la foto con texto blanco y un velo oscuro **uniforme** de 45 % en la foto (no degradado; con 30 % el texto no se leía sobre las cocinas claras). Al bajar 80 px se vuelve sólido hueso con texto marino y la fila 1 baja de 72 a 56 px (las dos filas se conservan).
 4. **En el resto de páginas:** sólido desde el inicio.
 
 Móvil y tableta (menos de 1280 px; con 11 entradas no caben en una fila):
@@ -88,11 +88,11 @@ Móvil y tableta (menos de 1280 px; con 11 entradas no caben en una fila):
 
 En este orden; cada sección con una estructura distinta a la anterior:
 
-1. **Portada a sangre (100 % del alto de pantalla).** Arriba a la izquierda, una línea de texto: "Tableros, maderas y herrajes para fabricar muebles en La Laguna y Durango" [POR CONFIRMAR redacción con el cliente]. Abajo a la izquierda, la **lista grande** MELAMINAS / MDF / MADERAS / HERRAJES: cada palabra es un enlace a su página; al pasar el cursor (o cada 6 s, con pausa al interactuar y respetando `prefers-reduced-motion`) cambia la foto de fondo. Sin carrusel con puntos ni flechas. **Mientras no haya fotos de ambientes:** el fondo es la muestra real del material a sangre (ej. un diseño de melamina), que ya tenemos.
-2. **Ambientes, carril con pestañas** (Cocinas · Clósets · Baños · Comercios [POR CONFIRMAR]): imágenes verticales 3:4 que se deslizan, con el material usado escrito en letra de ficha técnica. **Depende de las fotos de ambientes; sin ellas, la sección no se publica.**
-3. **Explorador de melaminas** (la pieza clave): a la izquierda, la lista de marcas (Todas · Arauco · …); a la derecha, una fila de **muestras altas** con nombre y "Ver diseño →"; arriba, filtros por familia de color. Usa los datos reales del catálogo (159 diseños). Enlaza a `/melaminas` con el filtro aplicado.
-4. **Servicios, bloque partido:** foto real del taller o la máquina a la izquierda (o marcador gris), a la derecha la lista de los 5 servicios con su dato técnico en letra condensada (ej. tolerancia de corte, espesor de canto) tomado de `docs/referencia-sitio-actual.md`. Lista, no tarjetas.
-5. **Sucursales:** foto aérea de la matriz a sangre parcial y, encima en banda hueso, las 4 sucursales en tabla (ciudad, dirección, teléfono, cómo llegar). Sin mapa embebido en la portada (pesa y no aporta en móvil).
+1. **Portada a sangre (100 % del alto de pantalla).** Arriba a la izquierda, una línea de texto: "Tableros, maderas y herrajes para fabricar muebles en La Laguna y Durango" [POR CONFIRMAR redacción con el cliente]. Abajo a la izquierda, la **lista grande** MELAMINAS / MDF / MADERAS / HERRAJES: cada palabra es un enlace a su página; al pasar el cursor (o cada 6 s, con pausa al interactuar y respetando `prefers-reduced-motion`) cambia la foto de fondo. Sin carrusel con puntos ni flechas. Abajo a la derecha, la descripción de la foto activa. **Fotos actuales:** 3 ambientes de fabricantes y 1 de producto tomados del sitio actual (permiso de uso pendiente); se cambian desde el panel (Página de inicio → Lista grande de la portada).
+2. **Catálogo por tipo, carril de imágenes verticales 3:4** (MDF, Aglomerado, Triplay, Maderas, Piedras y Cuarzo, Herrajes…) con el número de líneas en letra de ficha técnica. Usa las fotos de línea del sitio anterior, sin la franja con el nombre. Cuando lleguen fotos de ambientes, se agrega aparte el carril de **Ambientes con pestañas** (Cocinas · Clósets · Baños · Comercios [POR CONFIRMAR]).
+3. **Explorador de melaminas** (la pieza clave): a la izquierda, la lista de marcas (Todas · Arauco · …); a la derecha, una fila de **muestras altas** con nombre y "Ver diseño →"; arriba, filtros por familia de color. Usa los datos reales del catálogo (hoy, el catálogo de prueba). Enlaza a `/melaminas` con el filtro aplicado.
+4. **Servicios, bloque partido:** foto real de la dimensionadora SCM de Madeira a la izquierda, a la derecha la lista de los 5 servicios con su dato técnico en letra condensada (ej. tolerancia de corte, espesor de canto) tomado de `docs/referencia-sitio-actual.md`. Lista, no tarjetas.
+5. **Sucursales:** foto aérea real de la matriz a sangre y, encima en banda hueso, las 4 sucursales en tabla (ciudad, dirección, teléfono, cómo llegar). Sin mapa embebido en la portada (pesa y no aporta en móvil).
 6. **Marcas:** fila de logos en gris, solo con los logos en vector que entregue el cliente. Sin ellos, no hay sección.
 7. **Pie marino:** las 11 entradas del menú, sucursales con teléfono, redes, legales. Sin boletín (no hay contenido para enviar).
 

@@ -4,26 +4,43 @@
     "descripcion": "Comercializadora de tableros, maderas, herrajes y complementos para la fabricación de muebles y espacios, con servicios de corte, enchapado y maquinado CNC."
   },
   "hero": {
-    "titulo": "Grupo Madeira",
-    "subtitulo": "Comercializadora de tableros, maderas, herrajes y complementos para la fabricación de muebles y espacios, con servicios de corte, enchapado y maquinado CNC.",
-    "ctaTexto": "Solicita información",
+    "titulo": "Todo para la fabricación de muebles y espacios",
+    "subtitulo": "Torreón · Gómez Palacio · Durango",
+    "ctaTexto": "Cotizar",
     "ctaEnlace": "/contacto",
-    "imagen": "../../assets/imagenes/inicio/hero.jpg"
+    "imagen": "../../assets/imagenes/inicio/melaminas.jpg"
   },
-  "beneficios": [
-    { "titulo": "Atención personalizada", "texto": "Te acompañamos desde la primera llamada hasta la entrega." },
-    { "titulo": "Experiencia comprobable", "texto": "Años de trabajo con clientes en Torreón y alrededores." },
-    { "titulo": "Respuesta rápida", "texto": "Te contestamos el mismo día hábil por WhatsApp o teléfono." }
-  ],
-  "testimonios": [
-    { "nombre": "Cliente de ejemplo", "texto": "Reemplaza este testimonio por uno real del cliente." }
-  ],
-  "preguntas": [
-    { "pregunta": "¿En qué zonas dan servicio?", "respuesta": "Atendemos Torreón, Coahuila y su zona metropolitana." },
-    { "pregunta": "¿Cómo puedo cotizar?", "respuesta": "Llena el formulario de contacto o escríbenos por WhatsApp." }
-  ],
+  "beneficios": [],
+  "testimonios": [],
+  "preguntas": [],
   "ctaFinal": {
-    "titulo": "¿Listo para empezar?",
-    "texto": "Déjanos tus datos y te contactamos a la brevedad."
-  }
+    "titulo": "Cotiza tu material",
+    "texto": "Dinos qué necesitas y te respondemos con precio y existencia."
+  },
+  "portada": [
+    {
+      "texto": "Melaminas",
+      "enlace": "/melaminas",
+      "imagen": "../../assets/imagenes/inicio/melaminas.jpg",
+      "descripcion": "Cocina con melamina en tono nogal y frentes azul marino (foto de fabricante)"
+    },
+    {
+      "texto": "MDF",
+      "enlace": "/mdf",
+      "imagen": "../../assets/imagenes/inicio/mdf.jpg",
+      "descripcion": "Cocina con frentes de MDF en alto brillo gris (foto de fabricante)"
+    },
+    {
+      "texto": "Maderas",
+      "enlace": "/maderas",
+      "imagen": "../../assets/imagenes/inicio/maderas.jpg",
+      "descripcion": "Tablas de cumarú apiladas"
+    },
+    {
+      "texto": "Herrajes",
+      "enlace": "/herrajes-y-complementos",
+      "imagen": "../../assets/imagenes/inicio/herrajes.jpg",
+      "descripcion": "Cajón de cocina abierto con herrajes de extracción total (foto de fabricante)"
+    }
+  ]
 }

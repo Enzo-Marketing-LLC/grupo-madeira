@@ -1,6 +1,6 @@
 # Mapa del sitio · Grupo Madeira
 
-> **Propuesta** basada en el menú autorizado (`docs/marca/estructura-menu-autorizada.png`) y en la decisión `0004-modelo-del-catalogo.md` (también propuesta). Las rutas de la plantilla (`/productos/…`) se sustituyen cuando se implemente el modelo del catálogo.
+> URLs del catálogo **implementadas** (decisión 0004 aceptada el 2026-12-11). Basado en el menú autorizado (`docs/marca/estructura-menu-autorizada.png`) y en la decisión `0004-modelo-del-catalogo.md`.
 
 ## Menú principal
 
@@ -30,10 +30,11 @@ Melaminas · MDF · Aglomerado · Triplay · Maderas · Piedras y Cuarzo · Herr
 | `/melaminas` | Todos los diseños de melamina, filtro por color y marca | `src/content/disenos/` | — |
 | `/<tipo>` | Tipo de material (MDF, aglomerado, triplay, maderas, piedras y cuarzo, herrajes, más productos) | `src/content/tipos/` + `lineas/` | — |
 | `/<tipo>/<linea>` | Línea (ej. Arauco, Gizir Technomatt) con ficha técnica y sus diseños | `src/content/lineas/<slug>.md` | `cotizar-<linea>` |
-| `/<tipo>/<linea>/<diseno>` | Diseño [POR CONFIRMAR si lleva página propia] | `src/content/disenos/` | `cotizar-<linea>` |
-| `/marcas` y `/marcas/<marca>` | Todas las marcas (fuera del menú; se enlaza desde el pie y desde los filtros) [POR CONFIRMAR si se publica] | `src/content/marcas/` | — |
+| `/<tipo>/<linea>#<diseno>` | Diseño: se amplía en la página de su línea (sin página propia mientras el cliente no lo pida) | `src/content/disenos/` | `cotizar-<linea>` |
+| — | Marcas: por ahora solo como filtro y dato de cada línea (sin páginas propias) | `src/content/marcas/` | — |
 | `/servicios` y `/servicios/<slug>` | Corte, dimensionado, enchapado de cantos, enchapado de tableros, CNC | `src/content/servicios/` | `servicio-<slug>` |
-| `/ambientes` | Ambientes (inspiración) | [POR DEFINIR] | — |
+| `/ambientes` | Ambientes: marcador honesto hasta tener fotos | `src/content/paginas/ambientes.md` | — |
+| `/buscar.json` | Índice de búsqueda del catálogo (no es página) | `src/pages/buscar.json.ts` | — |
 | `/nosotros` | Empresa | `src/content/paginas/nosotros.md` | — |
 | `/sucursales` o dentro de `/contacto` | Matriz, Gómez Palacio, Durango, CEDIS | `src/content/ajustes/sitio.json` | — |
 | `/contacto` | Contacto y cotización | `src/pages/contacto.astro` | `contacto` |
@@ -47,10 +48,11 @@ Inventario completo en `docs/sitio-anterior/urls-paginas.txt` (32), `urls-produc
 
 | URL anterior (WordPress) | URL nueva | Estado |
 |---|---|---|
-| `/producto/<slug>/` (75) | `/<tipo>/<linea>` | ⏳ al implementar el catálogo |
-| `/categoria-producto/…` (20) | `/<tipo>` o `/marcas/<marca>` | ⏳ |
-| `/tienda/`, `/shop/`, `/catalogo/` | `/melaminas` o Inicio [POR DEFINIR] | ⏳ |
-| `/carrito/`, `/finalizar-compra/`, `/mi-cuenta/` | `/contacto` (si no hay venta en línea) | ⏳ |
+| `/producto/<slug>/` (74) | `/<tipo>/<linea>` | ✅ `scripts/generar-redirecciones.mjs` |
+| `/categoria-producto/…` (20) | `/<tipo>` o `/<tipo>/<linea>` | ✅ |
+| `/tienda/`, `/catalogo/`, `/proximamente-catalogo/` | `/melaminas` | ✅ |
+| `/carrito/`, `/finalizar-compra/`, `/mi-cuenta/`, `/cotizacion/` | `/contacto` | ✅ |
 | `/nosotros/`, `/servicios/`, `/contacto/` | misma ruta sin diagonal | ⏳ |
 | `/privacidad/`, `/aviso-legal/`, `/cookies/`, `/terminos/` | rutas legales nuevas | ⏳ |
-| Páginas de herrajes (`/blum-2/`, `/amerock/`, `/sistemas-*`, `/tableros-*`, `/mdf/`, `/complementos/`, `/cubiertas/`) | su tipo o marca | ⏳ |
+| Páginas de herrajes y tableros (`/blum-2/`, `/sistemas-*`, `/tableros-*`, `/complementos/`) | su tipo o línea | ✅ |
+| `/amerock/`, `/cubiertas/`, `/tableros-acusticos/`, `/tarjeta-de-presentacion/` | [POR DEFINIR con el cliente] | ⏳ |

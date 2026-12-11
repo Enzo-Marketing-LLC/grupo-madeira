@@ -31,7 +31,9 @@ for (const paquete of ['playwright', '@playwright/test']) {
   }
 }
 if (!chromium) {
-  console.error('No encontré Playwright. Instálalo con: npm i -D playwright && npx playwright install chromium');
+  console.error(
+    'No encontré Playwright. Instálalo con: npm i -D playwright && npx playwright install chromium',
+  );
   process.exit(1);
 }
 
@@ -89,11 +91,26 @@ mkdirSync(SALIDA, { recursive: true });
 const navegador = await chromium.launch();
 const errores = [];
 for (const ancho of ANCHOS) {
-  const contexto = await navegador.newContext({ viewport: { width: ancho, height: ancho < 800 ? 844 : 900 } });
+  const contexto = await navegador.newContext({
+    viewport: { width: ancho, height: ancho < 800 ? 844 : 900 },
+  });
   const pagina = await contexto.newPage();
-  pagina.on('console', (m) => m.type() === 'error' && errores.push(`${ancho}px ${pagina.url()}: ${m.text()}`));
+  pagina.on(
+    'console',
+    (m) => m.type() === 'error' && errores.push(`${ancho}px ${pagina.url()}: ${m.text()}`),
+  );
   for (const ruta of rutas) {
     await pagina.goto(base + ruta, { waitUntil: 'networkidle' });
+    // Baja por toda la página para que carguen las imágenes diferidas (loading="lazy") y vuelve arriba.
+    await pagina.evaluate(async () => {
+      for (let y = 0; y < document.body.scrollHeight; y += 600) {
+        window.scrollTo(0, y);
+        await new Promise((r) => setTimeout(r, 120));
+      }
+      window.scrollTo(0, 0);
+    });
+    await pagina.waitForLoadState('networkidle');
+    await pagina.waitForTimeout(400);
     const nombre = ruta.replace(/^\/|\/$/g, '').replace(/[^a-z0-9-]+/gi, '_') || 'inicio';
     await pagina.screenshot({ path: join(SALIDA, `${nombre}-${ancho}.png`), fullPage: true });
   }
@@ -102,7 +119,9 @@ for (const ancho of ANCHOS) {
 await navegador.close();
 servidor.close();
 
-console.log(`✓ ${rutas.length * ANCHOS.length} capturas en ${SALIDA}/ (${rutas.length} páginas × ${ANCHOS.join(' y ')} px)`);
+console.log(
+  `✓ ${rutas.length * ANCHOS.length} capturas en ${SALIDA}/ (${rutas.length} páginas × ${ANCHOS.join(' y ')} px)`,
+);
 if (errores.length) {
   console.log('Errores de consola (los de /api/* son normales: aquí no corre el servidor):');
   for (const e of [...new Set(errores)].slice(0, 20)) console.log(`  - ${e}`);

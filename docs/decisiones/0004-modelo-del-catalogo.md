@@ -1,7 +1,7 @@
 # 0004 · Modelo del catálogo (líneas y diseños)
 
 - **Fecha:** 2026-12-10
-- **Estado:** propuesta
+- **Estado:** aceptada por Luis Alan el 2026-12-11, con el ajuste de abajo (mismo día)
 - **Decide:** Luis Alan, con Josué
 
 ## Contexto
@@ -24,7 +24,7 @@
    - A favor: escala sin límite y la edición es cómoda para muchos usuarios.
    - En contra: sale del stack estándar, tiene costo por cliente y el contenido vive fuera del repo.
 
-## Decisión (propuesta)
+## Decisión
 
 **Opción 1 mientras el catálogo publicado esté por debajo de ~1,000 diseños**, preparando el paso a la opción 2 sin cambiar el modelo:
 
@@ -43,3 +43,16 @@
 - Cada URL vieja de producto y de categoría (95 en total) necesita su 301 (`docs/mapa-del-sitio.md`).
 - Si se superan ~1,000 diseños, o si el build pasa de ~5 minutos, se mueven las imágenes de diseños a R2 o Cloudflare Images (opción 2) con una nueva decisión.
 - Para revertir: el modelo es contenido en archivos; se puede volver a `productos` y `categorias` con un script.
+
+## Ajuste del 2026-12-11: catálogo de prueba y las imágenes fuera del repo
+
+Luis Alan señaló que guardar las imágenes de todo el catálogo en el repositorio no es buena práctica. Se acepta y se ajusta así:
+
+- **Se conserva el modelo** (tipos, marcas, líneas y diseños; filtro en el navegador; importación con script). Eso no cambia.
+- **Para diseñar y probar solo hay un catálogo de prueba en el repo:** 19 líneas repartidas en todas las secciones del menú y hasta 6 diseños por línea (41 diseños, unos 3 MB de imágenes). Es lo que crea `node scripts/importar-catalogo.mjs` sin opciones.
+- **El catálogo completo no se importa al repo.** Por qué:
+  - cada imagen que entra a git se queda para siempre en el historial, aunque luego se borre o se reemplace;
+  - con ~2,000 diseños serían ~70 MB de originales y varios miles de variantes que el build tiene que procesar cada vez;
+  - el panel (Keystatic) guarda cada imagen subida como un commit, así que el repo crecería con cada cambio del cliente.
+- **Antes de cargar el catálogo real** se escribe la decisión `0005` sobre dónde viven las imágenes. Lo más probable: **Cloudflare R2** (almacenamiento de archivos, ya estamos en Cloudflare) o **Cloudflare Images** (además las redimensiona). En el repo quedarían solo los datos (nombre, línea, color, URL de la imagen) y el panel o un script subiría las imágenes al almacenamiento. Hay que definir con Josué cómo sube imágenes el cliente.
+- Las 301 de las 74 URLs viejas de producto ya existen: van a su línea si está en el catálogo de prueba y, si no, a la página de su tipo (`scripts/generar-redirecciones.mjs`). Al cargar el catálogo completo se vuelven a generar y apuntan a cada línea.

@@ -41,12 +41,13 @@ Reglas:
 
 - **Fidelidad:** no inventes cifras, marcas, medidas, sucursales ni datos legales. Lo marcado [POR CONFIRMAR] no se publica como dato firme; si falta algo, deja el marcador y agrégalo a `docs/pendientes-cliente.md`.
 - No se publican precios (como en el sitio anterior) salvo que el cliente lo pida.
-- El catálogo **no se programa** hasta aceptar la decisión 0004 (cambia las colecciones de la plantilla).
+- Catálogo (decisión 0004, aceptada con ajuste): en el repo **solo hay un catálogo de prueba**; no importes el completo (`--todo`) ni subas imágenes masivas al repo hasta la decisión 0005. `scripts/importar-catalogo.mjs` crea tipos, marcas, líneas y diseños desde `docs/sitio-anterior/*.json` (no sobrescribe lo editado salvo con `--forzar`). La familia de color la propone el script; una persona la confirma en el panel. Las 301 del catálogo las genera `scripts/generar-redirecciones.mjs` dentro de un bloque marcado de `public/_redirects`.
+- Búsqueda: `/buscar.json` (índice generado en el build) + `src/components/Buscador.astro`. Filtros de Melaminas: `src/components/ExploradorDisenos.astro`.
 
 ## Marca
 
-- Color primario: `#00325f` · color secundario: `#00a2e3`
-- Los colores y la tipografía se definen SOLO en `src/styles/global.css` (bloque `@theme`). Usa las clases `bg-marca`, `text-marca-oscuro`, `bg-marca-claro`, `text-tinta`, `text-suave`, `bg-fondo-alt`, `border-borde`. No pongas colores hex sueltos en los componentes.
+- Paleta, tipografía (Archivo con eje de ancho), menú e inicio: `docs/decisiones/0002-direccion-visual.md` (aceptada). Marino `#00325f`, texto `#1a1d21`, acento `#00a2e3` y verde `#3bbd00` **solo decoración**.
+- Los colores y la tipografía se definen SOLO en `src/styles/global.css` (bloque `@theme`). Usa las clases `bg-marca`, `text-tinta`, `text-suave`, `bg-fondo`, `bg-fondo-alt`, `border-borde`, `border-acento` y las utilidades `.boton`, `.boton-secundario`, `.texto-menu`, `.dato-tecnico` y `.canto`. Esquinas rectas y sin sombras en todo el sitio. La única tarjeta es `Muestra.astro`. No pongas colores hex sueltos en los componentes.
 - Tono de voz: español de México, cercano y profesional, de "tú" (ajustar según `docs/brief.md`).
 
 ## Diseño (sin cara de plantilla de IA)
@@ -99,8 +100,10 @@ src/
     ajustes/inicio.json textos de la página de inicio
     servicios/*.md      un archivo por servicio
     paginas/*.md        páginas sueltas (nosotros, aviso de privacidad…) → /<slug>
-    productos/*.md      catálogo → /productos/<slug>
-    categorias/*.json   categorías del catálogo → /productos/categoria/<slug>
+    tipos/*.json        tipos de material del menú → /<tipo> (Melaminas, MDF…)
+    lineas/*.md         líneas (lo que era un "producto" en WooCommerce) → /<tipo>/<linea>
+    disenos/*.json      diseños con familia de color y acabado → se amplían en su línea (#<diseno>)
+    marcas/*.json       marcas (filtro y dato de cada línea)
   assets/imagenes/      imágenes (Astro las optimiza en el build)
   components/           componentes reutilizables (en español: Portada, Seccion, FormularioContacto…)
   layouts/Base.astro    layout de todas las páginas (SEO, analítica, encabezado, pie)
@@ -157,10 +160,10 @@ docs/                   brief, guía de diseño, pendientes del cliente, mapa de
 ## Por completar
 
 - [ ] Brief del negocio en `docs/brief.md`: primera versión lista (2026-12-10), referencias El Sabino y Cosentino (2026-12-11); faltan los [POR CONFIRMAR]
-- [ ] Dirección visual aceptada (`docs/decisiones/0002-direccion-visual.md`, propuesta 2026-12-11)
-- [ ] Corregir `--color-tinta` en `src/styles/global.css` (hoy `#00a2e3`, contraste 2.89: error del arranque) al aplicar la dirección visual
+- [x] Dirección visual aceptada (2026-12-11) y aplicada a menú, inicio, catálogo, servicios y contacto
 - [ ] Pendientes del cliente al día (`docs/pendientes-cliente.md`)
-- [ ] Modelo del catálogo aceptado (`docs/decisiones/0004-modelo-del-catalogo.md`) e importación del catálogo actual
+- [x] Modelo del catálogo aceptado; **catálogo de prueba** importado (19 líneas, 41 diseños)
+- [ ] Decisión 0005: dónde viven las imágenes del catálogo completo (Cloudflare R2 o Images) antes de importarlo con `--todo`
 - [ ] Datos de contacto en `src/content/ajustes/sitio.json`: matriz y redes cargadas del sitio anterior; faltan WhatsApp, horario y sucursales
 - [ ] Logo real (ver `src/components/Logo.astro`) y fotos reales (reemplazar marcadores grises)
 - [ ] Texto de `aviso-de-privacidad` revisado por el cliente

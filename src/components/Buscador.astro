@@ -1,0 +1,96 @@
+---
+// Búsqueda en el catálogo (líneas y diseños) sobre /buscar.json. Se abre con cualquier [data-abrir-buscador].
+import Icono from './Icono.astro';
+---
+
+<dialog
+  id="buscador"
+  aria-label="Buscar en el catálogo"
+  class="m-0 h-dvh max-h-none w-full max-w-none bg-fondo p-0 text-tinta backdrop:bg-tinta/60 xl:mx-auto xl:mt-24 xl:h-auto xl:max-h-[70vh] xl:max-w-2xl"
+>
+  <div class="flex items-center gap-3 border-b border-borde px-5">
+    <Icono nombre="buscar" clase="size-5 shrink-0 text-suave" />
+    <label for="buscador-campo" class="sr-only">
+      Buscar línea o diseño
+    </label>
+    <input
+      id="buscador-campo"
+      type="search"
+      autocomplete="off"
+      placeholder="Busca una línea o un diseño (ej. nogal, Arauco, blanco)"
+      class="h-16 w-full bg-transparent text-lg outline-none placeholder:text-suave"
+    />
+    <button
+      type="button"
+      class="grid size-11 shrink-0 place-items-center"
+      aria-label="Cerrar búsqueda"
+      data-cerrar-buscador
+    >
+      <Icono nombre="cerrar" clase="size-6" />
+    </button>
+  </div>
+  <p id="buscador-estado" class="px-5 py-3 text-sm text-suave" aria-live="polite"></p>
+  <ul id="buscador-resultados" class="overflow-y-auto px-5 pb-5"></ul>
+</dialog>
+
+<script>
+  type Entrada = { n: string; d: string; u: string };
+  const dialogo = document.getElementById('buscador') as HTMLDialogElement | null;
+  const campo = document.getElementById('buscador-campo') as HTMLInputElement | null;
+  const lista = document.getElementById('buscador-resultados');
+  const estado = document.getElementById('buscador-estado');
+  let indice: Entrada[] | null = null;
+  const normalizar = (t: string) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+
+  async function cargar() {
+    if (indice) return indice;
+    const r = await fetch('/buscar.json');
+    indice = (await r.json()) as Entrada[];
+    return indice;
+  }
+
+  async function buscar() {
+    if (!campo || !lista || !estado) return;
+    const q = normalizar(campo.value.trim());
+    lista.replaceChildren();
+    if (q.length < 2) {
+      estado.textContent = '';
+      return;
+    }
+    const palabras = q.split(/\s+/);
+    const resultados = (await cargar()).filter((e) => {
+      const texto = normalizar(`${e.n} ${e.d}`);
+      return palabras.every((p) => texto.includes(p));
+    });
+    estado.textContent = resultados.length
+      ? `${resultados.length} resultado${resultados.length === 1 ? '' : 's'}`
+      : 'Sin resultados. Prueba con otra palabra o escríbenos desde Contacto.';
+    for (const e of resultados.slice(0, 40)) {
+      const li = document.createElement('li');
+      li.className = 'border-b border-borde';
+      const a = document.createElement('a');
+      a.href = e.u;
+      a.className = 'flex min-h-12 flex-col justify-center py-2 hover:text-marca';
+      const n = document.createElement('span');
+      n.className = 'font-medium';
+      n.textContent = e.n;
+      const d = document.createElement('span');
+      d.className = 'dato-tecnico text-suave';
+      d.textContent = e.d;
+      a.append(n, d);
+      a.addEventListener('click', () => dialogo?.close());
+      li.append(a);
+      lista.append(li);
+    }
+  }
+
+  document.querySelectorAll('[data-abrir-buscador]').forEach((b) =>
+    b.addEventListener('click', () => {
+      dialogo?.showModal();
+      campo?.focus();
+      cargar();
+    }),
+  );
+  dialogo?.querySelector('[data-cerrar-buscador]')?.addEventListener('click', () => dialogo.close());
+  campo?.addEventListener('input', buscar);
+</script>

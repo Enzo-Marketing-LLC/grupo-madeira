@@ -1,0 +1,9 @@
+{
+  "nombre": "Blanco Frosty",
+  "linea": "arauco",
+  "familiaColor": "colores",
+  "revisado": false,
+  "acabado": "",
+  "imagen": "../../assets/imagenes/disenos/arauco-blanco-frosty/imagen.jpg",
+  "orden": 3
+}

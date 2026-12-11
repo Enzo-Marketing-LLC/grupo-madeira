@@ -19,6 +19,11 @@
 | ¿Cada diseño necesita página propia o basta con la cuadrícula con ampliación? | Catálogo | decisión `0004-modelo-del-catalogo.md` | ⏳ |
 | Qué catálogos de proveedores se publican completos (hoy hay 226 diseños; podrían ser hasta ~2,000) | Catálogo | `docs/catalogo-actual.md` | ⏳ |
 | Permiso para usar las imágenes de fabricantes (muestras y ambientes) y los renders de Brucco | Catálogo | `src/assets/imagenes/` | ⏳ |
+| Nombres de 11 diseños que en el sitio anterior se llamaban "Nuevo" o repetían otro nombre: se tomaron del archivo de la imagen (Arauco: Espiga, Malta, Oporto, Terra, Turmalina; Vesto: Vizcaya, Marmara, Nougat, Cocoa; Rauvisio Brilliant: Gabbiano, Biggio) | Catálogo | `src/content/disenos/` | ⏳ |
+| Familia de color de los diseños: la propuso el importador por el color promedio; revisarla en el panel (casilla "Familia de color revisada") | Catálogo | panel → Diseños | ⏳ |
+| Descripción de **Teca**: en el sitio anterior es copia de la de Pino Radiata | Catálogo | `src/content/lineas/teca.md` | ⏳ |
+| Qué va en **Más productos** (hoy vacío) y si **Piedras y Cuarzo** = lambrín WPC + placa PVC mármol | Catálogo | `src/content/lineas/` | ⏳ |
+| Fotos de la portada: 3 son ambientes de fabricantes (Arauco/Vesto, Gizir) y 1 de producto, tomadas del sitio actual; confirmar permiso o cambiarlas | Diseño | panel → Página de inicio | ⏳ |
 | Material de **Brucco** (diseños y renders) y de **lambrín acústico** y **cuarzo**: hoy no están en el sitio | Catálogo | `src/content/` | ⏳ |
 | Paleta oficial: el sitio actual usa `#00325F`, `#00A2E3` y `#3BBD00` (tema de Elementor). Confirmar si son los oficiales | Dirección visual | `src/styles/global.css` | ⏳ |
 

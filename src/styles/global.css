@@ -1,55 +1,118 @@
 @import 'tailwindcss';
+/* Archivo con eje de ancho (62 % a 125 %) y de peso. Decisión 0002. */
+@import '@fontsource-variable/archivo/wdth.css';
 
-/* Colores y tipografía de la marca. Cambia aquí y se actualiza todo el sitio. */
+/* Marca de Grupo Madeira (docs/decisiones/0002-direccion-visual.md).
+   Colores y tipografía SOLO aquí. Contrastes verificados contra `fondo` (#f4f2ee) y blanco. */
 @theme {
-  /* marca: color tal cual (decoración, íconos, bordes).
-     marca-oscuro: versión accesible (contraste ≥ 4.5 con blanco) para botones, textos y fondos con texto. */
-  --color-marca: #00325f;
+  --color-marca: #00325f; /* azul marino: encabezado sólido, pie, botón, enlaces. Blanco encima: 12.95 */
   --color-marca-oscuro: #00325f;
-  --color-marca-claro: color-mix(in oklab, var(--color-marca) 12%, white);
-  --color-tinta: #00a2e3;
-  --color-suave: #5b6072;
-  --color-fondo: #ffffff;
-  --color-fondo-alt: #f6f7fb;
-  --color-borde: #e3e5ee;
+  --color-marca-claro: #e6ebf0;
+  --color-tinta: #1a1d21; /* todo el texto. Sobre hueso: 15.13 */
+  --color-suave: #54595f; /* texto secundario y datos técnicos. Sobre hueso: 6.32 */
+  --color-fondo: #f4f2ee; /* hueso */
+  --color-fondo-alt: #ffffff; /* bandas de catálogo: las muestras se ven fieles sobre blanco */
+  --color-borde: #d9d5cc;
+  --color-acento: #00a2e3; /* SOLO decoración (2.89 sobre blanco): línea activa, canto, foco */
+  --color-verde: #3bbd00; /* SOLO logo y estado activo sobre marino (5.22) */
 
-  --font-sans:
-    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-sans: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif;
   --font-titulos: var(--font-sans);
+
+  /* Esquinas rectas y cero sombras en todo el sitio (decisión 0002). */
+  --radius-xs: 0;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-2xl: 0;
+  --radius-3xl: 0;
+  --radius-4xl: 0;
+  --shadow-2xs: 0 0 #0000;
+  --shadow-xs: 0 0 #0000;
+  --shadow-sm: 0 0 #0000;
+  --shadow-md: 0 0 #0000;
+  --shadow-lg: 0 0 #0000;
+  --shadow-xl: 0 0 #0000;
+  --shadow-2xl: 0 0 #0000;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
   }
   body {
     @apply bg-fondo text-tinta font-sans antialiased;
+    font-size: 1.0625rem; /* 17 px */
+    line-height: 1.55;
   }
   h1,
   h2,
   h3,
   h4 {
     font-family: var(--font-titulos);
-    @apply font-bold tracking-tight text-balance;
+    font-stretch: 112%;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
   }
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-marca;
+    outline: 2px solid var(--color-acento);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
 @layer components {
   .contenedor {
-    @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+    @apply mx-auto w-full max-w-[1440px] px-5 lg:px-10;
   }
+
+  /* Botón principal: rectángulo marino, 48 px de alto, frase normal (sin mayúsculas). */
   .boton {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-marca-oscuro px-6 py-3 font-semibold text-white shadow-sm transition hover:brightness-90;
+    @apply inline-flex min-h-12 items-center justify-center gap-2 bg-marca px-6 font-semibold text-white transition-colors hover:bg-tinta;
+    font-stretch: 112%;
   }
+  /* Botón secundario: solo texto subrayado con flecha. */
   .boton-secundario {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border border-current px-6 py-3 font-semibold transition hover:bg-black/5;
+    @apply inline-flex min-h-12 items-center gap-2 font-semibold underline decoration-1 underline-offset-4 hover:decoration-2;
+    font-stretch: 112%;
   }
-  /* Estilos para el contenido en Markdown (servicios, páginas, productos). */
+
+  /* Mayúsculas: SOLO menú y lista de la portada. */
+  .texto-menu {
+    @apply text-[12px] font-medium uppercase 2xl:text-[13px];
+    letter-spacing: 0.05em;
+  }
+
+  /* Letra de ficha técnica: condensada y con números tabulares (no monoespaciada). */
+  .dato-tecnico {
+    @apply text-sm font-medium;
+    font-stretch: 75%;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.01em;
+  }
+
+  /* Firma 2 · el canto: línea de 3 px bajo el título de cada página interior, del ancho del título. */
+  .canto {
+    @apply inline-block pb-3;
+    border-bottom: 3px solid var(--color-acento);
+  }
+
   .prosa {
-    @apply max-w-none leading-relaxed text-tinta;
+    @apply max-w-[68ch] text-tinta;
   }
   .prosa :where(p, ul, ol, blockquote) {
     @apply my-4;
@@ -67,12 +130,9 @@
     @apply list-decimal pl-6;
   }
   .prosa :where(a) {
-    @apply font-medium text-marca-oscuro underline underline-offset-2;
+    @apply font-medium text-marca underline underline-offset-2;
   }
   .prosa :where(blockquote) {
-    @apply border-l-4 border-marca bg-marca-claro px-4 py-3;
-  }
-  .prosa :where(img) {
-    @apply rounded-xl;
+    @apply border-l-2 border-marca pl-4;
   }
 }

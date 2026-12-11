@@ -1,8 +1,8 @@
 ---
+// Pie de página (decisión 0002): marino, con las 11 entradas del menú, sucursales con teléfono, redes y legales.
 import Logo from './Logo.astro';
-import Icono from './Icono.astro';
 import { menuPrincipal, menuLegal } from '@/config/navegacion';
-import { type Sitio, formatoTelefono, direccionEnTexto } from '@/lib/sitio';
+import { type Sitio, formatoTelefono } from '@/lib/sitio';
 
 interface Props {
   sitio: Sitio;
@@ -20,59 +20,21 @@ const etiquetasRedes: Record<string, string> = {
 const anio = new Date().getFullYear();
 ---
 
-<footer class="mt-24 bg-tinta text-white/80">
-  <div class="contenedor grid gap-10 py-14 md:grid-cols-3">
+<footer class="bg-marca text-white">
+  <div class="contenedor grid gap-12 py-16 lg:grid-cols-[1fr_1fr_1.4fr]">
     <div>
-      <Logo nombre={sitio.nombre} claro />
-      <p class="mt-4 max-w-xs text-sm leading-relaxed">{sitio.descripcion}</p>
-    </div>
-    <nav aria-label="Pie de página">
-      <h2 class="text-sm font-semibold uppercase tracking-wider text-white">Navegación</h2>
-      <ul class="mt-4 space-y-2 text-sm">
-        {menuPrincipal.map((item) => (
-          <li>
-            <a href={item.href} class="hover:text-white">
-              {item.texto}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
-    <div>
-      <h2 class="text-sm font-semibold uppercase tracking-wider text-white">Contacto</h2>
-      <ul class="mt-4 space-y-3 text-sm">
-        {sitio.telefono && (
-          <li class="flex items-center gap-2">
-            <Icono nombre="telefono" clase="size-4" />
-            <a href={`tel:+52${sitio.telefono}`} class="hover:text-white">
-              {formatoTelefono(sitio.telefono)}
-            </a>
-          </li>
-        )}
-        {sitio.email && (
-          <li class="flex items-center gap-2">
-            <Icono nombre="correo" clase="size-4" />
-            <a href={`mailto:${sitio.email}`} class="hover:text-white">
-              {sitio.email}
-            </a>
-          </li>
-        )}
-        <li class="flex items-start gap-2">
-          <Icono nombre="ubicacion" clase="mt-0.5 size-4 shrink-0" />
-          {direccionEnTexto(sitio)}
-        </li>
-        {sitio.horario && (
-          <li class="flex items-center gap-2">
-            <Icono nombre="reloj" clase="size-4" />
-            {sitio.horario}
-          </li>
-        )}
-      </ul>
+      <Logo nombre={sitio.nombre} claro clase="h-9 w-auto" />
+      <p class="mt-5 max-w-sm text-white/85">{sitio.descripcion}</p>
       {redes.length > 0 && (
-        <ul class="mt-5 flex flex-wrap gap-3 text-sm">
+        <ul class="mt-6 flex flex-wrap gap-x-6 gap-y-2">
           {redes.map(([red, url]) => (
             <li>
-              <a href={url} rel="noopener" target="_blank" class="font-semibold hover:text-white">
+              <a
+                href={url}
+                rel="noopener"
+                target="_blank"
+                class="underline decoration-white/40 underline-offset-4 hover:decoration-white"
+              >
                 {etiquetasRedes[red] ?? red}
               </a>
             </li>
@@ -80,13 +42,55 @@ const anio = new Date().getFullYear();
         </ul>
       )}
     </div>
+
+    <nav aria-label="Pie de página">
+      <h2 class="text-base">Catálogo y servicios</h2>
+      <ul class="mt-4 grid grid-cols-2 gap-x-6 gap-y-2 text-white/85">
+        {menuPrincipal.map((item) => (
+          <li>
+            <a href={item.href} class="hover:text-white hover:underline">
+              {item.texto}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div>
+      <h2 class="text-base">Sucursales</h2>
+      <ul class="mt-4 divide-y divide-white/15 border-y border-white/15">
+        {sitio.sucursales.map((s) => (
+          <li class="grid gap-1 py-3 sm:grid-cols-[1fr_auto] sm:gap-6">
+            <div>
+              <p class="font-medium">{s.nombre}</p>
+              <p class="text-sm text-white/75">{s.direccion}</p>
+            </div>
+            {s.telefonos[0] && (
+              <a
+                href={`tel:+52${s.telefonos[0]}`}
+                class="dato-tecnico text-base whitespace-nowrap hover:underline"
+              >
+                {formatoTelefono(s.telefonos[0])}
+              </a>
+            )}
+          </li>
+        ))}
+      </ul>
+      {sitio.email && (
+        <p class="mt-4">
+          <a href={`mailto:${sitio.email}`} class="hover:underline">
+            {sitio.email}
+          </a>
+        </p>
+      )}
+    </div>
   </div>
-  <div class="border-t border-white/10">
-    <div class="contenedor flex flex-col gap-3 py-6 text-xs sm:flex-row sm:items-center sm:justify-between">
+  <div class="border-t border-white/15">
+    <div class="contenedor flex flex-col gap-3 py-6 text-sm text-white/75 sm:flex-row sm:items-center sm:justify-between">
       <p>
-        © {anio} {sitio.nombre}. Todos los derechos reservados.
+        © {anio} {sitio.nombre}
       </p>
-      <ul class="flex flex-wrap gap-4">
+      <ul class="flex flex-wrap gap-6">
         {menuLegal.map((item) => (
           <li>
             <a href={item.href} class="hover:text-white">

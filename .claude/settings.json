@@ -8,6 +8,8 @@
       "Bash(npm run build)",
       "Bash(npm run enlaces)",
       "Bash(npm run lighthouse)",
+      "Bash(npm run capturas)",
+      "Bash(npm run capturas:*)",
       "Bash(npm run format)",
       "Bash(npm install)",
       "Bash(npm ci)",

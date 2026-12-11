@@ -82,7 +82,7 @@ export default config({
     brand: { name: 'Grupo Madeira' },
     navigation: {
       Contenido: ['inicio', 'servicios', 'paginas'],
-      Catálogo: ['productos', 'categorias'],
+      Catálogo: ['disenos', 'lineas', 'tipos', 'marcas'],
       Ajustes: ['sitio'],
     },
   },
@@ -109,6 +109,28 @@ export default config({
             }),
           },
           { label: 'Portada' },
+        ),
+        portada: fields.array(
+          fields.object({
+            texto: texto('Palabra (en mayúsculas en el sitio)', { requerido: true }),
+            enlace: texto('Enlace', { description: 'Ej. /melaminas', requerido: true }),
+            imagen: fields.image({
+              label: 'Foto de fondo',
+              description:
+                'Horizontal, mínimo 2000 px de ancho. Foto real del material o de un ambiente con él.',
+              directory: 'src/assets/imagenes/inicio',
+              publicPath: '../../assets/imagenes/inicio/',
+              validation: { isRequired: true },
+            }),
+            descripcion: texto('Descripción de la foto', {
+              description: 'Para personas que no ven la imagen.',
+              requerido: true,
+            }),
+          }),
+          {
+            label: 'Lista grande de la portada (2 a 4 palabras)',
+            itemLabel: (p) => p.fields.texto.value || 'Palabra',
+          },
         ),
         beneficios: fields.array(
           fields.object({
@@ -163,6 +185,18 @@ export default config({
           { label: 'Dirección' },
         ),
         horario: texto('Horario'),
+        sucursales: fields.array(
+          fields.object({
+            nombre: texto('Nombre', { requerido: true }),
+            direccion: texto('Dirección completa', { requerido: true }),
+            telefonos: fields.array(texto('Teléfono', { description: '10 dígitos, sin espacios.' }), {
+              label: 'Teléfonos',
+              itemLabel: (p) => p.value || 'Teléfono',
+            }),
+            correo: texto('Correo'),
+          }),
+          { label: 'Sucursales', itemLabel: (p) => p.fields.nombre.value || 'Sucursal' },
+        ),
         redes: fields.object(
           {
             facebook: fields.url({ label: 'Facebook' }),
@@ -244,54 +278,155 @@ export default config({
       },
     }),
 
-    categorias: collection({
-      label: 'Categorías',
+    // ---------- Catálogo (decisión 0004). Debe coincidir con src/content.config.ts ----------
+
+    tipos: collection({
+      label: 'Tipos de material (menú)',
       slugField: 'nombre',
-      path: 'src/content/categorias/*',
+      path: 'src/content/tipos/*',
       format: { data: 'json' },
       columns: ['nombre', 'orden'],
       schema: {
-        nombre: fields.slug({ name: { label: 'Nombre' } }),
-        descripcion: texto('Descripción', { multiline: true }),
+        nombre: fields.slug({
+          name: { label: 'Nombre' },
+          slug: {
+            label: 'URL',
+            description: 'Cambiarla rompe enlaces: agrega una 301 en public/_redirects.',
+          },
+        }),
+        descripcion: texto('Descripción', {
+          multiline: true,
+          description: 'Una o dos frases bajo el título.',
+        }),
         orden,
       },
     }),
 
-    productos: collection({
-      label: 'Productos',
+    marcas: collection({
+      label: 'Marcas',
       slugField: 'nombre',
-      path: 'src/content/productos/*',
-      format: { contentField: 'contenido' },
-      entryLayout: 'content',
-      columns: ['nombre', 'categoria', 'precio'],
+      path: 'src/content/marcas/*',
+      format: { data: 'json' },
+      columns: ['nombre'],
       schema: {
         nombre: fields.slug({ name: { label: 'Nombre' } }),
-        resumen: texto('Resumen', { multiline: true, requerido: true }),
-        categoria: fields.relationship({
-          label: 'Categoría',
-          collection: 'categorias',
+        logo: fields.image({
+          label: 'Logo',
+          description: 'SVG o PNG con fondo transparente, del fabricante.',
+          directory: 'src/assets/imagenes/marcas',
+          publicPath: '../../assets/imagenes/marcas/',
+        }),
+        propia: fields.checkbox({ label: 'Marca propia de Grupo Madeira', defaultValue: false }),
+        descripcion: texto('Descripción', { multiline: true }),
+      },
+    }),
+
+    lineas: collection({
+      label: 'Líneas',
+      slugField: 'nombre',
+      path: 'src/content/lineas/*',
+      format: { contentField: 'contenido' },
+      entryLayout: 'content',
+      columns: ['nombre', 'tipo', 'grupo'],
+      schema: {
+        nombre: fields.slug({
+          name: { label: 'Nombre' },
+          slug: {
+            label: 'URL',
+            description: 'Cambiarla rompe enlaces: agrega una 301 en public/_redirects.',
+          },
+        }),
+        tipo: fields.relationship({
+          label: 'Tipo de material',
+          collection: 'tipos',
           validation: { isRequired: true },
+        }),
+        grupo: texto('Grupo dentro del tipo', {
+          description: 'Ej. "Alto brillo y supermate", "Enchapados". Vacío = sin grupo.',
+        }),
+        marca: fields.relationship({ label: 'Marca', collection: 'marcas' }),
+        resumen: texto('Resumen', {
+          multiline: true,
+          requerido: true,
+          description: 'Una frase. Se usa en listados y en Google.',
         }),
         imagen: fields.image({
-          label: 'Imagen principal',
-          description: 'Cuadrada o 4:3, mínimo 1000 px.',
-          directory: 'src/assets/imagenes/productos',
-          publicPath: '../../assets/imagenes/productos/',
+          label: 'Imagen',
+          description: 'Foto del tablero o de la línea, mínimo 900 px.',
+          directory: 'src/assets/imagenes/lineas',
+          publicPath: '../../assets/imagenes/lineas/',
+        }),
+        ficha: fields.array(
+          fields.object({
+            dato: texto('Dato', { requerido: true }),
+            valor: texto('Valor', { requerido: true }),
+          }),
+          {
+            label: 'Ficha técnica',
+            description: 'Ej. Formato · 1.22 m x 2.44 m; Espesores · 9 / 12 / 15 / 18 mm.',
+            itemLabel: (p) => `${p.fields.dato.value}: ${p.fields.valor.value}`,
+          },
+        ),
+        orden,
+        urlAnterior: texto('URL en el sitio anterior', {
+          description: 'Para la redirección 301. No la cambies.',
+        }),
+        seo,
+        contenido: contenido('lineas'),
+      },
+    }),
+
+    disenos: collection({
+      label: 'Diseños',
+      slugField: 'nombre',
+      path: 'src/content/disenos/*',
+      format: { data: 'json' },
+      columns: ['nombre', 'linea', 'familiaColor', 'revisado'],
+      schema: {
+        nombre: fields.slug({ name: { label: 'Nombre' } }),
+        linea: fields.relationship({
+          label: 'Línea',
+          collection: 'lineas',
           validation: { isRequired: true },
         }),
-        galeria: fields.array(imagen('productos', 'Imagen'), { label: 'Galería', itemLabel: () => 'Imagen' }),
-        precio: fields.number({
-          label: 'Precio (MXN)',
-          description: 'Opcional. Vacío = se muestra "Cotizar".',
+        familiaColor: fields.select({
+          label: 'Familia de color',
+          options: [
+            { label: 'Blancos', value: 'blancos' },
+            { label: 'Grises y negros', value: 'grises-y-negros' },
+            { label: 'Maderas claras', value: 'maderas-claras' },
+            { label: 'Maderas medias', value: 'maderas-medias' },
+            { label: 'Maderas oscuras', value: 'maderas-oscuras' },
+            { label: 'Piedras y mármoles', value: 'piedras' },
+            { label: 'Colores', value: 'colores' },
+          ],
+          defaultValue: 'blancos',
         }),
-        caracteristicas: fields.array(texto('Característica'), {
-          label: 'Características',
-          itemLabel: (p) => p.value || 'Característica',
+        revisado: fields.checkbox({
+          label: 'Familia de color revisada',
+          description: 'La importación la propone sola; márcalo cuando una persona la confirme.',
+          defaultValue: false,
         }),
-        destacado: fields.checkbox({ label: 'Mostrar en la página de inicio', defaultValue: false }),
+        acabado: fields.select({
+          label: 'Acabado',
+          options: [
+            { label: 'Sin definir', value: '' },
+            { label: 'Mate', value: 'mate' },
+            { label: 'Texturizado', value: 'texturizado' },
+            { label: 'Alto brillo', value: 'alto-brillo' },
+            { label: 'Supermate', value: 'supermate' },
+            { label: 'Espejo', value: 'espejo' },
+          ],
+          defaultValue: '',
+        }),
+        imagen: fields.image({
+          label: 'Muestra',
+          description: 'Cuadrada, mínimo 900 px, el material de frente y sin sombras.',
+          directory: 'src/assets/imagenes/disenos',
+          publicPath: '../../assets/imagenes/disenos/',
+          validation: { isRequired: true },
+        }),
         orden,
-        seo,
-        contenido: contenido('productos'),
       },
     }),
   },

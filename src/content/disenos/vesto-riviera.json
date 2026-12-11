@@ -1,0 +1,9 @@
+{
+  "nombre": "Riviera",
+  "linea": "vesto",
+  "familiaColor": "maderas-oscuras",
+  "revisado": false,
+  "acabado": "",
+  "imagen": "../../assets/imagenes/disenos/vesto-riviera/imagen.jpg",
+  "orden": 2
+}

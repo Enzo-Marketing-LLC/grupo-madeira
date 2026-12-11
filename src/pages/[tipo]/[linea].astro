@@ -1,0 +1,206 @@
+---
+// Página de cada línea (/<tipo>/<linea>): ficha técnica, descripción, diseños con ampliación y cotización.
+// Decisión 0004: los diseños no tienen página propia (pendiente del cliente); se amplían en un diálogo.
+import { render } from 'astro:content';
+import { Image, getImage } from 'astro:assets';
+import Base from '@/layouts/Base.astro';
+import Migas from '@/components/Migas.astro';
+import Muestra from '@/components/Muestra.astro';
+import FormularioContacto from '@/components/FormularioContacto.astro';
+import IconoWhatsApp from '@/components/IconoWhatsApp.astro';
+import Icono from '@/components/Icono.astro';
+import {
+  obtenerLineas,
+  obtenerDisenos,
+  obtenerMarcas,
+  urlTipo,
+  FAMILIAS_COLOR,
+  type Linea,
+} from '@/lib/catalogo';
+import { getEntry } from 'astro:content';
+import { obtenerSitio, enlaceWhatsApp } from '@/lib/sitio';
+
+export async function getStaticPaths() {
+  const lineas = await obtenerLineas();
+  return lineas.map((linea) => ({ params: { tipo: linea.data.tipo.id, linea: linea.id }, props: { linea } }));
+}
+
+const { linea } = Astro.props as { linea: Linea };
+const sitio = await obtenerSitio();
+const tipo = await getEntry(linea.data.tipo);
+const marca = linea.data.marca
+  ? (await obtenerMarcas()).find((m) => m.id === linea.data.marca?.id)
+  : undefined;
+const disenos = await obtenerDisenos({ linea: linea.id });
+const ampliadas = await Promise.all(
+  disenos.map((d) => getImage({ src: d.data.imagen, width: 900, format: 'webp' }).then((i) => i.src)),
+);
+const { Content } = await render(linea);
+const whatsapp = enlaceWhatsApp(sitio.whatsapp, `Hola, me interesa cotizar ${linea.data.nombre}.`);
+const colores = Object.entries(FAMILIAS_COLOR).filter(([c]) =>
+  disenos.some((d) => d.data.familiaColor === c),
+);
+
+const producto = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: linea.data.nombre,
+  description: linea.data.resumen,
+  category: tipo?.data.nombre,
+  brand: marca ? { '@type': 'Brand', name: marca.data.nombre } : undefined,
+  image: linea.data.imagen ? new URL(linea.data.imagen.src, Astro.site).href : undefined,
+};
+---
+
+<Base
+  titulo={linea.data.nombre}
+  tituloSeo={linea.data.seo.titulo}
+  descripcion={linea.data.seo.descripcion || linea.data.resumen}
+  imagen={linea.data.imagen}
+  tipo="product"
+  jsonLd={producto}
+>
+  <Migas
+    items={[
+      { texto: tipo?.data.nombre ?? '', href: urlTipo(linea.data.tipo.id) },
+      { texto: linea.data.nombre },
+    ]}
+  />
+
+  <div class="contenedor grid gap-10 pt-8 pb-16 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+    <div class="order-2 lg:order-1">
+      {linea.data.imagen && (
+        <Image
+          src={linea.data.imagen}
+          alt={`${linea.data.nombre}`}
+          widths={[480, 720, 960]}
+          sizes="(min-width: 1024px) 45vw, 100vw"
+          loading="eager"
+          class="aspect-[4/3] w-full bg-borde object-cover"
+        />
+      )}
+    </div>
+    <div class="order-1 lg:order-2">
+      <h1 class="canto text-4xl sm:text-5xl">{linea.data.nombre}</h1>
+      {(marca || linea.data.grupo) && (
+        <p class="dato-tecnico mt-4 text-suave">
+          {[marca?.data.nombre, linea.data.grupo].filter(Boolean).join(' · ')}
+        </p>
+      )}
+      {linea.data.ficha.length > 0 && (
+        <dl class="mt-8 border-t border-borde">
+          {linea.data.ficha.map((f) => (
+            <div class="grid grid-cols-[8rem_1fr] gap-4 border-b border-borde py-3">
+              <dt class="text-suave">{f.dato}</dt>
+              <dd class="dato-tecnico text-base text-tinta">{f.valor}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      <div class="prosa mt-8">
+        <Content />
+      </div>
+      <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <a href="#cotizar" class="boton">
+          Cotizar {linea.data.nombre}
+        </a>
+        {whatsapp && (
+          <a href={whatsapp} target="_blank" rel="noopener" data-evento="whatsapp" class="boton-secundario">
+            <IconoWhatsApp clase="size-5" /> Por WhatsApp
+          </a>
+        )}
+      </div>
+    </div>
+  </div>
+
+  {disenos.length > 0 && (
+    <section class="bg-fondo-alt py-16" aria-labelledby="titulo-disenos">
+      <div class="contenedor">
+        <div class="flex flex-wrap items-baseline justify-between gap-4">
+          <h2 id="titulo-disenos" class="text-2xl sm:text-3xl">
+            Diseños de {linea.data.nombre}
+          </h2>
+          <p class="dato-tecnico text-suave">
+            {disenos.length} {disenos.length === 1 ? 'diseño' : 'diseños'} · toca uno para ampliarlo
+          </p>
+        </div>
+        {colores.length > 1 && (
+          <p class="dato-tecnico mt-2 text-suave">{colores.map(([, n]) => n).join(' · ')}</p>
+        )}
+        <ul class="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
+          {disenos.map((d, i) => (
+            <li>
+              <Muestra
+                id={d.id}
+                nombre={d.data.nombre}
+                detalle={FAMILIAS_COLOR[d.data.familiaColor]}
+                imagen={d.data.imagen}
+                boton={{ ampliar: ampliadas[i], nombre: d.data.nombre }}
+              />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <section
+    id="cotizar"
+    class="contenedor grid gap-10 py-16 lg:grid-cols-[1fr_1.1fr] lg:gap-16"
+    aria-labelledby="titulo-cotizar"
+  >
+    <div>
+      <h2 id="titulo-cotizar" class="text-2xl sm:text-3xl">
+        Cotiza {linea.data.nombre}
+      </h2>
+      <p class="mt-4 max-w-[52ch] text-suave">
+        Dinos qué diseño, espesor y cuántas piezas necesitas, y en qué sucursal te queda mejor recogerlo. Te
+        respondemos con precio y existencia.
+      </p>
+    </div>
+    <FormularioContacto
+      form={`cotizar-${linea.id}`}
+      textoBoton="Enviar cotización"
+      mensajePorDefecto={`Me interesa ${linea.data.nombre}. Diseño: \nEspesor: \nPiezas: \nSucursal: `}
+    />
+  </section>
+
+  <dialog
+    id="ampliacion"
+    aria-label="Diseño ampliado"
+    class="m-auto max-h-[92dvh] w-[min(92vw,900px)] bg-fondo p-0 backdrop:bg-tinta/80"
+  >
+    <div class="flex items-center justify-between gap-4 border-b border-borde px-4">
+      <p class="font-medium" data-ampliacion-nombre></p>
+      <button
+        type="button"
+        class="grid size-11 place-items-center"
+        aria-label="Cerrar"
+        data-cerrar-ampliacion
+      >
+        <Icono nombre="cerrar" clase="size-6" />
+      </button>
+    </div>
+    <img alt="" class="block max-h-[80dvh] w-full object-contain" data-ampliacion-imagen />
+  </dialog>
+</Base>
+
+<script>
+  const dialogo = document.getElementById('ampliacion') as HTMLDialogElement | null;
+  const img = dialogo?.querySelector<HTMLImageElement>('[data-ampliacion-imagen]');
+  const nombre = dialogo?.querySelector('[data-ampliacion-nombre]');
+  document.querySelectorAll<HTMLButtonElement>('[data-ampliar]').forEach((b) =>
+    b.addEventListener('click', () => {
+      if (!dialogo || !img || !nombre) return;
+      img.src = b.dataset.ampliar!;
+      img.alt = `Muestra de ${b.dataset.nombre}`;
+      nombre.textContent = b.dataset.nombre ?? '';
+      dialogo.showModal();
+    }),
+  );
+  dialogo?.querySelector('[data-cerrar-ampliacion]')?.addEventListener('click', () => dialogo.close());
+  dialogo?.addEventListener('click', (e) => e.target === dialogo && dialogo.close());
+  // Llegada desde la búsqueda o el explorador (#id-del-diseño): abre la ampliación.
+  const destino = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+  destino?.querySelector<HTMLButtonElement>('[data-ampliar]')?.click();
+</script>

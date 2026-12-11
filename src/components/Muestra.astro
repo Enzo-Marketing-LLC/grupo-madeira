@@ -1,0 +1,73 @@
+---
+// Firma 1 · la muestra como unidad (decisión 0002): imagen a sangre, sin marco, y debajo la etiqueta
+// de muestrario en letra condensada, separada por una línea de 1 px. Es la única forma de tarjeta del sitio.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  id?: string;
+  nombre: string;
+  /** Renglón técnico: línea · formato · espesores… */
+  detalle?: string;
+  imagen?: ImageMetadata | null;
+  href?: string;
+  /** Si se pasa, la muestra es un botón con estos atributos data-* (ej. ampliar). */
+  boton?: Record<string, string>;
+  /** Proporción de la imagen: cuadrada (muestras) o vertical 3:4 (carriles). */
+  forma?: 'cuadrada' | 'vertical';
+  sizes?: string;
+  carga?: 'lazy' | 'eager';
+  /** Atributos data-* para filtros y ampliación. */
+  datos?: Record<string, string>;
+  titulo?: 'h2' | 'h3' | 'p';
+}
+const {
+  id,
+  nombre,
+  detalle,
+  imagen,
+  href,
+  boton,
+  forma = 'cuadrada',
+  sizes = '(min-width: 1280px) 16vw, (min-width: 640px) 30vw, 46vw',
+  carga = 'lazy',
+  datos = {},
+  titulo: Titulo = 'h3',
+} = Astro.props;
+const Contenedor = href ? 'a' : boton ? 'button' : 'div';
+const aData = (o: Record<string, string>) =>
+  Object.fromEntries(Object.entries(o).map(([k, v]) => [`data-${k}`, v]));
+const atributosDatos = aData(datos);
+const atributosContenedor = boton
+  ? { type: 'button', 'aria-label': `Ampliar ${nombre}`, ...aData(boton) }
+  : {};
+// Dentro de un botón solo puede haber contenido "en línea": todo va en <span>.
+const TituloFinal = boton ? 'span' : Titulo;
+---
+
+<article id={id} class="muestra group" {...atributosDatos}>
+  <Contenedor href={href} class="block w-full text-left" {...atributosContenedor}>
+    <span
+      class:list={['block overflow-hidden bg-borde', forma === 'vertical' ? 'aspect-[3/4]' : 'aspect-square']}
+    >
+      {imagen ? (
+        <Image
+          src={imagen}
+          alt={`Muestra de ${nombre}`}
+          widths={[240, 360, 540]}
+          sizes={sizes}
+          loading={carga}
+          class="size-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+        />
+      ) : (
+        <span class="grid size-full place-items-center text-sm text-suave">Foto pendiente</span>
+      )}
+    </span>
+    <span class="mt-2 block border-t border-borde pt-2">
+      <TituloFinal class="block leading-tight font-medium group-hover:underline" style="font-stretch: 100%">
+        {nombre}
+      </TituloFinal>
+      {detalle && <span class="dato-tecnico mt-0.5 block text-suave">{detalle}</span>}
+    </span>
+  </Contenedor>
+</article>

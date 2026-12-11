@@ -1,0 +1,9 @@
+{
+  "nombre": "Cairo",
+  "linea": "arauco",
+  "familiaColor": "blancos",
+  "revisado": false,
+  "acabado": "",
+  "imagen": "../../assets/imagenes/disenos/arauco-cairo/imagen.jpg",
+  "orden": 5
+}
