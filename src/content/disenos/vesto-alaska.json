@@ -1,0 +1,9 @@
+{
+  "nombre": "Alaska",
+  "linea": "vesto",
+  "familiaColor": "blancos",
+  "revisado": false,
+  "acabado": "",
+  "imagen": "../../assets/imagenes/disenos/vesto-alaska/imagen.jpg",
+  "orden": 3
+}

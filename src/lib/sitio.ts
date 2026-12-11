@@ -23,10 +23,13 @@ export function enlaceWhatsApp(numero: string, mensaje = '') {
   return `https://wa.me/${internacional}${mensaje ? `?text=${encodeURIComponent(mensaje)}` : ''}`;
 }
 
-/** 3312345678 → 33 1234 5678 */
+/** Ladas de 2 dígitos (CDMX, Guadalajara, Monterrey): 33 1234 5678. Las demás: 871 713 3501. */
 export function formatoTelefono(numero: string) {
   const d = numero.replace(/\D/g, '');
-  return d.length === 10 ? `${d.slice(0, 2)} ${d.slice(2, 6)} ${d.slice(6)}` : numero;
+  if (d.length !== 10) return numero;
+  return ['33', '55', '56', '81'].includes(d.slice(0, 2))
+    ? `${d.slice(0, 2)} ${d.slice(2, 6)} ${d.slice(6)}`
+    : `${d.slice(0, 3)} ${d.slice(3, 6)} ${d.slice(6)}`;
 }
 
 export function direccionEnTexto(sitio: Sitio) {

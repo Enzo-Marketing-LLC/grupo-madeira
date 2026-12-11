@@ -1,22 +1,15 @@
 ---
-// Logo provisional con el nombre del cliente.
-// Para usar el logo real: coloca el archivo en src/assets/logo.svg y reemplaza este componente por
-//   <Image src={logo} alt={nombre} height={40} />
+// Logo de Grupo Madeira. Provisional: PNG del sitio anterior (docs/marca/logo-sitio-anterior.png)
+// hasta recibir el vector (docs/pendientes-cliente.md). La versión blanca se usa sobre fotos y sobre marino.
+import { Image } from 'astro:assets';
+import logo from '@/assets/marca/logo.png';
+import logoBlanco from '@/assets/marca/logo-blanco.png';
 interface Props {
   nombre: string;
   claro?: boolean;
+  clase?: string;
 }
-const { nombre, claro = false } = Astro.props;
+const { nombre, claro = false, clase = 'h-9 w-auto' } = Astro.props;
 ---
 
-<span
-  class:list={[
-    'inline-flex items-center gap-2 text-lg font-extrabold tracking-tight',
-    claro ? 'text-white' : 'text-tinta',
-  ]}
->
-  <span class="grid size-9 place-items-center rounded-xl bg-marca-oscuro text-base text-white">
-    {nombre.trim().charAt(0)}
-  </span>
-  {nombre}
-</span>
+<Image src={claro ? logoBlanco : logo} alt={nombre} height={80} class={clase} loading="eager" />

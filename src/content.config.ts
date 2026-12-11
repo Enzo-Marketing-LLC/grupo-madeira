@@ -4,6 +4,7 @@
 import { defineCollection, reference } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { FAMILIAS_COLOR, ACABADOS } from './lib/familias';
 
 const seo = z
   .object({
@@ -31,6 +32,16 @@ const sitio = defineCollection({
       codigoPostal: z.string().optional().default(''),
     }),
     horario: z.string().optional().default(''),
+    sucursales: z
+      .array(
+        z.object({
+          nombre: z.string(),
+          direccion: z.string(),
+          telefonos: z.array(z.string()).default([]),
+          correo: z.string().optional().default(''),
+        }),
+      )
+      .default([]),
     redes: z.object({
       facebook: z.string().optional().default(''),
       instagram: z.string().optional().default(''),
@@ -71,6 +82,10 @@ const inicio = defineCollection({
         ctaEnlace: z.string(),
         imagen: image(),
       }),
+      // Lista grande de la portada (decisión 0002): cada palabra enlaza a su página y cambia la foto de fondo.
+      portada: z
+        .array(z.object({ texto: z.string(), enlace: z.string(), imagen: image(), descripcion: z.string() }))
+        .default([]),
       beneficios: z.array(z.object({ titulo: z.string(), texto: z.string() })).default([]),
       testimonios: z.array(z.object({ nombre: z.string(), texto: z.string() })).default([]),
       preguntas: z.array(z.object({ pregunta: z.string(), respuesta: z.string() })).default([]),
@@ -103,8 +118,14 @@ const paginas = defineCollection({
     }),
 });
 
-const categorias = defineCollection({
-  loader: glob({ pattern: '**/*.json', base: './src/content/categorias' }),
+// ---------- Catálogo (decisión 0004): tipos → líneas → diseños, y marcas ----------
+
+const claves = <T extends Record<string, string>>(o: T) =>
+  Object.keys(o) as [keyof T & string, ...(keyof T & string)[]];
+
+/** Tipos de material: las entradas de producto del menú (Melaminas, MDF…). URL: /<tipo> */
+const tipos = defineCollection({
+  loader: glob({ pattern: '**/*.json', base: './src/content/tipos' }),
   schema: z.object({
     nombre: z.string(),
     descripcion: z.string().optional().default(''),
@@ -112,21 +133,51 @@ const categorias = defineCollection({
   }),
 });
 
-const productos = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/productos' }),
+const marcas = defineCollection({
+  loader: glob({ pattern: '**/*.json', base: './src/content/marcas' }),
   schema: ({ image }) =>
     z.object({
       nombre: z.string(),
+      logo: image().nullish(),
+      propia: z.boolean().default(false),
+      descripcion: z.string().optional().default(''),
+    }),
+});
+
+/** Líneas: lo que en WooCommerce era un "producto" (Arauco, Gizir Technomatt…). URL: /<tipo>/<linea> */
+const lineas = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/lineas' }),
+  schema: ({ image }) =>
+    z.object({
+      nombre: z.string(),
+      tipo: reference('tipos'),
+      grupo: z.string().optional().default(''),
+      marca: reference('marcas').nullish(),
       resumen: z.string(),
-      categoria: reference('categorias'),
-      imagen: image(),
-      galeria: z.array(image()).default([]),
-      // Precio opcional en MXN. Vacío = "Cotizar".
-      precio: z.number().nullable().optional(),
-      caracteristicas: z.array(z.string()).default([]),
-      destacado: z.boolean().default(false),
+      imagen: image().nullish(),
+      ficha: z.array(z.object({ dato: z.string(), valor: z.string() })).default([]),
       orden: z.number().default(99),
+      urlAnterior: z.string().optional().default(''),
       seo,
+    }),
+});
+
+/** Diseños: cada muestra de una línea, con familia de color y acabado para filtrar. */
+const disenos = defineCollection({
+  loader: glob({ pattern: '**/*.json', base: './src/content/disenos' }),
+  schema: ({ image }) =>
+    z.object({
+      nombre: z.string(),
+      linea: reference('lineas'),
+      familiaColor: z.enum(claves(FAMILIAS_COLOR)),
+      // false = la familia de color la propuso el script de importación y falta revisarla.
+      revisado: z.boolean().default(false),
+      acabado: z
+        .union([z.enum(claves(ACABADOS)), z.literal('')])
+        .optional()
+        .default(''),
+      imagen: image(),
+      orden: z.number().default(99),
     }),
 });
 
@@ -135,6 +186,8 @@ export const collections = {
   inicio,
   servicios,
   paginas,
-  categorias,
-  productos,
+  tipos,
+  marcas,
+  lineas,
+  disenos,
 };

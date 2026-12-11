@@ -1,36 +1,133 @@
 # 0002 · Dirección visual
 
-- **Fecha:** 2026-12-10
-- **Estado:** propuesta (no se diseña ninguna página hasta que esté aceptada)
+- **Fecha:** 2026-12-11
+- **Estado:** aceptada por Luis Alan el 2026-12-11
 - **Decide:** Luis Alan
 
-> Se llena con `/direccion-visual` a partir de `docs/brief.md`, las referencias y el material real del cliente. Reglas generales: `docs/diseno.md`.
+> Reglas generales: `docs/diseno.md`. Referencias y material del cliente: `docs/brief.md`, `docs/referencias/`, `docs/sitio-anterior/`.
 
 ## Contexto
 
-- Qué tiene que lograr el sitio (del brief):
-- Quién lo usa y desde dónde (móvil / escritorio):
-- Material real disponible (logo, fotos, catálogos) y lo que falta:
+- **Qué tiene que lograr el sitio:** que un carpintero, fabricante de muebles, arquitecto o diseñador encuentre el material (tipo, línea, diseño, color) y pida cotización a la sucursal correcta. Sin venta en línea ni precios.
+- **Quién lo usa y desde dónde:** carpinteros y fabricantes desde el celular, muchas veces en taller o en obra, para enseñar un diseño al cliente final; arquitectos y diseñadores en escritorio, comparando colores. [POR CONFIRMAR con Analytics del sitio actual.]
+- **Material real disponible:** 226 muestras de diseño en buena calidad (1024 px, cuadradas), fotos aéreas de la matriz y del CEDIS, fotos de producto del sitio actual, logo solo en PNG. **Falta:** logo en vector, fotos de ambientes con sus materiales, permiso de uso de las imágenes de fabricantes y confirmación de la paleta (todo en `docs/pendientes-cliente.md`).
+- **Indicaciones de Luis Alan (2026-12-11):** menú solo con la barra superior (sin submenús); **estilo del menú como El Sabino** y **página de inicio como Cosentino**; y que no se note que es una página hecha con IA.
 
 ## Referencias
 
+Capturas en 1440 y 390 px en `docs/referencias/`.
+
 | Referencia | Qué se toma | Qué no se toma y por qué |
 |---|---|---|
-| | | |
+| [Grupo El Sabino](https://www.grupoelsabino.com.mx/) (menú) | Logo centrado con las categorías en una fila debajo; mayúsculas pequeñas y espaciadas solo en el menú; encabezado transparente sobre la foto de portada que se vuelve sólido al bajar; buscador visible; en móvil: menú, logo y buscador | Barra de anuncios en carrusel, carrito (aquí no se vende en línea), flechas de desplegable (no hay submenús), íconos de redes arriba, portada en carrusel con puntos, burbuja de WhatsApp tapando contenido, Poppins |
+| [Cosentino](https://www.cosentino.com/es/) (inicio) | Portada a sangre con la lista de aplicaciones en mayúsculas grandes que cambian la foto; carril de imágenes altas con pestañas; explorador de colores con marcas a la izquierda y muestras altas; galería de ambientes con pestañas; bloques partidos foto/texto que alternan; aire generoso; esquinas rectas; cero sombras | Su tipografía delgada y ancha (Madeira vende tableros, no mármol de lujo: necesita más peso), su gris-beige tal cual, boletín, bloques corporativos y de tecnología, sus fotos y textos |
+| Propuesta de estructura de ENZO (`docs/marca/estructura-menu-autorizada.png`) | Orden y nombres de la barra | Submenús, pie y logo de ENZO (tachados) |
+| Vitalab (otro cliente de ENZO que también parte de Cosentino) | Nada | Madeira no debe parecer hermano de Vitalab: otra tipografía, color oscuro dominante distinto y firmas propias (abajo) |
 
 ## Decisión
 
-- **Carácter en una frase** (ej. "almacén de materiales ordenado, táctil, sin adornos"):
-- **Tipografía:** familia de títulos y de texto, pesos y cuándo se usan mayúsculas.
-- **Paleta:** colores de marca `#00325f` / `#00a2e3`, neutros, y qué color lleva cada cosa (botón principal, enlaces, fondos). Contrastes verificados (≥ 4.5 a 1 en texto).
-- **Geometría:** esquinas, líneas, sombras (o su ausencia), ancho del contenedor.
-- **Fotografía e imagen:** qué tipo de foto, encuadre y tratamiento; qué se hace mientras no haya fotos.
-- **Firmas visuales propias** (1 o 2): recursos que solo tiene este cliente.
-- **Estructura:** cómo se varía el ritmo entre secciones; qué bloques sí y cuáles no.
-- **Patrones prohibidos adicionales** para este cliente (además de `docs/diseno.md`):
+### Carácter en una frase
+
+**Almacén de tableros bien ordenado:** el material a la vista, a tamaño grande, con la precisión de un taller (medidas, espesores, cantos) y la calma de una sala de exhibición.
+
+### Tipografía
+
+Una sola familia con eje de ancho: **Archivo** (variable, autoalojada con `@fontsource-variable/archivo/wdth.css`, ancho de 62 % a 125 %, licencia OFL). El contraste viene del **ancho**, no de mezclar fuentes:
+
+| Uso | Ancho (`wdth`) | Peso | Tamaño (móvil → escritorio) | Notas |
+|---|---|---|---|---|
+| Lista de la portada (MELAMINAS / MDF / MADERAS / HERRAJES) | 125 (expandida) | 300 la inactiva, 600 la activa | 44 → 112 px | Mayúsculas. Único lugar con títulos muy grandes |
+| Títulos de sección (h2) | 112 | 600 | 28 → 44 px | Frase normal, sin mayúsculas forzadas |
+| Menú | 100 | 500 | 12 px (13 px desde 1536 px) | Mayúsculas, espaciado 0.05em. Único otro lugar con mayúsculas. Con 11 entradas es lo máximo que cabe en una fila a 1280 px |
+| Texto | 100 | 400 | 17 px, interlínea 1.55 | Ancho de línea máximo 68 caracteres |
+| **Datos técnicos** (medidas, espesores, formato, sustrato) | 75 (condensada) | 500 | 14 px | Números tabulares (`font-variant-numeric: tabular-nums`). Es la "letra de ficha técnica" |
+
+**Por qué Archivo y no otra:** las fuentes que hoy delatan una página hecha con IA son Inter, Poppins, Outfit, Space Grotesk, DM Sans, Manrope, Plus Jakarta Sans, Geist, Bricolage Grotesque y la pareja "serif elegante (Fraunces, Playfair, Instrument Serif) + sans". Archivo nació para textos editoriales y técnicos, y su eje de ancho da una voz propia sin una segunda familia. No usamos fuente monoespaciada para los datos técnicos (es otro tic de "página de IA"): para eso está el ancho condensado.
+
+### Paleta
+
+[POR CONFIRMAR con el cliente que estos son sus colores oficiales; hoy salen del tema del sitio anterior.]
+
+| Variable (`global.css`) | Color | Para qué | Contraste |
+|---|---|---|---|
+| `marca` | `#00325F` azul marino | Encabezado sólido, pie, botón principal, enlaces | Blanco sobre él 12.95; sobre hueso 11.58 |
+| `tinta` | `#1A1D21` casi negro | Todo el texto | Sobre hueso 15.13 |
+| `suave` | `#54595F` gris | Texto secundario, datos técnicos | Sobre hueso 6.32 |
+| `fondo` | `#F4F2EE` hueso | Fondo general (cálido, como pide la propuesta de ENZO) | — |
+| `fondo-alt` | `#FFFFFF` | Bandas de catálogo (las muestras se ven fieles sobre blanco) | — |
+| `acento` | `#00A2E3` azul | **Solo decoración** (línea activa del menú, línea de cota, foco) | 2.89 sobre blanco: **nunca texto pequeño** |
+| `verde` | `#3BBD00` verde del logo | Solo en el logo y, sobre marino, el estado activo (5.22) | 2.48 sobre blanco: nunca texto sobre claro |
+| `borde` | `#D9D5CC` | Líneas de 1 px | — |
+
+- El color lo ponen **las muestras y las fotos**. La interfaz se queda en hueso, blanco, marino y casi negro.
+- **Corrige un error del arranque:** el generador puso `#00A2E3` como color de todo el texto (`--color-tinta`) y su contraste es 2.89 a 1. Al aplicar esta dirección, `tinta` pasa a `#1A1D21`. Ya se corrigió también en enzo-start: la pregunta del generador ahora es "color del texto" y rechaza colores sin contraste.
+
+### Geometría
+
+- **Esquinas rectas** en todo (tarjetas, botones, campos, imágenes). Ni una pastilla redondeada.
+- **Cero sombras.** La separación se hace con líneas de 1 px (`borde`) y con cambios de fondo hueso/blanco.
+- Contenedor de 1440 px con márgenes de 20 px (móvil) y 40 px (escritorio); las fotos de portada y de ambientes van **a sangre**.
+- Botón principal: rectángulo marino, texto blanco en Archivo 112/600 frase normal, 48 px de alto. Botón secundario: solo texto subrayado con flecha →. Sin degradados, sin `hover` que crezca.
+
+### Menú (estilo El Sabino, adaptado)
+
+Escritorio (desde 1280 px):
+
+1. **Fila 1** (72 px): buscador a la izquierda (lupa con la palabra "Buscar"; abre la búsqueda sobre el índice del catálogo), **logo centrado**, a la derecha el teléfono de la matriz y el botón **Cotizar** (→ `/contacto`).
+2. **Fila 2** (48 px): las 11 entradas en una sola línea centrada, separadas 28 px, mayúsculas 13 px. La página actual lleva una línea de 2 px en `acento` debajo (no cambia de color el texto). **Sin flechas ni desplegables.**
+3. **En la portada:** transparente sobre la foto con texto blanco y un velo oscuro **uniforme** de 45 % en la foto (no degradado; con 30 % el texto no se leía sobre las cocinas claras). Al bajar 80 px se vuelve sólido hueso con texto marino y la fila 1 baja de 72 a 56 px (las dos filas se conservan).
+4. **En el resto de páginas:** sólido desde el inicio.
+
+Móvil y tableta (menos de 1280 px; con 11 entradas no caben en una fila):
+
+- Una fila de 60 px: menú (tres líneas) a la izquierda, logo al centro, lupa a la derecha.
+- El menú abre un panel a pantalla completa en marino: las 11 entradas en Archivo 112/500 a 24 px, una por renglón con línea divisoria; abajo, teléfonos de las 4 sucursales y botón de WhatsApp. Cierra con Esc y con la X; el foco queda atrapado mientras está abierto.
+- Accesibilidad: `<nav aria-label="Principal">`, `aria-current="page"`, enlace "Saltar al contenido", foco visible con contorno `acento` de 2 px.
+
+### Página de inicio (estilo Cosentino, adaptado)
+
+En este orden; cada sección con una estructura distinta a la anterior:
+
+1. **Portada a sangre (100 % del alto de pantalla).** Arriba a la izquierda, una línea de texto: "Tableros, maderas y herrajes para fabricar muebles en La Laguna y Durango" [POR CONFIRMAR redacción con el cliente]. Abajo a la izquierda, la **lista grande** MELAMINAS / MDF / MADERAS / HERRAJES: cada palabra es un enlace a su página; al pasar el cursor (o cada 6 s, con pausa al interactuar y respetando `prefers-reduced-motion`) cambia la foto de fondo. Sin carrusel con puntos ni flechas. Abajo a la derecha, la descripción de la foto activa. **Fotos actuales:** 3 ambientes de fabricantes y 1 de producto tomados del sitio actual (permiso de uso pendiente); se cambian desde el panel (Página de inicio → Lista grande de la portada).
+2. **Catálogo por tipo, carril de imágenes verticales 3:4** (MDF, Aglomerado, Triplay, Maderas, Piedras y Cuarzo, Herrajes…) con el número de líneas en letra de ficha técnica. Usa las fotos de línea del sitio anterior, sin la franja con el nombre. Cuando lleguen fotos de ambientes, se agrega aparte el carril de **Ambientes con pestañas** (Cocinas · Clósets · Baños · Comercios [POR CONFIRMAR]).
+3. **Explorador de melaminas** (la pieza clave): a la izquierda, la lista de marcas (Todas · Arauco · …); a la derecha, una fila de **muestras altas** con nombre y "Ver diseño →"; arriba, filtros por familia de color. Usa los datos reales del catálogo (hoy, el catálogo de prueba). Enlaza a `/melaminas` con el filtro aplicado.
+4. **Servicios, bloque partido:** foto real de la dimensionadora SCM de Madeira a la izquierda, a la derecha la lista de los 5 servicios con su dato técnico en letra condensada (ej. tolerancia de corte, espesor de canto) tomado de `docs/referencia-sitio-actual.md`. Lista, no tarjetas.
+5. **Sucursales:** foto aérea real de la matriz a sangre y, encima en banda hueso, las 4 sucursales en tabla (ciudad, dirección, teléfono, cómo llegar). Sin mapa embebido en la portada (pesa y no aporta en móvil).
+6. **Marcas:** fila de logos en gris, solo con los logos en vector que entregue el cliente. Sin ellos, no hay sección.
+7. **Pie marino:** las 11 entradas del menú, sucursales con teléfono, redes, legales. Sin boletín (no hay contenido para enviar).
+
+### Firmas visuales propias
+
+1. **La muestra como unidad.** Cada diseño se muestra como una pieza de muestrario: imagen a sangre sin marco, y debajo una **etiqueta de muestrario** en letra condensada (nombre · línea · formato · espesores), separada por una línea de 1 px. Se usa igual en el explorador, en las páginas de tipo y en la ampliación del diseño. No hay otra forma de tarjeta en el sitio.
+2. **El canto.** Una línea de 3 px en `acento` bajo el título de cada página interior, del ancho exacto del título, como el canto enchapado de un tablero (Madeira enchapa cantos). Es el único adorno del sitio; no se repite por sección.
+
+### Patrones prohibidos adicionales (además de `docs/diseno.md`)
+
+- Carruseles con puntos o flechas en la portada; cualquier movimiento que no respete `prefers-reduced-motion`.
+- Desplegables o megamenús (el cliente pidió solo barra superior).
+- Burbuja flotante de WhatsApp que tape contenido o botones en móvil: WhatsApp va en el encabezado móvil, en el panel del menú y en cada ficha.
+- Bloques de "por qué elegirnos", "nuestros valores" o cifras ("+30 años", "+1,000 clientes") sin dato confirmado por el cliente.
+- Fotos de banco o generadas con IA. Si no hay foto real, marcador gris liso con la nota del pendiente.
+- Texto sobre foto sin el velo uniforme; texto en `acento` o en verde sobre fondo claro.
+- Más mayúsculas que las del menú y la lista de la portada.
+
+### Cómo se evita la "cara de página hecha con IA"
+
+| Lo que delata a una página de IA | Cómo lo evita esta dirección |
+|---|---|
+| Inter, Poppins, Outfit, Space Grotesk; o serif elegante + sans | Archivo con su eje de ancho como única voz |
+| Hero centrado, título, subtítulo y dos botones | Portada de Cosentino: lista de materiales que cambia la foto, alineada a la izquierda |
+| Tarjetas redondeadas con sombra y un ícono en un cuadrito | Esquinas rectas, cero sombras, una sola forma de tarjeta: la muestra de muestrario |
+| Antetítulo en mayúsculas en cada sección | Mayúsculas solo en el menú y en la lista de la portada |
+| Degradados, manchas difusas, vidrio esmerilado | Hueso, blanco y marino lisos; el color lo dan las muestras |
+| Secciones que se repiten con la misma estructura | Orden fijo de 7 secciones, cada una con estructura distinta |
+| Cifras y testimonios de relleno | Solo datos técnicos reales (espesores, formatos, sucursales) |
+| Textos genéricos ("soluciones innovadoras") | Textos del cliente y del sitio actual; [POR CONFIRMAR] donde falte |
 
 ## Consecuencias
 
-- Las clases y variables se definen en `src/styles/global.css`; los componentes no llevan estilos sueltos.
-- Qué queda pendiente del cliente para cumplir esta dirección (va a `docs/pendientes-cliente.md`).
-- Cómo se revisa: capturas en 390 px y 1440 px con `/revisar-diseno` en cada PR de diseño.
+- `src/styles/global.css` se reescribe con esta paleta y tipografía (Archivo reemplaza a la fuente actual; se agrega `@fontsource-variable/archivo`), y se quitan `rounded-full` y `shadow-sm` de `.boton`.
+- El encabezado de la plantilla (`Encabezado.astro` o equivalente) se rehace con el menú de dos filas y el panel móvil; `src/config/navegacion.ts` queda con las 11 entradas planas.
+- La portada y el explorador de melaminas dependen de la decisión `0004-modelo-del-catalogo.md` (índice JSON de diseños con marca y familia de color).
+- **Pendientes del cliente** que condicionan esta dirección (en `docs/pendientes-cliente.md`): paleta oficial, logo en vector, fotos de ambientes, permiso de uso de imágenes de fabricantes, logos de marcas en vector.
+- Cómo se revisa: `npm run build && npm run capturas` en 390 y 1440 px y `/revisar-diseno` en cada PR de diseño, comparando contra `docs/referencias/` para tomar la idea **sin** copiar la composición exacta.

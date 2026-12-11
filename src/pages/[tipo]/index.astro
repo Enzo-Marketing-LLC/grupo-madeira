@@ -1,0 +1,115 @@
+---
+// Página de cada tipo de material del menú (/melaminas, /mdf…). Decisiones 0002 y 0004.
+// Melaminas muestra todos los diseños con filtro por marca y color; los demás tipos, sus líneas por grupo.
+import { Image } from 'astro:assets';
+import Base from '@/layouts/Base.astro';
+import Migas from '@/components/Migas.astro';
+import ExploradorDisenos from '@/components/ExploradorDisenos.astro';
+import {
+  obtenerTipos,
+  obtenerLineas,
+  agruparLineas,
+  urlLinea,
+  disenosParaExplorador,
+  type Tipo,
+} from '@/lib/catalogo';
+import { obtenerSitio } from '@/lib/sitio';
+
+export async function getStaticPaths() {
+  const tipos = await obtenerTipos();
+  return tipos.map((tipo) => ({ params: { tipo: tipo.id }, props: { tipo } }));
+}
+
+const { tipo } = Astro.props as { tipo: Tipo };
+const sitio = await obtenerSitio();
+const lineas = await obtenerLineas(tipo.id);
+const grupos = agruparLineas(lineas);
+const disenos = await disenosParaExplorador(tipo.id);
+const esExplorador = tipo.id === 'melaminas' && disenos.length > 0;
+const descripcion =
+  tipo.data.descripcion ||
+  (esExplorador
+    ? `${disenos.length} diseños de melamina de ${new Set(disenos.map((d) => d.marca)).size} marcas en ${sitio.nombre}. Filtra por marca y color y cotiza en tu sucursal.`
+    : `${tipo.data.nombre} en ${sitio.nombre}: ${lineas
+        .map((l) => l.data.nombre)
+        .slice(0, 6)
+        .join(', ')}. Cotiza en Torreón, Gómez Palacio y Durango.`);
+---
+
+<Base titulo={tipo.data.nombre} descripcion={descripcion}>
+  <Migas items={[{ texto: tipo.data.nombre }]} />
+  <div class="contenedor pt-8 pb-20">
+    <header class="max-w-3xl">
+      <h1 class="canto text-4xl sm:text-5xl">{tipo.data.nombre}</h1>
+      {tipo.data.descripcion && <p class="mt-5 text-lg text-suave">{tipo.data.descripcion}</p>}
+      {lineas.length > 0 && !esExplorador && (
+        <p class="dato-tecnico mt-5 text-suave">
+          {lineas.length} {lineas.length === 1 ? 'línea' : 'líneas'}
+        </p>
+      )}
+    </header>
+
+    {esExplorador && (
+      <div class="mt-10">
+        <ExploradorDisenos disenos={disenos} variante="cuadricula" />
+        <h2 class="mt-20 text-2xl sm:text-3xl">Las {lineas.length} líneas de melamina</h2>
+      </div>
+    )}
+
+    {lineas.length === 0 ? (
+      <div class="mt-10 max-w-2xl border-t border-borde pt-8">
+        <p class="text-lg">Estamos preparando esta sección del catálogo.</p>
+        <p class="mt-3 text-suave">
+          Mientras tanto, pregúntanos por lo que buscas y te decimos si lo tenemos en existencia.
+        </p>
+        <a href="/contacto" class="boton mt-6">
+          Preguntar por un producto
+        </a>
+      </div>
+    ) : (
+      grupos.map((g) => (
+        <section class="mt-12" aria-labelledby={g.nombre ? `grupo-${g.nombre}` : undefined}>
+          {g.nombre && grupos.length > 1 && (
+            <h2 id={`grupo-${g.nombre}`} class="border-b border-borde pb-3 text-2xl">
+              {g.nombre}
+            </h2>
+          )}
+          <ul class="divide-y divide-borde">
+            {g.lineas.map((l) => (
+              <li>
+                <a
+                  href={urlLinea(l)}
+                  class="group grid gap-5 py-6 sm:grid-cols-[10rem_1fr_auto] sm:items-center sm:gap-8"
+                >
+                  <div class="aspect-[4/3] overflow-hidden bg-borde sm:aspect-square">
+                    {l.data.imagen && (
+                      <Image
+                        src={l.data.imagen}
+                        alt=""
+                        widths={[320, 480]}
+                        sizes="(min-width: 640px) 10rem, 100vw"
+                        class="size-full object-cover"
+                      />
+                    )}
+                  </div>
+                  <div>
+                    <h3 class="text-xl group-hover:underline">{l.data.nombre}</h3>
+                    <p class="mt-2 max-w-[68ch] text-suave">{l.data.resumen}</p>
+                    {l.data.ficha.length > 0 && (
+                      <p class="dato-tecnico mt-3 text-suave">
+                        {l.data.ficha.map((f) => `${f.dato} ${f.valor}`).join(' · ')}
+                      </p>
+                    )}
+                  </div>
+                  <span class="boton-secundario" aria-hidden="true">
+                    Ver <span>→</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    )}
+  </div>
+</Base>

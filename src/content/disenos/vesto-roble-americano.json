@@ -1,0 +1,9 @@
+{
+  "nombre": "Roble Americano",
+  "linea": "vesto",
+  "familiaColor": "maderas-claras",
+  "revisado": false,
+  "acabado": "",
+  "imagen": "../../assets/imagenes/disenos/vesto-roble-americano/imagen.jpg",
+  "orden": 5
+}

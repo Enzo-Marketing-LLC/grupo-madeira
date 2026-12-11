@@ -1,0 +1,286 @@
+---
+// Explorador de diseños (decisión 0002, idea tomada del explorador de colores de Cosentino).
+// - variante "carril" (inicio): marcas a la izquierda y una fila de muestras altas que se desliza.
+// - variante "cuadricula" (/melaminas): filtros por marca y familia de color, todos los diseños.
+// El filtro corre en el navegador sobre atributos data-*, sin servidor (decisión 0004).
+import Muestra from './Muestra.astro';
+import type { ImageMetadata } from 'astro';
+import { FAMILIAS_COLOR } from '@/lib/familias';
+
+export interface DisenoExplorador {
+  id: string;
+  nombre: string;
+  imagen: ImageMetadata;
+  marca: string;
+  marcaNombre: string;
+  color: keyof typeof FAMILIAS_COLOR;
+  linea: string;
+  url: string;
+}
+
+interface Props {
+  disenos: DisenoExplorador[];
+  variante: 'carril' | 'cuadricula';
+  /** Carril: muestras por marca. */
+  porMarca?: number;
+  enlaceTodos?: string;
+}
+const { disenos, variante, porMarca = 12, enlaceTodos } = Astro.props;
+
+const marcas = [...new Map(disenos.map((d) => [d.marca, d.marcaNombre])).entries()].sort((a, b) =>
+  a[1].localeCompare(b[1], 'es'),
+);
+const colores = Object.entries(FAMILIAS_COLOR).filter(([c]) => disenos.some((d) => d.color === c));
+
+// Carril: las primeras N de cada marca, y para "Todas" una mezcla alternando marcas.
+let carril: (DisenoExplorador & { grupos: string })[] = [];
+if (variante === 'carril') {
+  const porCadaMarca = marcas.map(([m]) => disenos.filter((d) => d.marca === m));
+  const mezcla: DisenoExplorador[] = [];
+  for (let i = 0; mezcla.length < porMarca && i < 50; i++)
+    for (const lista of porCadaMarca) if (lista[i] && mezcla.length < porMarca) mezcla.push(lista[i]);
+  const ids = new Set<string>();
+  const elegidos = [...mezcla, ...porCadaMarca.flatMap((l) => l.slice(0, porMarca))].filter(
+    (d) => !ids.has(d.id) && ids.add(d.id),
+  );
+  carril = elegidos.map((d) => {
+    const grupos = [
+      mezcla.includes(d) ? 'todas' : '',
+      disenos
+        .filter((x) => x.marca === d.marca)
+        .slice(0, porMarca)
+        .includes(d)
+        ? d.marca
+        : '',
+    ]
+      .filter(Boolean)
+      .join(' ');
+    return { ...d, grupos };
+  });
+}
+---
+
+{variante === 'carril' ? (
+  <div class="explorador grid gap-8 lg:grid-cols-[13rem_1fr]" data-explorador="carril">
+    <div>
+      <p id="marcas-carril" class="dato-tecnico text-suave">
+        Marcas
+      </p>
+      <ul
+        class="mt-3 flex gap-x-5 gap-y-1 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible"
+        aria-labelledby="marcas-carril"
+      >
+        <li>
+          <button
+            type="button"
+            class="filtro-texto"
+            data-filtro="grupo"
+            data-valor="todas"
+            aria-pressed="true"
+          >
+            Todas las marcas
+          </button>
+        </li>
+        {marcas.map(([m, nombre]) => (
+          <li>
+            <button
+              type="button"
+              class="filtro-texto"
+              data-filtro="grupo"
+              data-valor={m}
+              aria-pressed="false"
+            >
+              {nombre}
+            </button>
+          </li>
+        ))}
+      </ul>
+      {enlaceTodos && (
+        <a href={enlaceTodos} class="boton-secundario mt-4 hidden lg:inline-flex" data-enlace-todos>
+          Ver las {disenos.length} melaminas <span aria-hidden="true">→</span>
+        </a>
+      )}
+    </div>
+    <div
+      class="-mr-5 overflow-x-auto lg:-mr-10"
+      tabindex="0"
+      aria-label="Muestras de melamina, desliza para ver más"
+    >
+      <ul class="flex gap-4 pr-5 pb-4 lg:pr-10">
+        {carril.map((d) => (
+          <li
+            class="w-40 shrink-0 sm:w-48"
+            data-grupos={d.grupos}
+            hidden={!d.grupos.split(' ').includes('todas')}
+          >
+            <Muestra
+              nombre={d.nombre}
+              detalle={d.marcaNombre}
+              imagen={d.imagen}
+              href={d.url}
+              forma="vertical"
+              sizes="12rem"
+            />
+          </li>
+        ))}
+      </ul>
+    </div>
+    {enlaceTodos && (
+      <a href={enlaceTodos} class="boton-secundario lg:hidden" data-enlace-todos>
+        Ver las {disenos.length} melaminas <span aria-hidden="true">→</span>
+      </a>
+    )}
+  </div>
+) : (
+  <div class="explorador" data-explorador="cuadricula">
+    <div class="grid gap-5 border-y border-borde py-5 lg:grid-cols-[auto_1fr] lg:gap-x-10">
+      <p id="filtro-marca" class="dato-tecnico pt-1 text-suave">
+        Marca
+      </p>
+      <ul class="flex flex-wrap gap-x-5 gap-y-2" aria-labelledby="filtro-marca">
+        <li>
+          <button type="button" class="filtro-texto" data-filtro="marca" data-valor="" aria-pressed="true">
+            Todas
+          </button>
+        </li>
+        {marcas.map(([m, nombre]) => (
+          <li>
+            <button
+              type="button"
+              class="filtro-texto"
+              data-filtro="marca"
+              data-valor={m}
+              aria-pressed="false"
+            >
+              {nombre}
+            </button>
+          </li>
+        ))}
+      </ul>
+      <p id="filtro-color" class="dato-tecnico pt-1 text-suave">
+        Color
+      </p>
+      <ul class="flex flex-wrap gap-x-5 gap-y-2" aria-labelledby="filtro-color">
+        <li>
+          <button type="button" class="filtro-texto" data-filtro="color" data-valor="" aria-pressed="true">
+            Todos
+          </button>
+        </li>
+        {colores.map(([c, nombre]) => (
+          <li>
+            <button
+              type="button"
+              class="filtro-texto"
+              data-filtro="color"
+              data-valor={c}
+              aria-pressed="false"
+            >
+              {nombre}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <p class="dato-tecnico mt-5 text-suave" aria-live="polite" data-cuenta>
+      {disenos.length} diseños
+    </p>
+    <ul class="mt-4 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
+      {disenos.map((d) => (
+        <li data-marca={d.marca} data-color={d.color}>
+          <Muestra
+            id={d.id}
+            nombre={d.nombre}
+            detalle={`${d.marcaNombre} · ${FAMILIAS_COLOR[d.color]}`}
+            imagen={d.imagen}
+            href={d.url}
+          />
+        </li>
+      ))}
+    </ul>
+    <p class="mt-8 hidden text-suave" data-vacio>
+      No hay diseños con esa combinación. Prueba con otro color o{' '}
+      <a href="/contacto" class="underline">
+        pregúntanos
+      </a>
+      : tenemos más de lo que está publicado.
+    </p>
+  </div>
+)}
+
+<style>
+  .filtro-texto {
+    min-height: 2.75rem;
+    text-align: left;
+    color: var(--color-suave);
+    text-decoration-line: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+    white-space: nowrap;
+  }
+  .filtro-texto:hover {
+    color: var(--color-tinta);
+  }
+  .filtro-texto[aria-pressed='true'] {
+    color: var(--color-tinta);
+    font-weight: 600;
+    text-decoration-color: var(--color-acento);
+  }
+</style>
+
+<script>
+  for (const explorador of document.querySelectorAll<HTMLElement>('[data-explorador]')) {
+    const botones = [...explorador.querySelectorAll<HTMLButtonElement>('[data-filtro]')];
+    const estado: Record<string, string> = {};
+    const aplicar = () => {
+      if (explorador.dataset.explorador === 'carril') {
+        const g = estado.grupo || 'todas';
+        explorador.querySelectorAll<HTMLElement>('[data-grupos]').forEach((li) => {
+          li.hidden = !li.dataset.grupos!.split(' ').includes(g);
+        });
+        explorador.querySelectorAll<HTMLAnchorElement>('[data-enlace-todos]').forEach((a) => {
+          const url = new URL(a.href);
+          if (g === 'todas') url.searchParams.delete('marca');
+          else url.searchParams.set('marca', g);
+          a.href = url.pathname + url.search;
+        });
+        return;
+      }
+      let visibles = 0;
+      explorador.querySelectorAll<HTMLElement>('[data-marca]').forEach((li) => {
+        const ok =
+          (!estado.marca || li.dataset.marca === estado.marca) &&
+          (!estado.color || li.dataset.color === estado.color);
+        li.hidden = !ok;
+        if (ok) visibles++;
+      });
+      const cuenta = explorador.querySelector('[data-cuenta]');
+      if (cuenta) cuenta.textContent = `${visibles} diseño${visibles === 1 ? '' : 's'}`;
+      explorador.querySelector('[data-vacio]')?.classList.toggle('hidden', visibles > 0);
+      const url = new URL(location.href);
+      for (const k of ['marca', 'color'])
+        estado[k] ? url.searchParams.set(k, estado[k]) : url.searchParams.delete(k);
+      history.replaceState(null, '', url);
+    };
+    const elegir = (filtro: string, valor: string) => {
+      estado[filtro] = valor;
+      botones
+        .filter((b) => b.dataset.filtro === filtro)
+        .forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.valor === valor)));
+    };
+    botones.forEach((b) =>
+      b.addEventListener('click', () => {
+        elegir(b.dataset.filtro!, b.dataset.valor!);
+        aplicar();
+      }),
+    );
+    if (explorador.dataset.explorador === 'cuadricula') {
+      const params = new URL(location.href).searchParams;
+      for (const k of ['marca', 'color']) {
+        const v = params.get(k);
+        if (v && botones.some((b) => b.dataset.filtro === k && b.dataset.valor === v)) elegir(k, v);
+      }
+      aplicar();
+    }
+  }
+</script>

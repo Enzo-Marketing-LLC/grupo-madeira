@@ -1,10 +1,14 @@
 ---
-titulo: Nosotros
-descripcion: Conoce a Grupo Madeira, Comercializadora de tableros, maderas y herrajes para la fabricación de muebles en Torreón, Coahuila.
+titulo: Empresa
+descripcion: Grupo Madeira nació en 1996 en Torreón como comercializadora de madera de pino. Hoy vende tableros, maderas, herrajes y complementos para fabricar muebles.
 mostrarFormulario: false
 seo:
   titulo: ''
   descripcion: ''
 ---
 
-Cuenta la historia del negocio, su misión y lo que lo hace diferente. Reemplaza este texto con información real del cliente (ver docs/brief.md).
+Nacimos en 1996 como una comercializadora de madera de pino. Con los años nos convertimos en una comercializadora de productos para la fabricación de muebles y espacios: tableros, maderas, herrajes y complementos, con servicios de corte, enchapado y maquinado CNC.
+
+En 2019 lanzamos **Mademel**, nuestra marca de tableros melamínicos fabricados en México.
+
+Tenemos la matriz y un centro de distribución en Torreón, y sucursales en Gómez Palacio y Durango.

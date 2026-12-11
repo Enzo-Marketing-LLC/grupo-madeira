@@ -11,19 +11,43 @@
 | Giro | Comercializadora de tableros, maderas y herrajes para la fabricación de muebles |
 | Ubicación | Torreón, Coahuila |
 | Descripción | Comercializadora de tableros, maderas, herrajes y complementos para la fabricación de muebles y espacios, con servicios de corte, enchapado y maquinado CNC. |
-| Dominio | grupomadeira.com |
+| Dominio | grupomadeira.com (sitio anterior en WordPress + WooCommerce, mismo dominio) |
 | Repositorio | Enzo-Marketing-LLC/grupo-madeira |
 | Agencia | ENZO Marketing |
 | Responsable de la cuenta | Luis Alan |
-| Responsable de desarrollo | Josué (revisa y aprueba todos los PR) |
+| Responsable de desarrollo | Luis Alan revisa y aprueba los PR por ahora (Josué se incorporará después) |
 | Tipo de proyecto | astro-cms (creado con enzo-start el 2026-12-10) |
 
 Más contexto del negocio: `docs/brief.md`. Contactos y accesos: `docs/responsables.md` y `docs/accesos.md`.
 
+## Fuentes de contenido (fuente de verdad)
+
+Antes de redactar o cambiar textos, consulta estos archivos. Son la **única** fuente para datos del negocio:
+
+| Archivo | Úsalo para |
+|---|---|
+| `docs/brief.md` | Negocio, objetivos, menú autorizado, catálogo y lo que está **[POR CONFIRMAR]** |
+| `docs/marca/estructura-menu-autorizada.png` | Estructura del menú **autorizada por el cliente**: **solo la barra superior**; lo tachado en amarillo (submenús, pie, logo de ENZO) no aplica |
+| `docs/referencia-sitio-actual.md` | Textos del sitio anterior, sucursales y teléfonos, servicios con sus datos técnicos |
+| `docs/catalogo-actual.md` | Tamaño del catálogo, líneas y diseños, diferencias con el menú autorizado |
+| `docs/sitio-anterior/*.json` | Datos para importar: productos, diseños (con imagen), categorías |
+| `docs/sitio-anterior/urls-*.txt` | URLs del sitio anterior que necesitan 301 |
+| `docs/referencias/*.jpg` | Capturas de las referencias: El Sabino (estilo del menú) y Cosentino (estilo del inicio). Se toma la idea, no la composición exacta |
+| `docs/sitio-anterior/*.jpg` | Capturas del sitio anterior (referencia de lo que hay, no de cómo debe verse) |
+| `docs/decisiones/0002-direccion-visual.md` | Dirección visual propuesta: tipografía, paleta, menú, inicio y firmas |
+| `docs/decisiones/0004-modelo-del-catalogo.md` | Modelo propuesto: marcas, tipos, líneas y diseños |
+
+Reglas:
+
+- **Fidelidad:** no inventes cifras, marcas, medidas, sucursales ni datos legales. Lo marcado [POR CONFIRMAR] no se publica como dato firme; si falta algo, deja el marcador y agrégalo a `docs/pendientes-cliente.md`.
+- No se publican precios (como en el sitio anterior) salvo que el cliente lo pida.
+- Catálogo (decisión 0004, aceptada con ajuste): en el repo **solo hay un catálogo de prueba**; no importes el completo (`--todo`) ni subas imágenes masivas al repo hasta la decisión 0005. `scripts/importar-catalogo.mjs` crea tipos, marcas, líneas y diseños desde `docs/sitio-anterior/*.json` (no sobrescribe lo editado salvo con `--forzar`). La familia de color la propone el script; una persona la confirma en el panel. Las 301 del catálogo las genera `scripts/generar-redirecciones.mjs` dentro de un bloque marcado de `public/_redirects`.
+- Búsqueda: `/buscar.json` (índice generado en el build) + `src/components/Buscador.astro`. Filtros de Melaminas: `src/components/ExploradorDisenos.astro`.
+
 ## Marca
 
-- Color primario: `#00325f` · color secundario: `#00a2e3`
-- Los colores y la tipografía se definen SOLO en `src/styles/global.css` (bloque `@theme`). Usa las clases `bg-marca`, `text-marca-oscuro`, `bg-marca-claro`, `text-tinta`, `text-suave`, `bg-fondo-alt`, `border-borde`. No pongas colores hex sueltos en los componentes.
+- Paleta, tipografía (Archivo con eje de ancho), menú e inicio: `docs/decisiones/0002-direccion-visual.md` (aceptada). Marino `#00325f`, texto `#1a1d21`, acento `#00a2e3` y verde `#3bbd00` **solo decoración**.
+- Los colores y la tipografía se definen SOLO en `src/styles/global.css` (bloque `@theme`). Usa las clases `bg-marca`, `text-tinta`, `text-suave`, `bg-fondo`, `bg-fondo-alt`, `border-borde`, `border-acento` y las utilidades `.boton`, `.boton-secundario`, `.texto-menu`, `.dato-tecnico` y `.canto`. Esquinas rectas y sin sombras en todo el sitio. La única tarjeta es `Muestra.astro`. No pongas colores hex sueltos en los componentes.
 - Tono de voz: español de México, cercano y profesional, de "tú" (ajustar según `docs/brief.md`).
 
 ## Diseño (sin cara de plantilla de IA)
@@ -36,7 +60,7 @@ Más contexto del negocio: `docs/brief.md`. Contactos y accesos: `docs/responsab
 ## Reglas de trabajo (metodología IA first de ENZO)
 
 1. Todo cambio empieza en un **issue** y se hace en una **rama** (`claude/…`, `feat/…`, `fix/…`), nunca directo en `main`.
-2. Cada rama termina en un **pull request** con vista previa. **Josué revisa y aprueba**: no se hace merge sin revisión humana.
+2. Cada rama termina en un **pull request** con vista previa. **Luis Alan revisa y aprueba** (por ahora; después Josué): no se hace merge sin revisión humana.
 3. **Secretos**: nunca en el repo ni en el chat. Van en Cloudflare (Variables and secrets) o en GitHub (Secrets). Si necesitas uno, pídelo y explica dónde cargarlo.
 4. **Nunca** uses credenciales ni bases de datos de producción en una sesión de IA. Para probar, usa claves de prueba o el modo prueba.
 5. Antes de abrir el PR corre los comandos de verificación (abajo) y explica en la descripción qué cambió y cómo probarlo.
@@ -48,6 +72,7 @@ Más contexto del negocio: `docs/brief.md`. Contactos y accesos: `docs/responsab
 - Tailwind CSS 4 (configuración en CSS, sin `tailwind.config`)
 - [Keystatic](https://keystatic.com/docs) como panel de edición (`/keystatic`); el contenido vive en el repo como Markdown/JSON
 - Cloudflare Workers (archivos estáticos + Worker) con `@astrojs/cloudflare`; vista previa por PR con Workers Builds
+- **Pre-producción** en GitHub Pages (`.github/workflows/preprod.yml`): estático, sin formularios, `noindex`; se publica al hacer merge a `main` o a mano. `scripts/preparar-preprod.mjs` ajusta las rutas a la subcarpeta de Pages. No sustituye a producción
 - Formularios → `/api/lead` → ENZO CRM (API de intake, header `X-Api-Key`)
 - Analítica GTM / GA4 / Meta Pixel con aviso de consentimiento (Consent Mode v2)
 
@@ -76,8 +101,10 @@ src/
     ajustes/inicio.json textos de la página de inicio
     servicios/*.md      un archivo por servicio
     paginas/*.md        páginas sueltas (nosotros, aviso de privacidad…) → /<slug>
-    productos/*.md      catálogo → /productos/<slug>
-    categorias/*.json   categorías del catálogo → /productos/categoria/<slug>
+    tipos/*.json        tipos de material del menú → /<tipo> (Melaminas, MDF…)
+    lineas/*.md         líneas (lo que era un "producto" en WooCommerce) → /<tipo>/<linea>
+    disenos/*.json      diseños con familia de color y acabado → se amplían en su línea (#<diseno>)
+    marcas/*.json       marcas (filtro y dato de cada línea)
   assets/imagenes/      imágenes (Astro las optimiza en el build)
   components/           componentes reutilizables (en español: Portada, Seccion, FormularioContacto…)
   layouts/Base.astro    layout de todas las páginas (SEO, analítica, encabezado, pie)
@@ -133,10 +160,12 @@ docs/                   brief, guía de diseño, pendientes del cliente, mapa de
 
 ## Por completar
 
-- [ ] Brief del negocio en `docs/brief.md`, con referencias visuales
-- [ ] Dirección visual aceptada (`docs/decisiones/0002-direccion-visual.md`)
+- [ ] Brief del negocio en `docs/brief.md`: primera versión lista (2026-12-10), referencias El Sabino y Cosentino (2026-12-11); faltan los [POR CONFIRMAR]
+- [x] Dirección visual aceptada (2026-12-11) y aplicada a menú, inicio, catálogo, servicios y contacto
 - [ ] Pendientes del cliente al día (`docs/pendientes-cliente.md`)
-- [ ] Datos reales de contacto, dirección y redes en `src/content/ajustes/sitio.json`
+- [x] Modelo del catálogo aceptado; **catálogo de prueba** importado (19 líneas, 41 diseños)
+- [ ] Decisión 0005: dónde viven las imágenes del catálogo completo (Cloudflare R2 o Images) antes de importarlo con `--todo`
+- [ ] Datos de contacto en `src/content/ajustes/sitio.json`: matriz y redes cargadas del sitio anterior; faltan WhatsApp, horario y sucursales
 - [ ] Logo real (ver `src/components/Logo.astro`) y fotos reales (reemplazar marcadores grises)
 - [ ] Texto de `aviso-de-privacidad` revisado por el cliente
 - [ ] IDs de GTM / GA4 / Meta Pixel

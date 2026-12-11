@@ -3,19 +3,19 @@
   "descripcion": "Comercializadora de tableros, maderas, herrajes y complementos para la fabricación de muebles y espacios, con servicios de corte, enchapado y maquinado CNC.",
   "telefono": "8717133501",
   "whatsapp": "",
-  "mensajeWhatsapp": "Hola, vi su página web y me gustaría recibir información.",
+  "mensajeWhatsapp": "Hola, vi su página web y me gustaría cotizar.",
   "email": "ventas@grupomadeira.com",
   "direccion": {
-    "calle": "",
+    "calle": "Diagonal Reforma 2583 Ote.",
     "colonia": "",
     "ciudad": "Torreón",
     "estado": "Coahuila",
-    "codigoPostal": ""
+    "codigoPostal": "27030"
   },
-  "horario": "Lunes a viernes de 9:00 a 18:00",
+  "horario": "",
   "redes": {
-    "facebook": "",
-    "instagram": "",
+    "facebook": "https://www.facebook.com/grupomadeiramx/",
+    "instagram": "https://www.instagram.com/grupo_madeira/",
     "tiktok": "",
     "linkedin": "",
     "youtube": ""
@@ -27,5 +27,40 @@
   },
   "crm": {
     "campania": "grupo-madeira-web"
-  }
+  },
+  "sucursales": [
+    {
+      "nombre": "Matriz Torreón",
+      "direccion": "Diagonal Reforma 2583 Ote., Torreón, Coah., C.P. 27030",
+      "telefonos": [
+        "8717133501",
+        "8717938017",
+        "8717229494",
+        "8717135109"
+      ],
+      "correo": "ventas@grupomadeira.com"
+    },
+    {
+      "nombre": "Sucursal Gómez Palacio",
+      "direccion": "Blvd. Lázaro Cárdenas 260, Parque Industrial Lagunero, Gómez Palacio, Dgo., C.P. 35070",
+      "telefonos": [
+        "8717502320"
+      ],
+      "correo": "r.orozco@grupomadeira.com"
+    },
+    {
+      "nombre": "Sucursal Durango",
+      "direccion": "Blvd. Francisco Villa 3111, Col. Granjas, Durango, Dgo., C.P. 34304",
+      "telefonos": [
+        "6188337555"
+      ],
+      "correo": "ventas@grupomadeira.com"
+    },
+    {
+      "nombre": "Centro de distribución",
+      "direccion": "Parque Industrial Mieleras S/N, Torreón, Coah.",
+      "telefonos": [],
+      "correo": "ventas@grupomadeira.com"
+    }
+  ]
 }

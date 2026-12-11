@@ -1,33 +1,93 @@
 ---
+// Encabezado (decisión 0002, estilo de referencia: El Sabino).
+// Escritorio (≥ 1280 px): fila 1 con buscador, logo centrado y Cotizar; fila 2 con las 11 entradas, sin submenús.
+// Menos de 1280 px: menú a la izquierda, logo al centro, buscador a la derecha; el menú abre un panel a pantalla completa.
+// En la portada (`sobreFoto`) va transparente sobre la foto y se vuelve sólido al bajar 80 px.
 import Logo from './Logo.astro';
 import Icono from './Icono.astro';
+import IconoWhatsApp from './IconoWhatsApp.astro';
+import Buscador from './Buscador.astro';
 import { menuPrincipal } from '@/config/navegacion';
+import { type Sitio, formatoTelefono, enlaceWhatsApp } from '@/lib/sitio';
 
 interface Props {
-  nombre: string;
+  sitio: Sitio;
+  sobreFoto?: boolean;
 }
-const { nombre } = Astro.props;
+const { sitio, sobreFoto = false } = Astro.props;
 const actual = Astro.url.pathname.replace(/\/$/, '') || '/';
-const activo = (href: string) => (href === '/' ? actual === '/' : actual.startsWith(href));
+const activo = (href: string) => actual === href || actual.startsWith(`${href}/`);
+const whatsapp = enlaceWhatsApp(sitio.whatsapp, sitio.mensajeWhatsapp);
 ---
 
-<header class="sticky top-0 z-40 border-b border-borde bg-white/90 backdrop-blur">
-  <div class="contenedor flex h-16 items-center justify-between gap-4">
-    <a href="/" title="Ir al inicio">
-      <Logo nombre={nombre} />
-    </a>
+<header
+  id="encabezado"
+  data-estado={sobreFoto ? 'transparente' : 'solido'}
+  class:list={[
+    'encabezado inset-x-0 top-0 z-40 transition-colors duration-200',
+    sobreFoto ? 'fixed' : 'sticky',
+  ]}
+>
+  <div class="contenedor">
+    <div class="fila-1 grid grid-cols-[1fr_auto_1fr] items-center">
+      <div class="flex items-center">
+        <button
+          type="button"
+          class="-ml-2 grid size-11 place-items-center xl:hidden"
+          aria-label="Abrir menú"
+          aria-controls="panel-menu"
+          aria-expanded="false"
+          data-abrir-menu
+        >
+          <Icono nombre="menu" clase="size-6" />
+        </button>
+        <button
+          type="button"
+          class="texto-menu hidden min-h-11 items-center gap-2 xl:inline-flex"
+          data-abrir-buscador
+        >
+          <Icono nombre="buscar" clase="size-5" />
+          Buscar
+        </button>
+      </div>
 
-    <nav aria-label="Principal" class="hidden md:block">
-      <ul class="flex items-center gap-1">
+      <a href="/" class="block" aria-label={`${sitio.nombre}, ir al inicio`}>
+        <span class="logo-claro">
+          <Logo nombre={sitio.nombre} claro clase="h-8 w-auto xl:h-10" />
+        </span>
+        <span class="logo-color">
+          <Logo nombre={sitio.nombre} clase="h-8 w-auto xl:h-10" />
+        </span>
+      </a>
+
+      <div class="flex items-center justify-end gap-6">
+        {sitio.telefono && (
+          <a href={`tel:+52${sitio.telefono}`} class="dato-tecnico hidden text-[15px] xl:inline">
+            {formatoTelefono(sitio.telefono)}
+          </a>
+        )}
+        <a href="/contacto" class="boton boton-encabezado hidden xl:inline-flex">
+          Cotizar
+        </a>
+        <button
+          type="button"
+          class="-mr-2 grid size-11 place-items-center xl:hidden"
+          aria-label="Buscar en el catálogo"
+          data-abrir-buscador
+        >
+          <Icono nombre="buscar" clase="size-6" />
+        </button>
+      </div>
+    </div>
+
+    <nav aria-label="Principal" class="hidden xl:block">
+      <ul class="flex h-12 items-stretch justify-center gap-x-[18px] 2xl:gap-x-7">
         {menuPrincipal.map((item) => (
-          <li>
+          <li class="flex">
             <a
               href={item.href}
               aria-current={activo(item.href) ? 'page' : undefined}
-              class:list={[
-                'rounded-full px-4 py-2 text-sm font-medium transition hover:bg-fondo-alt',
-                activo(item.href) && 'text-marca-oscuro',
-              ]}
+              class="texto-menu enlace-menu flex items-center border-b-2 border-transparent whitespace-nowrap"
             >
               {item.texto}
             </a>
@@ -35,34 +95,128 @@ const activo = (href: string) => (href === '/' ? actual === '/' : actual.startsW
         ))}
       </ul>
     </nav>
+  </div>
+</header>
 
-    <a href="/contacto" class="boton hidden px-5 py-2 text-sm md:inline-flex">
-      Contáctanos
-    </a>
-
-    <!-- Menú móvil sin JavaScript -->
-    <details class="group relative md:hidden">
-      <summary
-        class="list-none rounded-full p-2 hover:bg-fondo-alt [&::-webkit-details-marker]:hidden"
-        aria-label="Abrir menú"
+<!-- Panel del menú (menos de 1280 px). <dialog> da el foco atrapado y el cierre con Esc. -->
+<dialog
+  id="panel-menu"
+  aria-label="Menú"
+  class="m-0 h-dvh max-h-none w-full max-w-none bg-marca p-0 text-white backdrop:bg-tinta/60"
+>
+  <div class="contenedor flex min-h-full flex-col">
+    <div class="flex h-[60px] items-center justify-between">
+      <Logo nombre={sitio.nombre} claro clase="h-8 w-auto" />
+      <button
+        type="button"
+        class="-mr-2 grid size-11 place-items-center"
+        aria-label="Cerrar menú"
+        data-cerrar-menu
       >
-        <Icono nombre="menu" clase="size-6 group-open:hidden" />
-        <Icono nombre="cerrar" clase="hidden size-6 group-open:block" />
-      </summary>
-      <nav
-        aria-label="Móvil"
-        class="absolute right-0 mt-2 w-60 rounded-2xl border border-borde bg-white p-2 shadow-xl"
-      >
-        <ul>
-          {menuPrincipal.map((item) => (
-            <li>
-              <a href={item.href} class="block rounded-xl px-4 py-3 font-medium hover:bg-fondo-alt">
-                {item.texto}
+        <Icono nombre="cerrar" clase="size-6" />
+      </button>
+    </div>
+    <nav aria-label="Principal (móvil)" class="mt-4">
+      <ul class="border-t border-white/20">
+        {menuPrincipal.map((item) => (
+          <li class="border-b border-white/20">
+            <a
+              href={item.href}
+              aria-current={activo(item.href) ? 'page' : undefined}
+              class="flex min-h-14 items-center text-2xl font-medium aria-[current=page]:text-verde"
+              style="font-stretch: 112%"
+            >
+              {item.texto}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <div class="mt-auto space-y-4 py-8">
+      {whatsapp && (
+        <a
+          href={whatsapp}
+          target="_blank"
+          rel="noopener"
+          data-evento="whatsapp"
+          class="boton w-full bg-white text-marca hover:bg-fondo"
+        >
+          <IconoWhatsApp clase="size-5" /> Escríbenos por WhatsApp
+        </a>
+      )}
+      <ul class="space-y-3">
+        {sitio.sucursales
+          .filter((s) => s.telefonos.length)
+          .map((s) => (
+            <li class="flex items-baseline justify-between gap-4 border-b border-white/20 pb-3">
+              <span>{s.nombre}</span>
+              <a href={`tel:+52${s.telefonos[0]}`} class="dato-tecnico text-base">
+                {formatoTelefono(s.telefonos[0])}
               </a>
             </li>
           ))}
-        </ul>
-      </nav>
-    </details>
+      </ul>
+    </div>
   </div>
-</header>
+</dialog>
+
+<Buscador />
+
+<style>
+  /* Estado transparente (solo portada, arriba de todo): texto blanco y logo blanco. */
+  .encabezado[data-estado='transparente'] {
+    color: #fff;
+    background: transparent;
+  }
+  .encabezado[data-estado='solido'] {
+    color: var(--color-marca);
+    background: var(--color-fondo);
+    border-bottom: 1px solid var(--color-borde);
+  }
+  .encabezado[data-estado='transparente'] .logo-color,
+  .encabezado[data-estado='solido'] .logo-claro {
+    display: none;
+  }
+  .fila-1 {
+    height: 60px;
+    transition: height 0.2s;
+  }
+  @media (min-width: 80rem) {
+    .fila-1 {
+      height: 72px;
+    }
+    .encabezado.compacto .fila-1 {
+      height: 56px;
+    }
+  }
+  .enlace-menu:hover,
+  .enlace-menu[aria-current='page'] {
+    border-bottom-color: var(--color-acento);
+  }
+  .encabezado[data-estado='transparente'] .boton-encabezado {
+    background: #fff;
+    color: var(--color-marca);
+  }
+</style>
+
+<script>
+  const encabezado = document.getElementById('encabezado');
+  const sobreFoto = encabezado?.dataset.estado === 'transparente';
+  const alBajar = () => {
+    if (!encabezado) return;
+    const abajo = window.scrollY > 80;
+    encabezado.classList.toggle('compacto', abajo);
+    if (sobreFoto) encabezado.dataset.estado = abajo ? 'solido' : 'transparente';
+  };
+  alBajar();
+  window.addEventListener('scroll', alBajar, { passive: true });
+
+  const panel = document.getElementById('panel-menu') as HTMLDialogElement | null;
+  const botonMenu = document.querySelector<HTMLButtonElement>('[data-abrir-menu]');
+  botonMenu?.addEventListener('click', () => {
+    panel?.showModal();
+    botonMenu.setAttribute('aria-expanded', 'true');
+  });
+  panel?.querySelector('[data-cerrar-menu]')?.addEventListener('click', () => panel.close());
+  panel?.addEventListener('close', () => botonMenu?.setAttribute('aria-expanded', 'false'));
+</script>

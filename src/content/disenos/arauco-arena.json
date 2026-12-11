@@ -1,0 +1,9 @@
+{
+  "nombre": "Arena",
+  "linea": "arauco",
+  "familiaColor": "maderas-claras",
+  "revisado": false,
+  "acabado": "",
+  "imagen": "../../assets/imagenes/disenos/arauco-arena/imagen.jpg",
+  "orden": 1
+}

@@ -1,0 +1,162 @@
+[
+ {
+  "id": 28,
+  "padre": 24,
+  "slug": "aglomerado",
+  "nombre": "Aglomerado",
+  "productos": 2,
+  "url": "https://grupomadeira.com/categoria-producto/tableros/aglomerado/"
+ },
+ {
+  "id": 55,
+  "padre": 0,
+  "slug": "arauco",
+  "nombre": "Arauco",
+  "productos": 1,
+  "url": "https://grupomadeira.com/categoria-producto/arauco/"
+ },
+ {
+  "id": 35,
+  "padre": 0,
+  "slug": "complementos",
+  "nombre": "Complementos",
+  "productos": 14,
+  "url": "https://grupomadeira.com/categoria-producto/complementos/"
+ },
+ {
+  "id": 61,
+  "padre": 24,
+  "slug": "kronospan",
+  "nombre": "Kronospan",
+  "productos": 1,
+  "url": "https://grupomadeira.com/categoria-producto/tableros/kronospan/"
+ },
+ {
+  "id": 59,
+  "padre": 0,
+  "slug": "madelam",
+  "nombre": "Madelam",
+  "productos": 2,
+  "url": "https://grupomadeira.com/categoria-producto/madelam/"
+ },
+ {
+  "id": 53,
+  "padre": 24,
+  "slug": "mademel",
+  "nombre": "Mademel",
+  "productos": 1,
+  "url": "https://grupomadeira.com/categoria-producto/tableros/mademel/"
+ },
+ {
+  "id": 23,
+  "padre": 0,
+  "slug": "maderas",
+  "nombre": "Maderas",
+  "productos": 18,
+  "url": "https://grupomadeira.com/categoria-producto/maderas/"
+ },
+ {
+  "id": 26,
+  "padre": 24,
+  "slug": "mdf",
+  "nombre": "MDF",
+  "productos": 4,
+  "url": "https://grupomadeira.com/categoria-producto/tableros/mdf/"
+ },
+ {
+  "id": 27,
+  "padre": 24,
+  "slug": "mdf-grabado",
+  "nombre": "MDF Grabado",
+  "productos": 1,
+  "url": "https://grupomadeira.com/categoria-producto/tableros/mdf-grabado/"
+ },
+ {
+  "id": 29,
+  "padre": 24,
+  "slug": "melamina",
+  "nombre": "Melamina",
+  "productos": 5,
+  "url": "https://grupomadeira.com/categoria-producto/tableros/melamina/"
+ },
+ {
+  "id": 34,
+  "padre": 24,
+  "slug": "osb",
+  "nombre": "OSB",
+  "productos": 1,
+  "url": "https://grupomadeira.com/categoria-producto/tableros/osb/"
+ },
+ {
+  "id": 33,
+  "padre": 24,
+  "slug": "panel-ranurado",
+  "nombre": "Panel Ranurado",
+  "productos": 1,
+  "url": "https://grupomadeira.com/categoria-producto/tableros/panel-ranurado/"
+ },
+ {
+  "id": 60,
+  "padre": 0,
+  "slug": "rehau-2",
+  "nombre": "Rehau",
+  "productos": 4,
+  "url": "https://grupomadeira.com/categoria-producto/rehau-2/"
+ },
+ {
+  "id": 62,
+  "padre": 0,
+  "slug": "revestimiento-de-muros",
+  "nombre": "Revestimiento de Muros",
+  "productos": 2,
+  "url": "https://grupomadeira.com/categoria-producto/revestimiento-de-muros/"
+ },
+ {
+  "id": 57,
+  "padre": 0,
+  "slug": "swiss-krono",
+  "nombre": "Swiss Krono",
+  "productos": 1,
+  "url": "https://grupomadeira.com/categoria-producto/swiss-krono/"
+ },
+ {
+  "id": 24,
+  "padre": 0,
+  "slug": "tableros",
+  "nombre": "Tableros",
+  "productos": 40,
+  "url": "https://grupomadeira.com/categoria-producto/tableros/"
+ },
+ {
+  "id": 31,
+  "padre": 24,
+  "slug": "tableros-alto-brillo-y-mate",
+  "nombre": "Tableros Alto Brillo y Mate",
+  "productos": 7,
+  "url": "https://grupomadeira.com/categoria-producto/tableros/tableros-alto-brillo-y-mate/"
+ },
+ {
+  "id": 30,
+  "padre": 24,
+  "slug": "tableros-enchapados",
+  "nombre": "Tableros Enchapados",
+  "productos": 7,
+  "url": "https://grupomadeira.com/categoria-producto/tableros/tableros-enchapados/"
+ },
+ {
+  "id": 25,
+  "padre": 24,
+  "slug": "triplay",
+  "nombre": "Triplay",
+  "productos": 12,
+  "url": "https://grupomadeira.com/categoria-producto/tableros/triplay/"
+ },
+ {
+  "id": 56,
+  "padre": 0,
+  "slug": "vesto",
+  "nombre": "Vesto",
+  "productos": 1,
+  "url": "https://grupomadeira.com/categoria-producto/vesto/"
+ }
+]
