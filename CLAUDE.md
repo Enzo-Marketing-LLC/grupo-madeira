@@ -76,6 +76,7 @@ Todo entra por uno de tres formularios (`.github/ISSUE_TEMPLATE/`): **Informaci�
 - Si falta un dato para hacerlo bien, **no supongas**: comenta en el issue una pregunta concreta y cambia la etiqueta a `status: needs-info`.
 - `type: client-info` marcado "Provisional, hay que confirmarlo": cárgalo con el marcador **[POR CONFIRMAR]** y agrégalo a `docs/pendientes-cliente.md`; no se publica como dato firme.
 - Archivos en Drive: descárgalos con el conector de Google Drive, optimízalos y guarda en el repo solo lo que el sitio usa. Nunca subas originales pesados ni carpetas completas.
+- Los issues también llegan desde la página «Site Updates» de claude.ai (conector GitHub MCP Server): traen el mismo formato y etiquetas que los formularios.
 - El PR dice `Cierra #N` para que el issue se cierre con el merge. **Issue cerrado = publicado en pre-producción.**
 
 ## Stack
@@ -138,6 +139,7 @@ docs/                   brief, guía de diseño, pendientes del cliente, mapa de
 - Cada página nueva usa `Base.astro` con `titulo` y `descripcion` únicos. Un solo `<h1>` por página.
 - Formularios: usa `<FormularioContacto form="identificador-unico" />`. El `form` identifica la ubicación en el CRM (ej. `contacto`, `servicio-<slug>`, `landing-promo-x`). Para campañas, pasa `campaign="nombre-campaña"`.
 - Al agregar o mover páginas, actualiza `docs/mapa-del-sitio.md` y, si cambian URLs públicas, agrega la 301 en `public/_redirects`.
+- `docs/estructura-sitio.json` describe las secciones del encabezado, el inicio y la tienda de marca para la pestaña **Sitio** de «Site Updates» (claude.ai). Si un PR cambia un texto fijo de ahí, agrega o quita una sección, o mueve el archivo de donde sale un dato, actualiza ese mapa en el mismo PR.
 - Accesibilidad: contraste suficiente, `label` en todos los campos, foco visible. Lighthouse en CI exige ≥ 90 en SEO, accesibilidad y buenas prácticas.
 
 ## Formularios y CRM

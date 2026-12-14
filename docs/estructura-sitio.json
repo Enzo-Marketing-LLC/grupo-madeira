@@ -1,0 +1,366 @@
+{
+  "$comentario": "Mapa del sitio para la pestaña «Sitio» de la página Site Updates (claude.ai). Dice qué secciones hay, de dónde sale cada dato y qué se puede pedir cambiar. Lo lee la página con el conector de GitHub; no lo usa el build. Si un PR cambia una sección de aquí (textos fijos, secciones nuevas o quitadas, archivos movidos), actualiza este archivo en el mismo PR. Tipos de valor: «dato» (sale de un archivo de contenido: archivo + ruta), «lista» (lista de un archivo: archivo + ruta + campos; formato «menu» para src/config/navegacion.ts), «fijo» (texto escrito en el código: valor + archivo, hay que mantenerlo igual que en el código), «archivo» (imagen u otro archivo del repo), «marca» (campo de la marca elegida en la tienda). Avisos: «cliente» (lo autoriza el cliente), «diseno» (decisión de diseño, docs/decisiones/0002), «dato» (dato del negocio: solo con confirmación del cliente).",
+  "version": 1,
+  "zonas": [
+    {
+      "id": "encabezado",
+      "nombre": "Encabezado",
+      "descripcion": "Barra de arriba, igual en todas las páginas. En computadora: fila 1 con Buscar, logo al centro, teléfono y Cotizar; fila 2 con el menú. En celular: botón de menú, logo y lupa; el menú se abre a pantalla completa.",
+      "pagina": "/",
+      "secciones": [
+        {
+          "id": "menu",
+          "nombre": "Menú principal",
+          "descripcion": "Las 11 entradas de la segunda fila, sin submenús. En celular salen en el panel a pantalla completa.",
+          "codigo": "src/components/Encabezado.astro",
+          "aviso": "cliente",
+          "nota": "Es el menú autorizado por el cliente (docs/marca/estructura-menu-autorizada.png): agregar, quitar o renombrar entradas necesita su visto bueno.",
+          "valores": [
+            {
+              "tipo": "lista",
+              "etiqueta": "Entradas",
+              "archivo": "src/config/navegacion.ts",
+              "formato": "menu",
+              "ruta": "menuPrincipal",
+              "campos": {
+                "texto": "Texto",
+                "href": "Lleva a"
+              }
+            }
+          ]
+        },
+        {
+          "id": "buscador",
+          "nombre": "Buscador",
+          "descripcion": "Botón «Buscar» (lupa en celular). Abre un panel con un campo que busca líneas, diseños y marcas del catálogo mientras escribes.",
+          "codigo": "src/components/Buscador.astro",
+          "valores": [
+            {
+              "tipo": "fijo",
+              "etiqueta": "Texto del botón",
+              "valor": "Buscar",
+              "archivo": "src/components/Encabezado.astro"
+            },
+            {
+              "tipo": "fijo",
+              "etiqueta": "Texto de ayuda del campo",
+              "valor": "Busca una línea o un diseño (ej. nogal, Arauco, blanco)",
+              "archivo": "src/components/Buscador.astro"
+            }
+          ]
+        },
+        {
+          "id": "botones",
+          "nombre": "Teléfono y botón Cotizar",
+          "descripcion": "A la derecha de la fila 1, solo en computadora. En celular, el panel del menú muestra WhatsApp y los teléfonos de las sucursales.",
+          "codigo": "src/components/Encabezado.astro",
+          "valores": [
+            {
+              "tipo": "dato",
+              "etiqueta": "Teléfono",
+              "archivo": "src/content/ajustes/sitio.json",
+              "ruta": "telefono",
+              "aviso": "dato"
+            },
+            {
+              "tipo": "fijo",
+              "etiqueta": "Texto del botón",
+              "valor": "Cotizar",
+              "archivo": "src/components/Encabezado.astro"
+            },
+            {
+              "tipo": "fijo",
+              "etiqueta": "El botón lleva a",
+              "valor": "/contacto",
+              "archivo": "src/components/Encabezado.astro"
+            },
+            {
+              "tipo": "dato",
+              "etiqueta": "WhatsApp (panel del celular)",
+              "archivo": "src/content/ajustes/sitio.json",
+              "ruta": "whatsapp",
+              "aviso": "dato"
+            }
+          ]
+        },
+        {
+          "id": "logo",
+          "nombre": "Logo",
+          "descripcion": "Al centro de la fila 1. Versión blanca sobre la foto de portada y sobre azul marino; versión a color con el encabezado sólido.",
+          "codigo": "src/components/Logo.astro",
+          "aviso": "diseno",
+          "nota": "Provisional: es el PNG del sitio anterior hasta recibir el logo en vector (docs/pendientes-cliente.md). Posición y tamaño los fija la dirección visual (decisión 0002). Para cambiar el archivo, pega el enlace de Drive del logo nuevo.",
+          "valores": [
+            {
+              "tipo": "fijo",
+              "etiqueta": "Posición",
+              "valor": "Centro (computadora y celular)",
+              "archivo": "src/components/Encabezado.astro"
+            },
+            {
+              "tipo": "fijo",
+              "etiqueta": "Alto",
+              "valor": "32 px en celular · 40 px en computadora",
+              "archivo": "src/components/Encabezado.astro"
+            },
+            {
+              "tipo": "archivo",
+              "etiqueta": "Archivo a color",
+              "archivo": "src/assets/marca/logo.png"
+            },
+            {
+              "tipo": "archivo",
+              "etiqueta": "Archivo blanco",
+              "archivo": "src/assets/marca/logo-blanco.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inicio",
+      "nombre": "Inicio",
+      "descripcion": "La página principal, de arriba hacia abajo.",
+      "pagina": "/",
+      "secciones": [
+        {
+          "id": "portada",
+          "nombre": "Portada",
+          "descripcion": "Foto grande a todo lo ancho con el título, la zona y accesos a los tipos de material. La foto va cambiando entre los mosaicos.",
+          "codigo": "src/pages/index.astro",
+          "valores": [
+            {
+              "tipo": "dato",
+              "etiqueta": "Título",
+              "archivo": "src/content/ajustes/inicio.json",
+              "ruta": "hero.titulo"
+            },
+            {
+              "tipo": "dato",
+              "etiqueta": "Subtítulo",
+              "archivo": "src/content/ajustes/inicio.json",
+              "ruta": "hero.subtitulo"
+            },
+            {
+              "tipo": "lista",
+              "etiqueta": "Accesos de la portada",
+              "archivo": "src/content/ajustes/inicio.json",
+              "ruta": "portada",
+              "campos": {
+                "texto": "Texto",
+                "enlace": "Lleva a",
+                "descripcion": "Foto"
+              }
+            }
+          ]
+        },
+        {
+          "id": "catalogo",
+          "nombre": "Catálogo por tipo de material",
+          "descripcion": "Un mosaico por cada tipo de material que ya tiene líneas publicadas, con su número de líneas. Los tipos salen del catálogo; no se escriben a mano.",
+          "codigo": "src/pages/index.astro",
+          "valores": [
+            {
+              "tipo": "fijo",
+              "etiqueta": "Título",
+              "valor": "Tableros, maderas y herrajes para fabricar muebles",
+              "archivo": "src/pages/index.astro"
+            }
+          ]
+        },
+        {
+          "id": "melaminas",
+          "nombre": "Melaminas",
+          "descripcion": "Carril con diseños de melamina para explorar, con el total de diseños y marcas y un enlace a todo el catálogo de melaminas.",
+          "codigo": "src/pages/index.astro",
+          "valores": [
+            {
+              "tipo": "fijo",
+              "etiqueta": "Título",
+              "valor": "Melaminas",
+              "archivo": "src/pages/index.astro"
+            },
+            {
+              "tipo": "fijo",
+              "etiqueta": "Texto",
+              "valor": "<n> diseños de <n> marcas, entre ellas Mademel, nuestra marca propia.",
+              "archivo": "src/pages/index.astro"
+            }
+          ]
+        },
+        {
+          "id": "servicios",
+          "nombre": "Servicios",
+          "descripcion": "Foto a la izquierda y la lista de servicios con su resumen. Cada servicio sale de src/content/servicios/.",
+          "codigo": "src/pages/index.astro",
+          "valores": [
+            {
+              "tipo": "fijo",
+              "etiqueta": "Título",
+              "valor": "Te lo entregamos listo para armar",
+              "archivo": "src/pages/index.astro"
+            }
+          ]
+        },
+        {
+          "id": "sucursales",
+          "nombre": "Sucursales",
+          "descripcion": "Foto de la matriz con la tabla de sucursales: dirección, teléfono y correo.",
+          "codigo": "src/pages/index.astro",
+          "aviso": "dato",
+          "valores": [
+            {
+              "tipo": "fijo",
+              "etiqueta": "Título",
+              "valor": "Sucursales",
+              "archivo": "src/pages/index.astro"
+            },
+            {
+              "tipo": "lista",
+              "etiqueta": "Sucursales",
+              "archivo": "src/content/ajustes/sitio.json",
+              "ruta": "sucursales",
+              "campos": {
+                "nombre": "Nombre",
+                "direccion": "Dirección",
+                "telefonos": "Teléfonos",
+                "correo": "Correo"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "marca",
+      "nombre": "Tienda de una marca",
+      "descripcion": "Lo que se ve al abrir una marca (/marcas/<marca>). Todas las tiendas usan las mismas secciones; cambian los datos de cada marca.",
+      "pagina": "/marcas/arauco",
+      "marcas": {
+        "carpeta": "src/content/marcas",
+        "url": "/marcas/",
+        "campos": {
+          "nombre": "Nombre",
+          "color": "Color de la banda",
+          "propia": "Marca propia",
+          "descripcion": "Descripción",
+          "logo": "Logo"
+        }
+      },
+      "secciones": [
+        {
+          "id": "banda",
+          "nombre": "Banda de la marca",
+          "descripcion": "Franja a todo lo ancho con el color de la marca: logo en un recuadro blanco, si es marca propia o que se maneja, nombre, descripción, tipos y número de líneas y diseños, y los botones Cotizar y Por WhatsApp. El color del texto se elige solo para que se lea.",
+          "codigo": "src/pages/marcas/[marca].astro",
+          "valores": [
+            {
+              "tipo": "marca",
+              "etiqueta": "Nombre",
+              "campo": "nombre"
+            },
+            {
+              "tipo": "marca",
+              "etiqueta": "Marca propia",
+              "campo": "propia"
+            },
+            {
+              "tipo": "marca",
+              "etiqueta": "Logo",
+              "campo": "logo"
+            },
+            {
+              "tipo": "marca",
+              "etiqueta": "Color de la banda",
+              "campo": "color"
+            },
+            {
+              "tipo": "marca",
+              "etiqueta": "Descripción",
+              "campo": "descripcion"
+            },
+            {
+              "tipo": "fijo",
+              "etiqueta": "Antetítulo (marca propia)",
+              "valor": "Marca propia de Grupo Madeira",
+              "archivo": "src/pages/marcas/[marca].astro"
+            },
+            {
+              "tipo": "fijo",
+              "etiqueta": "Antetítulo (las demás)",
+              "valor": "Marca que manejamos en Grupo Madeira",
+              "archivo": "src/pages/marcas/[marca].astro"
+            },
+            {
+              "tipo": "fijo",
+              "etiqueta": "Botón",
+              "valor": "Cotizar <marca>",
+              "archivo": "src/pages/marcas/[marca].astro"
+            }
+          ]
+        },
+        {
+          "id": "vitrina",
+          "nombre": "Vitrina",
+          "descripcion": "Mosaico de diseños de la marca a la derecha de la banda: 5, 3 o 1 piezas según cuántos diseños tenga. Sale solo del catálogo.",
+          "codigo": "src/pages/marcas/[marca].astro",
+          "valores": []
+        },
+        {
+          "id": "pestanas",
+          "nombre": "Pestañas por tipo",
+          "descripcion": "Si la marca tiene productos en más de un tipo de material (por ejemplo Melaminas y MDF), una pestaña por tipo que baja a su sección.",
+          "codigo": "src/pages/marcas/[marca].astro",
+          "valores": []
+        },
+        {
+          "id": "productos",
+          "nombre": "Diseños y líneas por tipo",
+          "descripcion": "Por cada tipo: los diseños de la marca (se amplían al hacer clic, con enlace a su línea) y la lista de líneas con sus datos técnicos.",
+          "codigo": "src/pages/marcas/[marca].astro",
+          "valores": []
+        },
+        {
+          "id": "cotizar",
+          "nombre": "Cotizar",
+          "descripcion": "Formulario de cotización de la marca. Llega al CRM con la ubicación marca-<marca>.",
+          "codigo": "src/pages/marcas/[marca].astro",
+          "valores": [
+            {
+              "tipo": "fijo",
+              "etiqueta": "Título",
+              "valor": "Cotiza <marca>",
+              "archivo": "src/pages/marcas/[marca].astro"
+            },
+            {
+              "tipo": "fijo",
+              "etiqueta": "Texto",
+              "valor": "Dinos qué línea o diseño de <marca> buscas, cuántas piezas y en qué sucursal te queda mejor recogerlo. Te respondemos con precio y existencia.",
+              "archivo": "src/pages/marcas/[marca].astro"
+            },
+            {
+              "tipo": "fijo",
+              "etiqueta": "Botón",
+              "valor": "Enviar cotización",
+              "archivo": "src/pages/marcas/[marca].astro"
+            }
+          ]
+        },
+        {
+          "id": "otras",
+          "nombre": "Otras marcas",
+          "descripcion": "Logos de las demás marcas con productos publicados, para pasar de una tienda a otra.",
+          "codigo": "src/pages/marcas/[marca].astro",
+          "valores": [
+            {
+              "tipo": "fijo",
+              "etiqueta": "Título",
+              "valor": "Otras marcas",
+              "archivo": "src/pages/marcas/[marca].astro"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
