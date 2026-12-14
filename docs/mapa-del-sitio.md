@@ -6,7 +6,7 @@
 
 Melaminas · MDF · Aglomerado · Triplay · Maderas · Piedras y Cuarzo · Herrajes y complementos · Más productos · Servicios · Ambientes · Contacto
 
-**Una sola barra, sin submenús** (Luis Alan, 2026-12-11). Cada elemento abre su página; las líneas, marcas y colores se filtran dentro de ella. Estilo de la barra: ver `docs/decisiones/0002-direccion-visual.md`.
+**Una sola barra, sin submenús** (Luis Alan, 2026-12-11). Las tiendas de marca (`/marcas`) no van en el menú: se entra desde el filtro de marca de Melaminas, la página de cada línea, el pie de página y el buscador. Cada elemento abre su página; las líneas, marcas y colores se filtran dentro de ella. Estilo de la barra: ver `docs/decisiones/0002-direccion-visual.md`.
 
 | Elemento del menú | URL (propuesta) |
 |---|---|
@@ -31,7 +31,8 @@ Melaminas · MDF · Aglomerado · Triplay · Maderas · Piedras y Cuarzo · Herr
 | `/<tipo>` | Tipo de material (MDF, aglomerado, triplay, maderas, piedras y cuarzo, herrajes, más productos) | `src/content/tipos/` + `lineas/` | — |
 | `/<tipo>/<linea>` | Línea (ej. Arauco, Gizir Technomatt) con ficha técnica y sus diseños | `src/content/lineas/<slug>.md` | `cotizar-<linea>` |
 | `/<tipo>/<linea>#<diseno>` | Diseño: se amplía en la página de su línea (sin página propia mientras el cliente no lo pida) | `src/content/disenos/` | `cotizar-<linea>` |
-| — | Marcas: por ahora solo como filtro y dato de cada línea (sin páginas propias) | `src/content/marcas/` | — |
+| `/marcas` | Directorio de marcas (muro de logos); la marca propia va primero. Solo marcas con líneas publicadas | `src/content/marcas/` | — |
+| `/marcas/<marca>` | Tienda de la marca: banda con su color y logo, sus líneas y diseños en todos los tipos, otras marcas | `src/content/marcas/` + `lineas/` + `disenos/` | `marca-<marca>` |
 | `/servicios` y `/servicios/<slug>` | Corte, dimensionado, enchapado de cantos, enchapado de tableros, CNC | `src/content/servicios/` | `servicio-<slug>` |
 | `/ambientes` | Ambientes: marcador honesto hasta tener fotos | `src/content/paginas/ambientes.md` | — |
 | `/buscar.json` | Índice de búsqueda del catálogo (no es página) | `src/pages/buscar.json.ts` | — |

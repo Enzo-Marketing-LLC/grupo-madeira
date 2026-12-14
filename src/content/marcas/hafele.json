@@ -1,5 +1,7 @@
 {
   "nombre": "Häfele",
+  "logo": "../../assets/imagenes/marcas/hafele.png",
+  "color": "#e2001a",
   "propia": false,
   "descripcion": ""
 }

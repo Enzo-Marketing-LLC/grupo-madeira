@@ -316,6 +316,12 @@ export default config({
           directory: 'src/assets/imagenes/marcas',
           publicPath: '../../assets/imagenes/marcas/',
         }),
+        color: fields.text({
+          label: 'Color de la marca',
+          description:
+            'El color principal del logo, en formato #rrggbb (ej. #f26522). Se usa solo como franja decorativa en la página de la marca.',
+          validation: { pattern: { regex: /^(#[0-9a-fA-F]{6})?$/, message: 'Usa el formato #rrggbb' } },
+        }),
         propia: fields.checkbox({ label: 'Marca propia de Grupo Madeira', defaultValue: false }),
         descripcion: texto('Descripción', { multiline: true }),
       },

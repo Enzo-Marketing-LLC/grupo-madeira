@@ -1,16 +1,17 @@
 ---
 // Página de cada tipo de material del menú (/melaminas, /mdf…). Decisiones 0002 y 0004.
 // Melaminas muestra todos los diseños con filtro por marca y color; los demás tipos, sus líneas por grupo.
-import { Image } from 'astro:assets';
 import Base from '@/layouts/Base.astro';
 import Migas from '@/components/Migas.astro';
 import ExploradorDisenos from '@/components/ExploradorDisenos.astro';
+import FilaLinea from '@/components/FilaLinea.astro';
 import {
   obtenerTipos,
   obtenerLineas,
   agruparLineas,
-  urlLinea,
   disenosParaExplorador,
+  obtenerMarcas,
+  tiendaDeMarca,
   type Tipo,
 } from '@/lib/catalogo';
 import { obtenerSitio } from '@/lib/sitio';
@@ -26,6 +27,17 @@ const lineas = await obtenerLineas(tipo.id);
 const grupos = agruparLineas(lineas);
 const disenos = await disenosParaExplorador(tipo.id);
 const esExplorador = tipo.id === 'melaminas' && disenos.length > 0;
+// Entrada a la tienda de cada marca que aparece en el filtro (/marcas/<marca>).
+const tiendas = esExplorador
+  ? await Promise.all(
+      (await obtenerMarcas())
+        .filter((m) => disenos.some((d) => d.marca === m.id))
+        .map(async (marca) => ({
+          marca,
+          tipos: (await tiendaDeMarca(marca.id)).porTipo.map((g) => g.tipo.data.nombre),
+        })),
+    )
+  : [];
 const descripcion =
   tipo.data.descripcion ||
   (esExplorador
@@ -51,7 +63,7 @@ const descripcion =
 
     {esExplorador && (
       <div class="mt-10">
-        <ExploradorDisenos disenos={disenos} variante="cuadricula" />
+        <ExploradorDisenos disenos={disenos} variante="cuadricula" tiendas={tiendas} />
         <h2 class="mt-20 text-2xl sm:text-3xl">Las {lineas.length} líneas de melamina</h2>
       </div>
     )}
@@ -76,36 +88,7 @@ const descripcion =
           )}
           <ul class="divide-y divide-borde">
             {g.lineas.map((l) => (
-              <li>
-                <a
-                  href={urlLinea(l)}
-                  class="group grid gap-5 py-6 sm:grid-cols-[10rem_1fr_auto] sm:items-center sm:gap-8"
-                >
-                  <div class="aspect-[4/3] overflow-hidden bg-borde sm:aspect-square">
-                    {l.data.imagen && (
-                      <Image
-                        src={l.data.imagen}
-                        alt=""
-                        widths={[320, 480]}
-                        sizes="(min-width: 640px) 10rem, 100vw"
-                        class="size-full object-cover"
-                      />
-                    )}
-                  </div>
-                  <div>
-                    <h3 class="text-xl group-hover:underline">{l.data.nombre}</h3>
-                    <p class="mt-2 max-w-[68ch] text-suave">{l.data.resumen}</p>
-                    {l.data.ficha.length > 0 && (
-                      <p class="dato-tecnico mt-3 text-suave">
-                        {l.data.ficha.map((f) => `${f.dato} ${f.valor}`).join(' · ')}
-                      </p>
-                    )}
-                  </div>
-                  <span class="boton-secundario" aria-hidden="true">
-                    Ver <span>→</span>
-                  </span>
-                </a>
-              </li>
+              <FilaLinea linea={l} />
             ))}
           </ul>
         </section>

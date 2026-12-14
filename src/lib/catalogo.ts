@@ -69,3 +69,38 @@ export async function disenosParaExplorador(tipo: string) {
     };
   });
 }
+
+export const urlMarca = (marca: string) => `/marcas/${marca}`;
+
+/**
+ * Todo lo de una marca, agrupado por tipo en el orden del menú: sus líneas y los diseños de cada una.
+ * Lo usan la tienda de la marca (/marcas/<marca>) y el directorio (/marcas).
+ */
+export async function tiendaDeMarca(marca: string) {
+  const tipos = await obtenerTipos();
+  const lineas = (await obtenerLineas()).filter((l) => l.data.marca?.id === marca);
+  const disenos = await obtenerDisenos({ lineas: lineas.map((l) => l.id) });
+  const porTipo = tipos
+    .map((tipo) => {
+      const suyas = lineas.filter((l) => l.data.tipo.id === tipo.id);
+      return {
+        tipo,
+        lineas: suyas,
+        disenos: suyas.flatMap((l) =>
+          disenos.filter((d) => d.data.linea.id === l.id).map((d) => ({ diseno: d, linea: l })),
+        ),
+      };
+    })
+    .filter((g) => g.lineas.length > 0);
+  return { lineas, disenos, porTipo };
+}
+
+/** ¿El texto blanco se lee sobre este color (contraste WCAG ≥ 4.5)? Si no, se usa el color de texto del sitio. */
+export function textoBlancoSobre(hex: string) {
+  const canal = (i: number) => {
+    const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  };
+  const luminancia = 0.2126 * canal(1) + 0.7152 * canal(3) + 0.0722 * canal(5);
+  return 1.05 / (luminancia + 0.05) >= 4.5;
+}

@@ -1,5 +1,7 @@
 {
   "nombre": "Resistol",
+  "logo": "../../assets/imagenes/marcas/resistol.png",
+  "color": "#0b1e8f",
   "propia": false,
-  "descripcion": ""
+  "descripcion": "La marca de pegamentos más reconocida en México, cuenta con una amplia gama de productos para solucionar las diferentes necesidades de reparación, construcción, decoración y manualidades."
 }

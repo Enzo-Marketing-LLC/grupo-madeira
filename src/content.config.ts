@@ -139,6 +139,12 @@ const marcas = defineCollection({
     z.object({
       nombre: z.string(),
       logo: image().nullish(),
+      /** Color del logo (#rrggbb). Solo decoración en la tienda de la marca: franja y subrayado, nunca texto. */
+      color: z
+        .string()
+        .regex(/^(#[0-9a-fA-F]{6})?$/, 'Usa el formato #rrggbb')
+        .optional()
+        .default(''),
       propia: z.boolean().default(false),
       descripcion: z.string().optional().default(''),
     }),

@@ -1,5 +1,7 @@
 {
   "nombre": "Vesto",
+  "logo": "../../assets/imagenes/marcas/vesto.png",
+  "color": "#5c3d2e",
   "propia": false,
   "descripcion": ""
 }

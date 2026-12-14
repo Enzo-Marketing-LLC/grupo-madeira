@@ -4,6 +4,8 @@
 // - variante "cuadricula" (/melaminas): filtros por marca y familia de color, todos los diseños.
 // El filtro corre en el navegador sobre atributos data-*, sin servidor (decisión 0004).
 import Muestra from './Muestra.astro';
+import LogoMarca from './LogoMarca.astro';
+import { urlMarca, type Marca } from '@/lib/catalogo';
 import type { ImageMetadata } from 'astro';
 import { FAMILIAS_COLOR } from '@/lib/familias';
 
@@ -24,12 +26,16 @@ interface Props {
   /** Carril: muestras por marca. */
   porMarca?: number;
   enlaceTodos?: string;
+  /** Cuadrícula: al filtrar por una de estas marcas aparece la entrada a su tienda (/marcas/<marca>). */
+  tiendas?: { marca: Marca; tipos: string[] }[];
 }
-const { disenos, variante, porMarca = 12, enlaceTodos } = Astro.props;
+const { disenos, variante, porMarca = 12, enlaceTodos, tiendas = [] } = Astro.props;
 
 const marcas = [...new Map(disenos.map((d) => [d.marca, d.marcaNombre])).entries()].sort((a, b) =>
   a[1].localeCompare(b[1], 'es'),
 );
+const sitioTipos = (t: string[]) =>
+  t.length > 1 ? `${t.slice(0, -1).join(', ')} y ${t.at(-1)}`.toLowerCase() : t.join('').toLowerCase();
 const colores = Object.entries(FAMILIAS_COLOR).filter(([c]) => disenos.some((d) => d.color === c));
 
 // Carril: las primeras N de cada marca, y para "Todas" una mezcla alternando marcas.
@@ -181,6 +187,25 @@ if (variante === 'carril') {
         ))}
       </ul>
     </div>
+    {tiendas.map(({ marca, tipos }) => (
+      <a
+        href={urlMarca(marca.id)}
+        class="tienda-marca group mt-5 flex flex-wrap items-center gap-x-8 gap-y-3 border border-borde bg-fondo-alt px-6 py-4"
+        style={`--color-tienda: ${marca.data.color || 'var(--color-acento)'}`}
+        data-tienda={marca.id}
+        hidden
+      >
+        <LogoMarca marca={marca} alto="max-h-9" alt="" />
+        <span class="text-suave">
+          {tipos.length > 1
+            ? `${marca.data.nombre} en ${sitioTipos(tipos)}`
+            : `Líneas, diseños y cotización de ${marca.data.nombre}`}
+        </span>
+        <span class="boton-secundario ml-auto">
+          Ir a la tienda de {marca.data.nombre} <span aria-hidden="true">→</span>
+        </span>
+      </a>
+    ))}
     <p class="dato-tecnico mt-5 text-suave" aria-live="polite" data-cuenta>
       {disenos.length} diseños
     </p>
@@ -221,6 +246,9 @@ if (variante === 'carril') {
   .filtro-texto:hover {
     color: var(--color-tinta);
   }
+  .tienda-marca {
+    border-left: 4px solid var(--color-tienda);
+  }
   .filtro-texto[aria-pressed='true'] {
     color: var(--color-tinta);
     font-weight: 600;
@@ -253,6 +281,9 @@ if (variante === 'carril') {
           (!estado.color || li.dataset.color === estado.color);
         li.hidden = !ok;
         if (ok) visibles++;
+      });
+      explorador.querySelectorAll<HTMLElement>('[data-tienda]').forEach((a) => {
+        a.hidden = a.dataset.tienda !== estado.marca;
       });
       const cuenta = explorador.querySelector('[data-cuenta]');
       if (cuenta) cuenta.textContent = `${visibles} diseño${visibles === 1 ? '' : 's'}`;
