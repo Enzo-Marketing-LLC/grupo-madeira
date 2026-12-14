@@ -1,1 +1,2 @@
-blank_issues_enabled: true
+# Todo entra por uno de los tres formularios (docs/metodologia.md → "Flujo con el cliente").
+blank_issues_enabled: false

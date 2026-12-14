@@ -67,13 +67,24 @@ Reglas:
 5. Antes de abrir el PR corre los comandos de verificación (abajo) y explica en la descripción qué cambió y cómo probarlo.
 6. Si una tarea implica una decisión de arquitectura, regístrala en `docs/decisiones/` (copia la plantilla).
 
+## Issues: cómo llegan y cómo se cierran
+
+Todo entra por uno de tres formularios (`.github/ISSUE_TEMPLATE/`): **Información del cliente** (`type: client-info`), **Feedback de pre-producción** (`type: feedback`) y **Pedido de cambio** (`type: change-request`). En pre-producción, el botón **Comentar esta página** abre el de feedback con la página ya puesta. Flujo completo: `docs/metodologia.md` de enzo-start → "Flujo con el cliente" (decisión 0005 de enzo-start).
+
+- Quien lleva la comunicación con el cliente abre los issues (directo o con su Claude); el responsable de desarrollo (hoy Luis Alan) decide qué pasa a `status: ready-for-dev` y aprueba los PR.
+- Trabaja solo issues con `status: ready-for-dev`, o los que te pida explícitamente una persona del equipo. No cambies tú una etiqueta a `ready-for-dev`.
+- Si falta un dato para hacerlo bien, **no supongas**: comenta en el issue una pregunta concreta y cambia la etiqueta a `status: needs-info`.
+- `type: client-info` marcado "Provisional, hay que confirmarlo": cárgalo con el marcador **[POR CONFIRMAR]** y agrégalo a `docs/pendientes-cliente.md`; no se publica como dato firme.
+- Archivos en Drive: descárgalos con el conector de Google Drive, optimízalos y guarda en el repo solo lo que el sitio usa. Nunca subas originales pesados ni carpetas completas.
+- El PR dice `Cierra #N` para que el issue se cierre con el merge. **Issue cerrado = publicado en pre-producción.**
+
 ## Stack
 
 - [Astro](https://docs.astro.build) 7 (sitio estático; solo `/api/*` corre en servidor) + TypeScript
 - Tailwind CSS 4 (configuración en CSS, sin `tailwind.config`)
 - [Keystatic](https://keystatic.com/docs) como panel de edición (`/keystatic`); el contenido vive en el repo como Markdown/JSON
 - Cloudflare Workers (archivos estáticos + Worker) con `@astrojs/cloudflare`; vista previa por PR con Workers Builds
-- **Pre-producción** en GitHub Pages (`.github/workflows/preprod.yml`): estático, sin formularios, `noindex`; se publica al hacer merge a `main` o a mano. `scripts/preparar-preprod.mjs` ajusta las rutas a la subcarpeta de Pages. No sustituye a producción
+- **Pre-producción** en GitHub Pages (`.github/workflows/preprod.yml`): estático, sin formularios, `noindex`; se publica al hacer merge a `main` o a mano. `scripts/preparar-preprod.mjs` ajusta las rutas a la subcarpeta de Pages y agrega el aviso con el botón **Comentar esta página**. No sustituye a producción
 - Formularios → `/api/lead` → ENZO CRM (API de intake, header `X-Api-Key`)
 - Analítica GTM / GA4 / Meta Pixel con aviso de consentimiento (Consent Mode v2)
 

@@ -1,0 +1,9 @@
+[
+  { "name": "type: client-info", "color": "1d76db", "description": "Datos o archivos que entrega el cliente" },
+  { "name": "type: feedback", "color": "5319e7", "description": "Corrección de algo que ya está en pre-producción" },
+  { "name": "type: change-request", "color": "0e8a16", "description": "Algo nuevo que hoy no existe en el sitio" },
+  { "name": "status: new", "color": "ededed", "description": "Recién llegado, nadie lo ha revisado" },
+  { "name": "status: ready-for-dev", "color": "2ea043", "description": "Claro y aprobado: listo para trabajarse" },
+  { "name": "status: needs-info", "color": "fbca04", "description": "Falta un dato del cliente" },
+  { "name": "priority: high", "color": "d73a4a", "description": "Bloquea una presentación o una entrega" }
+]

@@ -1,0 +1,36 @@
+# Crea o actualiza las etiquetas del flujo con el cliente desde .github/etiquetas.json
+# (docs/metodologia.md → "Flujo con el cliente"). No borra etiquetas que no estén en la lista.
+# Corre solo al cambiar la lista en main, o a mano desde Actions → "Etiquetas" → Run workflow.
+name: Etiquetas
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/etiquetas.json']
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+jobs:
+  sincronizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Crear o actualizar etiquetas
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          jq -c '.[]' .github/etiquetas.json | while read -r e; do
+            nombre=$(jq -r .name <<<"$e")
+            color=$(jq -r .color <<<"$e")
+            descripcion=$(jq -r .description <<<"$e")
+            ruta=$(jq -rn --arg n "$nombre" '$n|@uri')
+            if gh api "repos/$GITHUB_REPOSITORY/labels/$ruta" --silent 2>/dev/null; then
+              gh api -X PATCH "repos/$GITHUB_REPOSITORY/labels/$ruta" -f color="$color" -f description="$descripcion" --silent
+              echo "Actualizada: $nombre"
+            else
+              gh api "repos/$GITHUB_REPOSITORY/labels" -f name="$nombre" -f color="$color" -f description="$descripcion" --silent
+              echo "Creada: $nombre"
+            fi
+          done

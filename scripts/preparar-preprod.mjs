@@ -2,19 +2,38 @@
 // No se usa en producción (Cloudflare). Qué hace:
 //  - Antepone la subcarpeta de Pages (BASE, ej. /grupo-madeira) a los enlaces que empiezan en la raíz.
 //  - Marca todo como no indexable (meta robots y robots.txt) para no competir con el sitio real en Google.
-//  - Muestra un aviso arriba: es pre-producción y los formularios no envían (Pages no corre /api/lead).
+//  - Muestra un aviso fijo abajo: es pre-producción, los formularios no envían (Pages no corre /api/lead)
+//    y el botón "Comentar esta página" abre el formulario de feedback en GitHub.
 //  - Quita _redirects y _headers (son de Cloudflare; Pages los ignora).
 //
-//   BASE=/grupo-madeira node scripts/preparar-preprod.mjs
+//   BASE=/grupo-madeira REPO=Enzo-Marketing-LLC/grupo-madeira node scripts/preparar-preprod.mjs
 import { readdir, readFile, writeFile, rm } from 'node:fs/promises';
 import path from 'node:path';
 
 const raiz = path.resolve(import.meta.dirname, '..', 'dist/client');
 const base = (process.env.BASE ?? '').replace(/\/$/, '');
 
+// Repositorio para el botón "Comentar esta página" (en GitHub Actions viene en GITHUB_REPOSITORY).
+const repo = process.env.REPO ?? process.env.GITHUB_REPOSITORY ?? '';
+
+// Botón de feedback (decisión 0005 de enzo-start): abre el formulario "Feedback de pre-producción"
+// con la página, el título y el tamaño de pantalla ya puestos. Se calcula al hacer clic.
+const botonComentar = repo
+  ? `<a id="comentar-preprod" href="https://github.com/${repo}/issues/new?template=2-feedback.yml" target="_blank" rel="noopener" ` +
+    'style="background:#fff;color:#1a1d21;padding:7px 14px;font-weight:600;text-decoration:none;white-space:nowrap">Comentar esta página</a>' +
+    '<script>document.getElementById("comentar-preprod").addEventListener("click",function(){' +
+    'var w=innerWidth,h=innerHeight,u=new URL(this.href);' +
+    'u.searchParams.set("title","Feedback: "+(document.title.split(" | ")[0]||location.pathname));' +
+    'u.searchParams.set("url",location.href);' +
+    'u.searchParams.set("pantalla",(w<640?"Celular":w<1024?"Tablet":"Computadora")+" · "+w+" × "+h);' +
+    'this.href=u.toString()});</script>'
+  : '';
+
 const aviso =
-  '<div style="background:#1a1d21;color:#fff;font:14px/1.4 system-ui,sans-serif;padding:6px 16px;text-align:center;position:fixed;left:0;right:0;bottom:0;z-index:60;opacity:.92;pointer-events:none">' +
-  'Pre-producción para revisión interna · los formularios no envían · no se indexa en Google</div>';
+  '<div style="background:#1a1d21;color:#fff;font:14px/1.4 system-ui,sans-serif;padding:6px 16px;position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;align-items:center;justify-content:center;gap:8px 20px;flex-wrap:wrap">' +
+  '<span>Pre-producción para revisión interna · los formularios no envían · no se indexa en Google</span>' +
+  botonComentar +
+  '</div><style>body{padding-bottom:5.5rem}</style>';
 
 async function* archivos(dir) {
   for (const e of await readdir(dir, { withFileTypes: true })) {
