@@ -26,8 +26,13 @@ body:
     attributes:
       label: Referencias
       description: Enlaces o capturas de sitios que le gusten al cliente.
-  - type: input
-    id: fecha
+  - type: dropdown
+    id: prioridad
     attributes:
-      label: Fecha deseada
-      placeholder: "20/01/2027"
+      label: Prioridad
+      options:
+        - Detalle
+        - Importante
+        - Bloquea la presentación al cliente
+    validations:
+      required: true
