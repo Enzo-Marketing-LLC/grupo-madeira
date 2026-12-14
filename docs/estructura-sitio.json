@@ -1,5 +1,5 @@
 {
-  "$comentario": "Mapa del sitio para la pestaña «Sitio» de la página Site Updates (claude.ai). Dice qué secciones hay, de dónde sale cada dato y qué se puede pedir cambiar. Lo lee la página con el conector de GitHub; no lo usa el build. Si un PR cambia una sección de aquí (textos fijos, secciones nuevas o quitadas, archivos movidos), actualiza este archivo en el mismo PR. Tipos de valor: «dato» (sale de un archivo de contenido: archivo + ruta), «lista» (lista de un archivo: archivo + ruta + campos; formato «menu» para src/config/navegacion.ts), «fijo» (texto escrito en el código: valor + archivo, hay que mantenerlo igual que en el código), «archivo» (imagen u otro archivo del repo), «marca» (campo de la marca elegida en la tienda). Avisos: «cliente» (lo autoriza el cliente), «diseno» (decisión de diseño, docs/decisiones/0002), «dato» (dato del negocio: solo con confirmación del cliente).",
+  "$comentario": "Mapa del sitio para la página Site Updates (claude.ai). Dice qué secciones hay, de dónde sale cada dato y qué se puede pedir cambiar. Lo lee la página con el conector de GitHub; no lo usa el build. Si un PR cambia una sección de aquí (textos fijos, secciones nuevas o quitadas, archivos movidos), actualiza este archivo en el mismo PR. Tipos de valor: «dato» (sale de un archivo de contenido: archivo + ruta), «lista» (lista de un archivo: archivo + ruta + campos; formato «menu» para src/config/navegacion.ts), «fijo» (texto escrito en el código: valor + archivo, hay que mantenerlo igual que en el código), «archivo» (imagen u otro archivo del repo), «marca» (campo de la marca elegida en la tienda), «coleccion» (una fila por archivo de una carpeta: carpeta + campos + orden), «texto» (el cuerpo de un .md). «dato» también lee el encabezado de un .md. Avisos: «cliente» (lo autoriza el cliente), «diseno» (decisión de diseño, docs/decisiones/0002), «dato» (dato del negocio: solo con confirmación del cliente).",
   "version": 1,
   "zonas": [
     {
@@ -357,6 +357,657 @@
               "etiqueta": "Título",
               "valor": "Otras marcas",
               "archivo": "src/pages/marcas/[marca].astro"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tipo",
+      "nombre": "Página de un tipo de material",
+      "descripcion": "Lo que se ve al abrir un tipo del menú (/melaminas, /mdf…). Todos los tipos usan esta página; cambia lo que hay en el catálogo.",
+      "pagina": "/melaminas",
+      "secciones": [
+        {
+          "id": "cabecera",
+          "nombre": "Título y descripción",
+          "descripcion": "Arriba de la página: el nombre del tipo, su descripción (si tiene) y cuántas líneas hay.",
+          "codigo": "src/pages/[tipo]/index.astro",
+          "nota": "Los tipos son las entradas del menú: agregar o quitar uno también cambia el menú autorizado por el cliente.",
+          "valores": [
+            {
+              "tipo": "coleccion",
+              "etiqueta": "Tipos de material",
+              "carpeta": "src/content/tipos",
+              "orden": "orden",
+              "campos": {
+                "nombre": "Nombre",
+                "descripcion": "Descripción"
+              }
+            }
+          ]
+        },
+        {
+          "id": "explorador",
+          "nombre": "Explorador de diseños (solo Melaminas)",
+          "descripcion": "En Melaminas, todos los diseños en cuadrícula con filtros por marca y por color, y la entrada a la tienda de cada marca. Sale solo del catálogo.",
+          "codigo": "src/pages/[tipo]/index.astro",
+          "valores": [
+            {
+              "tipo": "fijo",
+              "etiqueta": "Título debajo",
+              "valor": "Las <n> líneas de melamina",
+              "archivo": "src/pages/[tipo]/index.astro"
+            }
+          ]
+        },
+        {
+          "id": "lineas",
+          "nombre": "Lista de líneas",
+          "descripcion": "Una fila por línea con su foto, marca y datos técnicos; si el tipo tiene grupos, van separados por grupo. Sale solo del catálogo.",
+          "codigo": "src/pages/[tipo]/index.astro",
+          "valores": []
+        },
+        {
+          "id": "vacio",
+          "nombre": "Tipo sin líneas todavía",
+          "descripcion": "Lo que se ve mientras un tipo no tiene líneas publicadas.",
+          "codigo": "src/pages/[tipo]/index.astro",
+          "valores": [
+            {
+              "tipo": "fijo",
+              "etiqueta": "Texto",
+              "valor": "Estamos preparando esta sección del catálogo.",
+              "archivo": "src/pages/[tipo]/index.astro"
+            },
+            {
+              "tipo": "fijo",
+              "etiqueta": "Texto secundario",
+              "valor": "Mientras tanto, pregúntanos por lo que buscas y te decimos si lo tenemos en existencia.",
+              "archivo": "src/pages/[tipo]/index.astro"
+            },
+            {
+              "tipo": "fijo",
+              "etiqueta": "Botón",
+              "valor": "Preguntar por un producto",
+              "archivo": "src/pages/[tipo]/index.astro"
+            },
+            {
+              "tipo": "fijo",
+              "etiqueta": "El botón lleva a",
+              "valor": "/contacto",
+              "archivo": "src/pages/[tipo]/index.astro"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linea",
+      "nombre": "Página de una línea",
+      "descripcion": "Lo que se ve al abrir una línea (/melaminas/mademel, /mdf/…). Todas las líneas usan esta página; los datos de cada una (nombre, marca, ficha técnica, foto, texto) se editan en el panel, en Líneas.",
+      "pagina": "/melaminas/mademel",
+      "secciones": [
+        {
+          "id": "ficha",
+          "nombre": "Foto y ficha técnica",
+          "descripcion": "Foto de la línea a un lado; al otro, nombre, marca, grupo, la ficha técnica (espesores, medidas…), el texto y los botones.",
+          "codigo": "src/pages/[tipo]/[linea].astro",
+          "aviso": "dato",
+          "valores": [
+            {
+              "tipo": "fijo",
+              "etiqueta": "Botón principal",
+              "valor": "Cotizar <línea>",
+              "archivo": "src/pages/[tipo]/[linea].astro"
+            },
+            {
+              "tipo": "fijo",
+              "etiqueta": "Botón secundario",
+              "valor": "Por WhatsApp (solo si hay número de WhatsApp)",
+              "archivo": "src/pages/[tipo]/[linea].astro"
+            }
+          ]
+        },
+        {
+          "id": "disenos",
+          "nombre": "Diseños",
+          "descripcion": "Cuadrícula con los diseños de la línea; al tocar uno se amplía. Solo aparece si la línea tiene diseños.",
+          "codigo": "src/pages/[tipo]/[linea].astro",
+          "valores": [
+            {
+              "tipo": "fijo",
+              "etiqueta": "Título",
+              "valor": "Diseños de <línea>",
+              "archivo": "src/pages/[tipo]/[linea].astro"
+            },
+            {
+              "tipo": "fijo",
+              "etiqueta": "Texto",
+              "valor": "<n> diseños · toca uno para ampliarlo",
+              "archivo": "src/pages/[tipo]/[linea].astro"
+            }
+          ]
+        },
+        {
+          "id": "cotizar",
+          "nombre": "Cotizar",
+          "descripcion": "Formulario de cotización de la línea. Las cotizaciones llegan al CRM marcadas con la línea.",
+          "codigo": "src/pages/[tipo]/[linea].astro",
+          "valores": [
+            {
+              "tipo": "fijo",
+              "etiqueta": "Título",
+              "valor": "Cotiza <línea>",
+              "archivo": "src/pages/[tipo]/[linea].astro"
+            },
+            {
+              "tipo": "fijo",
+              "etiqueta": "Texto",
+              "valor": "Dinos qué diseño, espesor y cuántas piezas necesitas, y en qué sucursal te queda mejor recogerlo. Te respondemos con precio y existencia.",
+              "archivo": "src/pages/[tipo]/[linea].astro"
+            },
+            {
+              "tipo": "fijo",
+              "etiqueta": "Botón",
+              "valor": "Enviar cotización",
+              "archivo": "src/pages/[tipo]/[linea].astro"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "marcas",
+      "nombre": "Marcas",
+      "descripcion": "El directorio de marcas (/marcas): un recuadro por marca con su logo, que lleva a su tienda.",
+      "pagina": "/marcas",
+      "secciones": [
+        {
+          "id": "cabecera",
+          "nombre": "Título y texto",
+          "descripcion": "Arriba de la página.",
+          "codigo": "src/pages/marcas/index.astro",
+          "valores": [
+            {
+              "tipo": "fijo",
+              "etiqueta": "Título",
+              "valor": "Marcas",
+              "archivo": "src/pages/marcas/index.astro"
+            },
+            {
+              "tipo": "fijo",
+              "etiqueta": "Texto",
+              "valor": "Entra a cada marca para ver sus líneas y diseños en todo el catálogo, y cotízala directo.",
+              "archivo": "src/pages/marcas/index.astro"
+            }
+          ]
+        },
+        {
+          "id": "muro",
+          "nombre": "Muro de marcas",
+          "descripcion": "Un recuadro por marca con logo, nombre, tipos y número de líneas y diseños. La marca propia va primero y solo salen las que tienen líneas publicadas. Sale solo del catálogo.",
+          "codigo": "src/pages/marcas/index.astro",
+          "valores": []
+        },
+        {
+          "id": "nota",
+          "nombre": "Nota final",
+          "descripcion": "Debajo del muro.",
+          "codigo": "src/pages/marcas/index.astro",
+          "valores": [
+            {
+              "tipo": "fijo",
+              "etiqueta": "Texto",
+              "valor": "Manejamos más marcas de las que están publicadas aquí. Pregúntanos por la que buscas.",
+              "archivo": "src/pages/marcas/index.astro"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "servicios",
+      "nombre": "Servicios",
+      "descripcion": "El listado de servicios (/servicios) y la página de cada servicio.",
+      "pagina": "/servicios",
+      "secciones": [
+        {
+          "id": "cabecera",
+          "nombre": "Título y texto",
+          "descripcion": "Arriba del listado.",
+          "codigo": "src/pages/servicios/index.astro",
+          "valores": [
+            {
+              "tipo": "fijo",
+              "etiqueta": "Título",
+              "valor": "Servicios",
+              "archivo": "src/pages/servicios/index.astro"
+            },
+            {
+              "tipo": "fijo",
+              "etiqueta": "Texto",
+              "valor": "Además del material, lo dejamos listo para armar: lo cortamos, lo enchapamos y lo maquinamos en nuestras instalaciones.",
+              "archivo": "src/pages/servicios/index.astro"
+            }
+          ]
+        },
+        {
+          "id": "lista",
+          "nombre": "Lista de servicios",
+          "descripcion": "Una fila por servicio con su nombre, su resumen y el botón Ver. Cada servicio se edita en el panel, en Servicios.",
+          "codigo": "src/pages/servicios/index.astro",
+          "aviso": "dato",
+          "valores": [
+            {
+              "tipo": "coleccion",
+              "etiqueta": "Servicios",
+              "carpeta": "src/content/servicios",
+              "orden": "orden",
+              "campos": {
+                "titulo": "Servicio",
+                "resumen": "Resumen"
+              }
+            }
+          ]
+        },
+        {
+          "id": "llamado",
+          "nombre": "Cotiza un servicio",
+          "descripcion": "Bloque con formulario al final del listado.",
+          "codigo": "src/pages/servicios/index.astro",
+          "valores": [
+            {
+              "tipo": "fijo",
+              "etiqueta": "Título",
+              "valor": "Cotiza un servicio",
+              "archivo": "src/pages/servicios/index.astro"
+            },
+            {
+              "tipo": "fijo",
+              "etiqueta": "Texto",
+              "valor": "Mándanos tu lista de cortes o tu proyecto y te decimos cuántos tableros necesitas y cuánto cuesta el servicio.",
+              "archivo": "src/pages/servicios/index.astro"
+            }
+          ]
+        },
+        {
+          "id": "detalle",
+          "nombre": "Página de cada servicio",
+          "descripcion": "Al abrir un servicio: nombre, resumen, foto y el texto completo, con un formulario a un lado.",
+          "codigo": "src/pages/servicios/[slug].astro",
+          "valores": [
+            {
+              "tipo": "fijo",
+              "etiqueta": "Título del formulario",
+              "valor": "Solicita información",
+              "archivo": "src/pages/servicios/[slug].astro"
+            },
+            {
+              "tipo": "fijo",
+              "etiqueta": "Mensaje que trae el formulario",
+              "valor": "Me interesa el servicio: <servicio>",
+              "archivo": "src/pages/servicios/[slug].astro"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "contacto",
+      "nombre": "Contacto",
+      "descripcion": "La página /contacto: a un lado el texto, WhatsApp y las sucursales; al otro, el formulario de cotización.",
+      "pagina": "/contacto",
+      "secciones": [
+        {
+          "id": "cabecera",
+          "nombre": "Título, texto y WhatsApp",
+          "descripcion": "Arriba a la izquierda.",
+          "codigo": "src/pages/contacto.astro",
+          "valores": [
+            {
+              "tipo": "fijo",
+              "etiqueta": "Título",
+              "valor": "Contacto",
+              "archivo": "src/pages/contacto.astro"
+            },
+            {
+              "tipo": "fijo",
+              "etiqueta": "Texto",
+              "valor": "Cuéntanos qué material o servicio necesitas y te respondemos con precio y existencia en la sucursal que te quede mejor.",
+              "archivo": "src/pages/contacto.astro"
+            },
+            {
+              "tipo": "fijo",
+              "etiqueta": "Botón",
+              "valor": "Escríbenos por WhatsApp (solo si hay número de WhatsApp)",
+              "archivo": "src/pages/contacto.astro"
+            },
+            {
+              "tipo": "dato",
+              "etiqueta": "WhatsApp",
+              "archivo": "src/content/ajustes/sitio.json",
+              "ruta": "whatsapp",
+              "aviso": "dato"
+            },
+            {
+              "tipo": "dato",
+              "etiqueta": "Mensaje que trae WhatsApp",
+              "archivo": "src/content/ajustes/sitio.json",
+              "ruta": "mensajeWhatsapp"
+            }
+          ]
+        },
+        {
+          "id": "sucursales",
+          "nombre": "Sucursales",
+          "descripcion": "Lista de sucursales con dirección, teléfonos, correo y enlace «Cómo llegar» a Google Maps.",
+          "codigo": "src/pages/contacto.astro",
+          "aviso": "dato",
+          "valores": [
+            {
+              "tipo": "fijo",
+              "etiqueta": "Título",
+              "valor": "Sucursales",
+              "archivo": "src/pages/contacto.astro"
+            },
+            {
+              "tipo": "lista",
+              "etiqueta": "Sucursales",
+              "archivo": "src/content/ajustes/sitio.json",
+              "ruta": "sucursales",
+              "campos": {
+                "nombre": "Nombre",
+                "direccion": "Dirección",
+                "telefonos": "Teléfonos",
+                "correo": "Correo"
+              }
+            }
+          ]
+        },
+        {
+          "id": "formulario",
+          "nombre": "Formulario",
+          "descripcion": "Formulario de cotización. Los mensajes llegan al CRM como «contacto».",
+          "codigo": "src/components/FormularioContacto.astro",
+          "valores": [
+            {
+              "tipo": "fijo",
+              "etiqueta": "Título",
+              "valor": "Pide tu cotización",
+              "archivo": "src/pages/contacto.astro"
+            },
+            {
+              "tipo": "fijo",
+              "etiqueta": "Botón",
+              "valor": "Enviar",
+              "archivo": "src/pages/contacto.astro"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "empresa",
+      "nombre": "Empresa",
+      "descripcion": "La página /nosotros. El texto se edita en el panel (Páginas → Empresa).",
+      "pagina": "/nosotros",
+      "secciones": [
+        {
+          "id": "contenido",
+          "nombre": "Contenido",
+          "descripcion": "Título, descripción para buscadores y el texto de la página.",
+          "codigo": "src/pages/[slug].astro",
+          "valores": [
+            {
+              "tipo": "dato",
+              "etiqueta": "Título",
+              "archivo": "src/content/paginas/nosotros.md",
+              "ruta": "titulo"
+            },
+            {
+              "tipo": "dato",
+              "etiqueta": "Descripción (buscadores)",
+              "archivo": "src/content/paginas/nosotros.md",
+              "ruta": "descripcion"
+            },
+            {
+              "tipo": "texto",
+              "etiqueta": "Texto",
+              "archivo": "src/content/paginas/nosotros.md"
+            }
+          ],
+          "aviso": "dato"
+        }
+      ]
+    },
+    {
+      "id": "ambientes",
+      "nombre": "Ambientes",
+      "descripcion": "La página /ambientes. El texto se edita en el panel (Páginas → Ambientes).",
+      "pagina": "/ambientes",
+      "secciones": [
+        {
+          "id": "contenido",
+          "nombre": "Contenido",
+          "descripcion": "Título, descripción para buscadores y el texto de la página. Hoy es un aviso mientras llegan las fotos de ambientes.",
+          "codigo": "src/pages/[slug].astro",
+          "valores": [
+            {
+              "tipo": "dato",
+              "etiqueta": "Título",
+              "archivo": "src/content/paginas/ambientes.md",
+              "ruta": "titulo"
+            },
+            {
+              "tipo": "dato",
+              "etiqueta": "Descripción (buscadores)",
+              "archivo": "src/content/paginas/ambientes.md",
+              "ruta": "descripcion"
+            },
+            {
+              "tipo": "texto",
+              "etiqueta": "Texto",
+              "archivo": "src/content/paginas/ambientes.md"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aviso",
+      "nombre": "Aviso de privacidad",
+      "descripcion": "La página /aviso-de-privacidad. El texto se edita en el panel (Páginas → Aviso de privacidad).",
+      "pagina": "/aviso-de-privacidad",
+      "secciones": [
+        {
+          "id": "contenido",
+          "nombre": "Contenido",
+          "descripcion": "Título, descripción para buscadores y el texto legal.",
+          "codigo": "src/pages/[slug].astro",
+          "valores": [
+            {
+              "tipo": "dato",
+              "etiqueta": "Título",
+              "archivo": "src/content/paginas/aviso-de-privacidad.md",
+              "ruta": "titulo"
+            },
+            {
+              "tipo": "dato",
+              "etiqueta": "Descripción (buscadores)",
+              "archivo": "src/content/paginas/aviso-de-privacidad.md",
+              "ruta": "descripcion"
+            },
+            {
+              "tipo": "texto",
+              "etiqueta": "Texto",
+              "archivo": "src/content/paginas/aviso-de-privacidad.md"
+            }
+          ],
+          "aviso": "cliente",
+          "nota": "Es un borrador genérico: lo debe revisar y aprobar el cliente (o su asesor legal) antes de publicar."
+        }
+      ]
+    },
+    {
+      "id": "gracias",
+      "nombre": "Gracias",
+      "descripcion": "La página que se ve después de enviar cualquier formulario (/gracias). Sirve para medir conversiones en Google y Meta.",
+      "pagina": "/gracias",
+      "secciones": [
+        {
+          "id": "mensaje",
+          "nombre": "Mensaje",
+          "descripcion": "Título, texto y botón para volver al inicio.",
+          "codigo": "src/pages/gracias.astro",
+          "valores": [
+            {
+              "tipo": "fijo",
+              "etiqueta": "Título",
+              "valor": "¡Gracias por escribirnos!",
+              "archivo": "src/pages/gracias.astro"
+            },
+            {
+              "tipo": "fijo",
+              "etiqueta": "Texto",
+              "valor": "Recibimos tu mensaje. Te contactaremos lo antes posible.",
+              "archivo": "src/pages/gracias.astro"
+            },
+            {
+              "tipo": "fijo",
+              "etiqueta": "Botón",
+              "valor": "Volver al inicio",
+              "archivo": "src/pages/gracias.astro"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pie",
+      "nombre": "Pie de página",
+      "descripcion": "La franja azul marino al final de todas las páginas.",
+      "pagina": "/",
+      "secciones": [
+        {
+          "id": "marca",
+          "nombre": "Logo, descripción y redes",
+          "descripcion": "Primera columna: logo en blanco, la descripción del negocio y los enlaces a redes sociales (solo las que tienen dirección).",
+          "codigo": "src/components/PiePagina.astro",
+          "aviso": "dato",
+          "valores": [
+            {
+              "tipo": "dato",
+              "etiqueta": "Descripción",
+              "archivo": "src/content/ajustes/sitio.json",
+              "ruta": "descripcion"
+            },
+            {
+              "tipo": "dato",
+              "etiqueta": "Facebook",
+              "archivo": "src/content/ajustes/sitio.json",
+              "ruta": "redes.facebook"
+            },
+            {
+              "tipo": "dato",
+              "etiqueta": "Instagram",
+              "archivo": "src/content/ajustes/sitio.json",
+              "ruta": "redes.instagram"
+            },
+            {
+              "tipo": "dato",
+              "etiqueta": "TikTok",
+              "archivo": "src/content/ajustes/sitio.json",
+              "ruta": "redes.tiktok"
+            },
+            {
+              "tipo": "dato",
+              "etiqueta": "LinkedIn",
+              "archivo": "src/content/ajustes/sitio.json",
+              "ruta": "redes.linkedin"
+            },
+            {
+              "tipo": "dato",
+              "etiqueta": "YouTube",
+              "archivo": "src/content/ajustes/sitio.json",
+              "ruta": "redes.youtube"
+            }
+          ]
+        },
+        {
+          "id": "enlaces",
+          "nombre": "Catálogo y servicios",
+          "descripcion": "Segunda columna: las mismas entradas del menú principal más «Marcas».",
+          "codigo": "src/components/PiePagina.astro",
+          "valores": [
+            {
+              "tipo": "fijo",
+              "etiqueta": "Título",
+              "valor": "Catálogo y servicios",
+              "archivo": "src/components/PiePagina.astro"
+            },
+            {
+              "tipo": "lista",
+              "etiqueta": "Entradas (las del menú + Marcas)",
+              "archivo": "src/config/navegacion.ts",
+              "formato": "menu",
+              "ruta": "menuPrincipal",
+              "campos": {
+                "texto": "Texto",
+                "href": "Lleva a"
+              }
+            }
+          ]
+        },
+        {
+          "id": "sucursales",
+          "nombre": "Sucursales y correo",
+          "descripcion": "Tercera columna: cada sucursal con su dirección y su primer teléfono, y el correo general.",
+          "codigo": "src/components/PiePagina.astro",
+          "aviso": "dato",
+          "valores": [
+            {
+              "tipo": "fijo",
+              "etiqueta": "Título",
+              "valor": "Sucursales",
+              "archivo": "src/components/PiePagina.astro"
+            },
+            {
+              "tipo": "lista",
+              "etiqueta": "Sucursales",
+              "archivo": "src/content/ajustes/sitio.json",
+              "ruta": "sucursales",
+              "campos": {
+                "nombre": "Nombre",
+                "direccion": "Dirección",
+                "telefonos": "Teléfonos",
+                "correo": "Correo"
+              }
+            },
+            {
+              "tipo": "dato",
+              "etiqueta": "Correo",
+              "archivo": "src/content/ajustes/sitio.json",
+              "ruta": "email"
+            }
+          ]
+        },
+        {
+          "id": "legales",
+          "nombre": "Línea final",
+          "descripcion": "Abajo: © año y nombre, aviso de privacidad y, si hay analítica, «Preferencias de cookies».",
+          "codigo": "src/components/PiePagina.astro",
+          "valores": [
+            {
+              "tipo": "lista",
+              "etiqueta": "Enlaces legales",
+              "archivo": "src/config/navegacion.ts",
+              "formato": "menu",
+              "ruta": "menuLegal",
+              "campos": {
+                "texto": "Texto",
+                "href": "Lleva a"
+              }
             }
           ]
         }
