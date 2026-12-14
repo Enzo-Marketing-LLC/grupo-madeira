@@ -1,5 +1,7 @@
 {
   "nombre": "Rehau",
+  "logo": "../../assets/imagenes/marcas/rehau.png",
+  "color": "#6d6e71",
   "propia": false,
   "descripcion": ""
 }

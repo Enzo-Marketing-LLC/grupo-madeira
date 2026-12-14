@@ -1,5 +1,7 @@
 {
   "nombre": "Blum",
+  "logo": "../../assets/imagenes/marcas/blum.png",
+  "color": "#f26522",
   "propia": false,
   "descripcion": ""
 }

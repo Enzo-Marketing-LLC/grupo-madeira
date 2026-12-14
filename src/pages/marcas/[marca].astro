@@ -1,0 +1,362 @@
+---
+// Tienda de cada marca (/marcas/<marca>), al estilo de la tienda de marca de un marketplace:
+// cabecera con logo, color y descripción; luego todo lo de la marca agrupado por tipo; otras marcas; cotizar.
+// El color de la marca es solo decoración (franja, subrayados): el texto sigue la paleta del sitio (decisión 0002).
+import { Image, getImage } from 'astro:assets';
+import Base from '@/layouts/Base.astro';
+import Migas from '@/components/Migas.astro';
+import Muestra from '@/components/Muestra.astro';
+import FilaLinea from '@/components/FilaLinea.astro';
+import LogoMarca from '@/components/LogoMarca.astro';
+import FormularioContacto from '@/components/FormularioContacto.astro';
+import IconoWhatsApp from '@/components/IconoWhatsApp.astro';
+import Icono from '@/components/Icono.astro';
+import {
+  obtenerMarcas,
+  tiendaDeMarca,
+  urlLinea,
+  urlMarca,
+  urlTipo,
+  textoBlancoSobre,
+  FAMILIAS_COLOR,
+  type Marca,
+} from '@/lib/catalogo';
+import { obtenerSitio, enlaceWhatsApp } from '@/lib/sitio';
+
+export async function getStaticPaths() {
+  const marcas = await obtenerMarcas();
+  const conLineas = await Promise.all(
+    marcas.map(async (m) => ((await tiendaDeMarca(m.id)).lineas.length ? m : null)),
+  );
+  return conLineas
+    .filter((m) => m !== null)
+    .map((marca) => ({ params: { marca: marca.id }, props: { marca } }));
+}
+
+const { marca } = Astro.props as { marca: Marca };
+const sitio = await obtenerSitio();
+const { lineas, disenos, porTipo } = await tiendaDeMarca(marca.id);
+const nombre = marca.data.nombre;
+// Sin color cargado, la banda usa el marino del sitio (texto blanco).
+const color = marca.data.color || 'var(--color-marca)';
+const textoBlanco = marca.data.color ? textoBlancoSobre(marca.data.color) : true;
+
+// Otras marcas con productos publicados, para pasar de una tienda a otra.
+const otras = (
+  await Promise.all(
+    (await obtenerMarcas())
+      .filter((m) => m.id !== marca.id)
+      .map(async (m) => ((await tiendaDeMarca(m.id)).lineas.length ? m : null)),
+  )
+).filter((m) => m !== null);
+
+// Vitrina: diseños primero (son la cara de una marca de tableros) y, si faltan, las fotos de sus líneas.
+const vitrina = [
+  ...disenos.map((d) => ({ imagen: d.data.imagen, nombre: d.data.nombre })),
+  ...lineas.filter((l) => l.data.imagen).map((l) => ({ imagen: l.data.imagen!, nombre: l.data.nombre })),
+];
+// 5 piezas (una grande y cuatro chicas), 3 (una ancha y dos) o 1: así la cuadrícula siempre cierra.
+vitrina.splice(vitrina.length >= 5 ? 5 : vitrina.length >= 3 ? 3 : 1);
+
+const ampliadas = new Map(
+  await Promise.all(
+    disenos.map(
+      async (d) => [d.id, (await getImage({ src: d.data.imagen, width: 900, format: 'webp' })).src] as const,
+    ),
+  ),
+);
+
+const tiposTexto = porTipo.map((g) => g.tipo.data.nombre);
+const whatsapp = enlaceWhatsApp(sitio.whatsapp, `Hola, me interesa cotizar productos ${nombre}.`);
+const descripcion =
+  marca.data.descripcion ||
+  `${nombre} en ${sitio.nombre}: ${tiposTexto.join(', ').toLowerCase()}. ${lineas.length} ${
+    lineas.length === 1 ? 'línea' : 'líneas'
+  }${disenos.length ? ` y ${disenos.length} diseños` : ''}. Cotiza en Torreón, Gómez Palacio y Durango.`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Brand',
+  name: nombre,
+  description: marca.data.descripcion || undefined,
+  logo: marca.data.logo ? new URL(marca.data.logo.src, Astro.site).href : undefined,
+  url: new URL(urlMarca(marca.id), Astro.site).href,
+};
+---
+
+<Base titulo={nombre} descripcion={descripcion} jsonLd={jsonLd}>
+  <div style={`--color-tienda: ${color}`}>
+    <Migas items={[{ texto: 'Marcas', href: '/marcas' }, { texto: nombre }]} />
+
+    <header
+      class:list={['banda-tienda mt-6', textoBlanco ? 'text-white' : 'text-tinta']}
+      data-texto={textoBlanco ? 'claro' : 'oscuro'}
+    >
+      <div class="contenedor grid gap-10 py-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14 lg:py-14">
+        <div class="flex flex-col">
+          <div class="flex h-32 items-center bg-white px-8 sm:h-40 sm:px-10">
+            <LogoMarca marca={marca} alto="max-h-16 sm:max-h-20" alt="" />
+          </div>
+          <p class="dato-tecnico mt-8">
+            {marca.data.propia ? `Marca propia de ${sitio.nombre}` : `Marca que manejamos en ${sitio.nombre}`}
+          </p>
+          <h1 class="titulo-tienda mt-1 text-5xl sm:text-6xl">{nombre}</h1>
+          {marca.data.descripcion && <p class="mt-5 max-w-[60ch] text-lg">{marca.data.descripcion}</p>}
+          <p class="dato-tecnico mt-6 text-base">
+            {tiposTexto.join(' · ')} — {lineas.length} {lineas.length === 1 ? 'línea' : 'líneas'}
+            {disenos.length > 0 && `, ${disenos.length} diseños`}
+          </p>
+          <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 lg:mt-auto lg:pt-8">
+            <a href="#cotizar" class="boton-tienda">
+              Cotizar {nombre}
+            </a>
+            {whatsapp && (
+              <a
+                href={whatsapp}
+                target="_blank"
+                rel="noopener"
+                data-evento="whatsapp"
+                class="inline-flex min-h-12 items-center gap-2 font-medium underline underline-offset-4"
+              >
+                <IconoWhatsApp clase="size-5" /> Por WhatsApp
+              </a>
+            )}
+          </div>
+        </div>
+
+        {vitrina.length > 0 && (
+          <div
+            class:list={[
+              'grid gap-1',
+              vitrina.length === 5 && 'aspect-[2/1] grid-cols-4 grid-rows-2',
+              vitrina.length === 3 && 'aspect-[4/3] grid-cols-2 grid-rows-[2fr_1fr]',
+              vitrina.length === 1 && 'aspect-[3/2]',
+            ]}
+            aria-hidden="true"
+          >
+            {vitrina.map((v, i) => (
+              <div
+                class:list={[
+                  'min-h-0 overflow-hidden bg-white/10',
+                  i === 0 && vitrina.length > 1 && 'col-span-2',
+                  i === 0 && vitrina.length === 5 && 'row-span-2',
+                ]}
+              >
+                <Image
+                  src={v.imagen}
+                  alt=""
+                  widths={i === 0 ? [480, 720, 960] : [240, 360]}
+                  sizes={i === 0 ? '(min-width: 1024px) 30vw, 100vw' : '(min-width: 1024px) 15vw, 50vw'}
+                  loading="eager"
+                  class="size-full object-cover"
+                />
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </header>
+
+    {porTipo.length > 1 && (
+      <nav aria-label={`Productos ${nombre} por tipo`} class="border-y border-borde bg-fondo-alt">
+        <ul class="contenedor flex gap-x-8 overflow-x-auto">
+          {porTipo.map((g) => (
+            <li>
+              <a
+                href={`#${g.tipo.id}`}
+                class="pestana-tienda texto-menu inline-flex min-h-14 items-center whitespace-nowrap"
+              >
+                {g.tipo.data.nombre}
+                <span class="dato-tecnico ml-2 text-suave normal-case">
+                  {g.disenos.length || g.lineas.length}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )}
+
+    <div class="contenedor pb-8">
+      {porTipo.map((g) => (
+        <section id={g.tipo.id} class="scroll-mt-40 pt-16" aria-labelledby={`titulo-${g.tipo.id}`}>
+          <div class="flex flex-wrap items-baseline justify-between gap-4 border-b border-borde pb-4">
+            <h2 id={`titulo-${g.tipo.id}`} class="text-2xl sm:text-3xl">
+              {g.tipo.data.nombre} {nombre}
+            </h2>
+            <a
+              href={
+                g.tipo.id === 'melaminas' ? `${urlTipo(g.tipo.id)}?marca=${marca.id}` : urlTipo(g.tipo.id)
+              }
+              class="boton-secundario"
+            >
+              Todo {g.tipo.data.nombre.toLowerCase()} <span aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          {g.disenos.length > 0 && (
+            <ul class="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
+              {g.disenos.map(({ diseno: d, linea: l }) => (
+                <li>
+                  <Muestra
+                    id={d.id}
+                    nombre={d.data.nombre}
+                    detalle={`${g.lineas.length > 1 ? `${l.data.nombre} · ` : ''}${FAMILIAS_COLOR[d.data.familiaColor]}`}
+                    imagen={d.data.imagen}
+                    boton={{
+                      ampliar: ampliadas.get(d.id)!,
+                      nombre: d.data.nombre,
+                      linea: `${urlLinea(l)}#${d.id}`,
+                    }}
+                  />
+                </li>
+              ))}
+            </ul>
+          )}
+
+          <ul class:list={['divide-y divide-borde', g.disenos.length > 0 && 'mt-10 border-t border-borde']}>
+            {g.lineas.map((l) => (
+              <FilaLinea linea={l} />
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+
+    <section
+      id="cotizar"
+      class="contenedor grid gap-10 border-t border-borde py-16 lg:grid-cols-[1fr_1.1fr] lg:gap-16"
+      aria-labelledby="titulo-cotizar"
+    >
+      <div>
+        <h2 id="titulo-cotizar" class="text-2xl sm:text-3xl">
+          Cotiza {nombre}
+        </h2>
+        <p class="mt-4 max-w-[52ch] text-suave">
+          Dinos qué línea o diseño de {nombre} buscas, cuántas piezas y en qué sucursal te queda mejor
+          recogerlo. Te respondemos con precio y existencia.
+        </p>
+      </div>
+      <FormularioContacto
+        form={`marca-${marca.id}`}
+        textoBoton="Enviar cotización"
+        mensajePorDefecto={`Me interesa ${nombre}. Línea o diseño: \nPiezas: \nSucursal: `}
+      />
+    </section>
+
+    {otras.length > 0 && (
+      <section class="bg-fondo-alt py-14" aria-labelledby="titulo-otras">
+        <div class="contenedor">
+          <div class="flex flex-wrap items-baseline justify-between gap-4">
+            <h2 id="titulo-otras" class="text-2xl">
+              Otras marcas
+            </h2>
+            <a href="/marcas" class="boton-secundario">
+              Todas las marcas <span aria-hidden="true">→</span>
+            </a>
+          </div>
+          <ul class="mt-6 grid grid-cols-2 border-t border-l border-borde sm:grid-cols-3 lg:grid-cols-6">
+            {otras.map((m) => (
+              <li class="border-r border-b border-borde">
+                <a
+                  href={urlMarca(m.id)}
+                  class="logo-celda flex h-28 items-center justify-center bg-fondo-alt px-6"
+                  style={`--color-celda: ${m.data.color || 'var(--color-acento)'}`}
+                >
+                  <LogoMarca marca={m} alto="max-h-10" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )}
+  </div>
+
+  <dialog
+    id="ampliacion"
+    aria-label="Diseño ampliado"
+    class="m-auto max-h-[92dvh] w-[min(92vw,900px)] bg-fondo p-0 backdrop:bg-tinta/80"
+  >
+    <div class="flex items-center justify-between gap-4 border-b border-borde px-4">
+      <p class="font-medium" data-ampliacion-nombre></p>
+      <div class="flex items-center gap-4">
+        <a href="" class="boton-secundario" data-ampliacion-linea>
+          Ver la línea
+        </a>
+        <button
+          type="button"
+          class="grid size-11 place-items-center"
+          aria-label="Cerrar"
+          data-cerrar-ampliacion
+        >
+          <Icono nombre="cerrar" clase="size-6" />
+        </button>
+      </div>
+    </div>
+    <img alt="" class="block max-h-[80dvh] w-full object-contain" data-ampliacion-imagen />
+  </dialog>
+</Base>
+
+<style>
+  .banda-tienda {
+    background: var(--color-tienda);
+  }
+  .titulo-tienda {
+    font-stretch: 118%;
+    color: inherit;
+  }
+  /* Botón invertido sobre la banda: blanco con texto oscuro (o al revés si la banda es clara). */
+  .boton-tienda {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    padding: 0 1.5rem;
+    font-weight: 600;
+    font-stretch: 112%;
+    background: var(--color-fondo-alt);
+    color: var(--color-tinta);
+  }
+  [data-texto='oscuro'] .boton-tienda {
+    background: var(--color-tinta);
+    color: var(--color-fondo-alt);
+  }
+  .boton-tienda:hover {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+  .pestana-tienda {
+    border-bottom: 3px solid transparent;
+  }
+  .pestana-tienda:hover,
+  .pestana-tienda:focus-visible {
+    border-bottom-color: var(--color-tienda);
+  }
+  .logo-celda {
+    box-shadow: inset 0 -3px 0 transparent;
+    transition: box-shadow 0.15s;
+  }
+  .logo-celda:hover,
+  .logo-celda:focus-visible {
+    box-shadow: inset 0 -3px 0 var(--color-celda);
+  }
+</style>
+
+<script>
+  const dialogo = document.getElementById('ampliacion') as HTMLDialogElement | null;
+  const img = dialogo?.querySelector<HTMLImageElement>('[data-ampliacion-imagen]');
+  const nombre = dialogo?.querySelector('[data-ampliacion-nombre]');
+  const linea = dialogo?.querySelector<HTMLAnchorElement>('[data-ampliacion-linea]');
+  document.querySelectorAll<HTMLButtonElement>('[data-ampliar]').forEach((b) =>
+    b.addEventListener('click', () => {
+      if (!dialogo || !img || !nombre || !linea) return;
+      img.src = b.dataset.ampliar!;
+      img.alt = `Muestra de ${b.dataset.nombre}`;
+      nombre.textContent = b.dataset.nombre ?? '';
+      linea.href = b.dataset.linea!;
+      dialogo.showModal();
+    }),
+  );
+  dialogo?.querySelector('[data-cerrar-ampliacion]')?.addEventListener('click', () => dialogo.close());
+  dialogo?.addEventListener('click', (e) => e.target === dialogo && dialogo.close());
+</script>

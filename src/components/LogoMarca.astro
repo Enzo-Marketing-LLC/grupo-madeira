@@ -1,0 +1,38 @@
+---
+// Logo de una marca del catálogo. Sin logo cargado, el nombre en la letra ancha del sitio.
+import { Image } from 'astro:assets';
+import type { Marca } from '@/lib/catalogo';
+
+interface Props {
+  marca: Marca;
+  /** Altura máxima del logo (clase de Tailwind). */
+  alto?: string;
+  clase?: string;
+  /** Texto alternativo: vacío cuando el nombre ya está escrito al lado. */
+  alt?: string;
+}
+const { marca, alto = 'max-h-12', clase = '', alt = marca.data.nombre } = Astro.props;
+---
+
+{marca.data.logo ? (
+  <Image
+    src={marca.data.logo}
+    alt={alt}
+    widths={[200, 400, 600]}
+    sizes="(min-width: 640px) 18rem, 60vw"
+    class:list={['h-auto w-auto max-w-full object-contain', alto, clase]}
+  />
+) : (
+  <span
+    class:list={['nombre-marca text-2xl font-semibold', clase]}
+    aria-hidden={alt === '' ? 'true' : undefined}
+  >
+    {marca.data.nombre}
+  </span>
+)}
+
+<style>
+  .nombre-marca {
+    font-stretch: 125%;
+  }
+</style>

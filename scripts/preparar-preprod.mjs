@@ -40,7 +40,7 @@ for await (const archivo of archivos(raiz)) {
   if (ext === '.html') {
     let t = await readFile(archivo, 'utf8');
     t = t.replace(
-      /\b(href|src|action|poster|data-ampliar)="([^"]*)"/g,
+      /\b(href|src|action|poster|data-ampliar|data-linea)="([^"]*)"/g,
       (_, a, url) => `${a}="${prefijo(url)}"`,
     );
     t = t.replace(/\bsrcset="([^"]*)"/g, (_, lista) => {

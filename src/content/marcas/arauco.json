@@ -1,5 +1,7 @@
 {
   "nombre": "Arauco",
+  "logo": "../../assets/imagenes/marcas/arauco.png",
+  "color": "#6b5d58",
   "propia": false,
   "descripcion": ""
 }

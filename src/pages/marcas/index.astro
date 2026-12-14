@@ -1,0 +1,86 @@
+---
+// Directorio de marcas (/marcas): el muro de logos del sitio anterior, ahora con entrada a la tienda de cada una.
+// La marca propia va primero. Solo aparecen marcas con líneas publicadas.
+import Base from '@/layouts/Base.astro';
+import Migas from '@/components/Migas.astro';
+import LogoMarca from '@/components/LogoMarca.astro';
+import { obtenerMarcas, tiendaDeMarca, urlMarca } from '@/lib/catalogo';
+import { obtenerSitio } from '@/lib/sitio';
+
+const sitio = await obtenerSitio();
+const marcas = (
+  await Promise.all(
+    (await obtenerMarcas()).map(async (marca) => {
+      const { lineas, disenos, porTipo } = await tiendaDeMarca(marca.id);
+      return {
+        marca,
+        lineas: lineas.length,
+        disenos: disenos.length,
+        tipos: porTipo.map((g) => g.tipo.data.nombre),
+      };
+    }),
+  )
+)
+  .filter((m) => m.lineas > 0)
+  .sort((a, b) => Number(b.marca.data.propia) - Number(a.marca.data.propia));
+---
+
+<Base
+  titulo="Marcas"
+  descripcion={`Las marcas que manejamos en ${sitio.nombre}: ${marcas.map((m) => m.marca.data.nombre).join(', ')}. Entra a cada una para ver sus líneas y diseños.`}
+>
+  <Migas items={[{ texto: 'Marcas' }]} />
+  <div class="contenedor pt-8 pb-20">
+    <header class="max-w-3xl">
+      <h1 class="canto text-4xl sm:text-5xl">Marcas</h1>
+      <p class="mt-5 text-lg text-suave">
+        Entra a cada marca para ver sus líneas y diseños en todo el catálogo, y cotízala directo.
+      </p>
+    </header>
+
+    <ul class="mt-12 grid border-t border-l border-borde sm:grid-cols-2 lg:grid-cols-3">
+      {marcas.map(({ marca, lineas, disenos, tipos }) => (
+        <li class="border-r border-b border-borde">
+          <a
+            href={urlMarca(marca.id)}
+            class="celda-marca group flex h-full flex-col bg-fondo-alt"
+            style={`--color-celda: ${marca.data.color || 'var(--color-acento)'}`}
+          >
+            <span class="flex h-40 items-center justify-center px-10">
+              <LogoMarca marca={marca} alto="max-h-14" alt="" />
+            </span>
+            <span class="mt-auto block border-t border-borde px-6 py-4">
+              <span class="flex items-baseline justify-between gap-4">
+                <span class="text-lg font-semibold group-hover:underline">{marca.data.nombre}</span>
+                {marca.data.propia && <span class="dato-tecnico text-suave">Marca propia</span>}
+              </span>
+              <span class="dato-tecnico mt-1 block text-suave">
+                {tipos.join(' · ')} — {lineas} {lineas === 1 ? 'línea' : 'líneas'}
+                {disenos > 0 && `, ${disenos} diseños`}
+              </span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <p class="mt-10 max-w-2xl text-suave">
+      Manejamos más marcas de las que están publicadas aquí.{' '}
+      <a href="/contacto" class="underline">
+        Pregúntanos
+      </a>{' '}
+      por la que buscas.
+    </p>
+  </div>
+</Base>
+
+<style>
+  .celda-marca {
+    box-shadow: inset 0 4px 0 transparent;
+    transition: box-shadow 0.15s;
+  }
+  .celda-marca:hover,
+  .celda-marca:focus-visible {
+    box-shadow: inset 0 4px 0 var(--color-celda);
+  }
+</style>

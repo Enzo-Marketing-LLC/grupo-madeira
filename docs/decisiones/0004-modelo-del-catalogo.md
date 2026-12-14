@@ -56,3 +56,13 @@ Luis Alan señaló que guardar las imágenes de todo el catálogo en el reposito
   - el panel (Keystatic) guarda cada imagen subida como un commit, así que el repo crecería con cada cambio del cliente.
 - **Antes de cargar el catálogo real** se escribe la decisión `0005` sobre dónde viven las imágenes. Lo más probable: **Cloudflare R2** (almacenamiento de archivos, ya estamos en Cloudflare) o **Cloudflare Images** (además las redimensiona). En el repo quedarían solo los datos (nombre, línea, color, URL de la imagen) y el panel o un script subiría las imágenes al almacenamiento. Hay que definir con Josué cómo sube imágenes el cliente.
 - Las 301 de las 74 URLs viejas de producto ya existen: van a su línea si está en el catálogo de prueba y, si no, a la página de su tipo (`scripts/generar-redirecciones.mjs`). Al cargar el catálogo completo se vuelven a generar y apuntan a cada línea.
+
+## Ajuste del 2026-12-14: tiendas de marca
+
+A pedido de Luis Alan (issue #8), cada marca con líneas publicadas tiene su página en `/marcas/<marca>`, al estilo de la tienda de marca de un marketplace, y hay un directorio en `/marcas`.
+
+- La marca es una **vista transversal** del catálogo: junta las líneas y diseños de esa marca de todos los tipos (Arauco: melaminas, MDF y aglomerado). No cambia el modelo tipo → línea → diseño ni las URLs de las líneas.
+- Campo nuevo en marcas: `color` (opcional, `#rrggbb`), editable en el panel. Se usa para la banda de la cabecera de la tienda y los subrayados al pasar el cursor.
+- El texto sobre la banda es blanco o del color de texto del sitio, el que tenga contraste WCAG ≥ 4.5 (`textoBlancoSobre` en `src/lib/catalogo.ts`). Es la única excepción a "acento solo decoración" de la decisión 0002: el color es de la marca, no del sitio, y el texto siempre se lee.
+- Las marcas no entran al menú autorizado. Se llega desde el filtro de marca en Melaminas, el nombre de la marca en cada línea, el pie de página y el buscador.
+- Formulario: `form="marca-<marca>"`.

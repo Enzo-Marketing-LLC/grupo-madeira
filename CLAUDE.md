@@ -42,6 +42,7 @@ Reglas:
 - **Fidelidad:** no inventes cifras, marcas, medidas, sucursales ni datos legales. Lo marcado [POR CONFIRMAR] no se publica como dato firme; si falta algo, deja el marcador y agrégalo a `docs/pendientes-cliente.md`.
 - No se publican precios (como en el sitio anterior) salvo que el cliente lo pida.
 - Catálogo (decisión 0004, aceptada con ajuste): en el repo **solo hay un catálogo de prueba**; no importes el completo (`--todo`) ni subas imágenes masivas al repo hasta la decisión 0005. `scripts/importar-catalogo.mjs` crea tipos, marcas, líneas y diseños desde `docs/sitio-anterior/*.json` (no sobrescribe lo editado salvo con `--forzar`). La familia de color la propone el script; una persona la confirma en el panel. Las 301 del catálogo las genera `scripts/generar-redirecciones.mjs` dentro de un bloque marcado de `public/_redirects`.
+- Tiendas de marca: `/marcas/<marca>` (`src/pages/marcas/[marca].astro`) junta lo de una marca en todos los tipos; el `color` de la marca solo pinta la banda y los subrayados, y el texto encima se elige por contraste (decisión 0004, ajuste del 2026-12-14).
 - Búsqueda: `/buscar.json` (índice generado en el build) + `src/components/Buscador.astro`. Filtros de Melaminas: `src/components/ExploradorDisenos.astro`.
 
 ## Marca
@@ -104,7 +105,7 @@ src/
     tipos/*.json        tipos de material del menú → /<tipo> (Melaminas, MDF…)
     lineas/*.md         líneas (lo que era un "producto" en WooCommerce) → /<tipo>/<linea>
     disenos/*.json      diseños con familia de color y acabado → se amplían en su línea (#<diseno>)
-    marcas/*.json       marcas (filtro y dato de cada línea)
+    marcas/*.json       marcas con logo y color → tienda en /marcas/<marca> y directorio en /marcas
   assets/imagenes/      imágenes (Astro las optimiza en el build)
   components/           componentes reutilizables (en español: Portada, Seccion, FormularioContacto…)
   layouts/Base.astro    layout de todas las páginas (SEO, analítica, encabezado, pie)

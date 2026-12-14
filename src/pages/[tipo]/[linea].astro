@@ -14,6 +14,7 @@ import {
   obtenerDisenos,
   obtenerMarcas,
   urlTipo,
+  urlMarca,
   FAMILIAS_COLOR,
   type Linea,
 } from '@/lib/catalogo';
@@ -84,7 +85,13 @@ const producto = {
       <h1 class="canto text-4xl sm:text-5xl">{linea.data.nombre}</h1>
       {(marca || linea.data.grupo) && (
         <p class="dato-tecnico mt-4 text-suave">
-          {[marca?.data.nombre, linea.data.grupo].filter(Boolean).join(' · ')}
+          {marca && (
+            <a href={urlMarca(marca.id)} class="underline underline-offset-4 hover:text-tinta">
+              {marca.data.nombre}
+            </a>
+          )}
+          {marca && linea.data.grupo && ' · '}
+          {linea.data.grupo}
         </p>
       )}
       {linea.data.ficha.length > 0 && (

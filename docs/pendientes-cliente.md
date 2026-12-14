@@ -25,6 +25,7 @@
 | Qué va en **Más productos** (hoy vacío) y si **Piedras y Cuarzo** = lambrín WPC + placa PVC mármol | Catálogo | `src/content/lineas/` | ⏳ |
 | Fotos de la portada: 3 son ambientes de fabricantes (Arauco/Vesto, Gizir) y 1 de producto, tomadas del sitio actual; confirmar permiso o cambiarlas | Diseño | panel → Página de inicio | ⏳ |
 | Material de **Brucco** (diseños y renders) y de **lambrín acústico** y **cuarzo**: hoy no están en el sitio | Catálogo | `src/content/` | ⏳ |
+| Tiendas de marca: permiso para usar los **logos** de las marcas (se tomaron del muro de logos del sitio actual), una **descripción** de cada marca (hoy solo Mademel y Resistol, con textos del sitio actual) y confirmar el **color** de cada una (se sacó del logo) | Catálogo | panel → Marcas | ⏳ |
 | Paleta oficial: el sitio actual usa `#00325F`, `#00A2E3` y `#3BBD00` (tema de Elementor). Confirmar si son los oficiales | Dirección visual | `src/styles/global.css` | ⏳ |
 
 ## Contenido y marca

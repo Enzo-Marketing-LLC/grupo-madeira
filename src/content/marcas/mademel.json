@@ -1,5 +1,7 @@
 {
   "nombre": "Mademel",
+  "logo": "../../assets/imagenes/marcas/mademel.png",
+  "color": "#00325f",
   "propia": true,
-  "descripcion": ""
+  "descripcion": "Mademel Tableros Melamínicos es la marca propia de Grupo Madeira, lanzada en 2019. Pensando en clientes como tú, creamos productos para satisfacer tus necesidades."
 }
