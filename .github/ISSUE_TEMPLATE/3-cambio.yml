@@ -1,0 +1,33 @@
+name: Pedido de cambio
+description: Algo nuevo que hoy no existe en el sitio (sección, página o función)
+title: "Cambio: "
+labels: ["type: change-request", "status: new"]
+body:
+  - type: textarea
+    id: que
+    attributes:
+      label: ¿Qué se necesita?
+    validations:
+      required: true
+  - type: textarea
+    id: para-que
+    attributes:
+      label: ¿Para qué?
+      description: Qué problema del cliente resuelve o qué objetivo persigue (campaña, temporada, pedido del cliente…).
+    validations:
+      required: true
+  - type: input
+    id: donde
+    attributes:
+      label: ¿Dónde?
+      placeholder: "Inicio, Contacto o página nueva"
+  - type: textarea
+    id: referencias
+    attributes:
+      label: Referencias
+      description: Enlaces o capturas de sitios que le gusten al cliente.
+  - type: input
+    id: fecha
+    attributes:
+      label: Fecha deseada
+      placeholder: "20/01/2027"

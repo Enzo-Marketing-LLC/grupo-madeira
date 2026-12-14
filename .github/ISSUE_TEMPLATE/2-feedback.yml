@@ -1,0 +1,55 @@
+name: Feedback de pre-producción
+description: Algo que ya se ve en pre-producción y hay que corregir
+title: "Feedback: "
+labels: ["type: feedback", "status: new"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Desde pre-producción, el botón **Comentar esta página** abre este formulario con la página y la pantalla ya puestas.
+  - type: input
+    id: url
+    attributes:
+      label: Página
+      placeholder: https://…
+    validations:
+      required: true
+  - type: textarea
+    id: que-ves
+    attributes:
+      label: ¿Qué ves?
+      description: Lo que está mal o no gusta. Puedes arrastrar aquí una captura.
+    validations:
+      required: true
+  - type: textarea
+    id: que-esperabas
+    attributes:
+      label: ¿Qué esperabas?
+      description: Cómo debería verse o qué debería decir.
+    validations:
+      required: true
+  - type: dropdown
+    id: prioridad
+    attributes:
+      label: Prioridad
+      options:
+        - Detalle
+        - Importante
+        - Bloquea la presentación al cliente
+    validations:
+      required: true
+  - type: dropdown
+    id: origen
+    attributes:
+      label: ¿Quién lo pide?
+      options:
+        - El cliente
+        - Observación interna
+    validations:
+      required: true
+  - type: input
+    id: pantalla
+    attributes:
+      label: Pantalla
+      description: Celular, tablet o computadora (el botón lo llena solo).
+      placeholder: "Celular · 390 × 844"

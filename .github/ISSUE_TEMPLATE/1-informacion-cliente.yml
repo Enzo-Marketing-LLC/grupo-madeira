@@ -1,0 +1,55 @@
+name: Información del cliente
+description: El cliente entrega datos, textos, fotos, precios o productos para el sitio
+title: "Info: "
+labels: ["type: client-info", "status: new"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Usa este formulario cuando el cliente **entrega** algo. Los archivos pesados (fotos, logos, PDF) van a la carpeta de Drive del cliente: aquí solo pega el enlace.
+  - type: dropdown
+    id: que-es
+    attributes:
+      label: ¿Qué es?
+      options:
+        - Datos de contacto (teléfono, WhatsApp, dirección, horario, redes)
+        - Textos
+        - Fotos o logos
+        - Precios
+        - Productos del catálogo
+        - Otro
+    validations:
+      required: true
+  - type: input
+    id: donde
+    attributes:
+      label: ¿Dónde va?
+      description: Página o sección, si se sabe.
+      placeholder: "Contacto, Inicio, la marca Arauco…"
+  - type: textarea
+    id: dato
+    attributes:
+      label: El dato
+      description: Tal como lo dio el cliente. No lo corrijas ni lo completes; si algo no está claro, dilo aquí.
+    validations:
+      required: true
+  - type: input
+    id: archivos
+    attributes:
+      label: Archivos
+      description: Enlace a la carpeta de Drive con los archivos.
+      placeholder: https://drive.google.com/…
+  - type: dropdown
+    id: definitivo
+    attributes:
+      label: ¿Es definitivo?
+      options:
+        - Confirmado por el cliente
+        - Provisional, hay que confirmarlo
+    validations:
+      required: true
+  - type: input
+    id: confirmo
+    attributes:
+      label: ¿Quién lo confirmó y cuándo?
+      placeholder: "Ing. Pérez, por WhatsApp, 14/12"
