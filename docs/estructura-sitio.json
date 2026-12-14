@@ -14,7 +14,7 @@
           "descripcion": "Las 11 entradas de la segunda fila, sin submenús. En celular salen en el panel a pantalla completa.",
           "codigo": "src/components/Encabezado.astro",
           "aviso": "cliente",
-          "nota": "Es el menú autorizado por el cliente (docs/marca/estructura-menu-autorizada.png): agregar, quitar o renombrar entradas necesita su visto bueno.",
+          "nota": "Es el menú autorizado por el cliente: agregar, quitar o renombrar entradas necesita su visto bueno.",
           "valores": [
             {
               "tipo": "lista",
@@ -89,7 +89,7 @@
           "descripcion": "Al centro de la fila 1. Versión blanca sobre la foto de portada y sobre azul marino; versión a color con el encabezado sólido.",
           "codigo": "src/components/Logo.astro",
           "aviso": "diseno",
-          "nota": "Provisional: es el PNG del sitio anterior hasta recibir el logo en vector (docs/pendientes-cliente.md). Posición y tamaño los fija la dirección visual (decisión 0002). Para cambiar el archivo, pega el enlace de Drive del logo nuevo.",
+          "nota": "Provisional: es el logo del sitio anterior mientras el cliente manda el definitivo. La posición y el tamaño son parte de la dirección visual aprobada. Para cambiar el archivo, pega el enlace de Drive del logo nuevo.",
           "valores": [
             {
               "tipo": "fijo",
@@ -191,7 +191,7 @@
         {
           "id": "servicios",
           "nombre": "Servicios",
-          "descripcion": "Foto a la izquierda y la lista de servicios con su resumen. Cada servicio sale de src/content/servicios/.",
+          "descripcion": "Foto a la izquierda y la lista de servicios con su resumen.",
           "codigo": "src/pages/index.astro",
           "valores": [
             {
@@ -323,7 +323,7 @@
         {
           "id": "cotizar",
           "nombre": "Cotizar",
-          "descripcion": "Formulario de cotización de la marca. Llega al CRM con la ubicación marca-<marca>.",
+          "descripcion": "Formulario de cotización de la marca. Las cotizaciones llegan al CRM marcadas con la marca.",
           "codigo": "src/pages/marcas/[marca].astro",
           "valores": [
             {
