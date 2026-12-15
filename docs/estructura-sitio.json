@@ -5,13 +5,13 @@
     {
       "id": "encabezado",
       "nombre": "Encabezado",
-      "descripcion": "Barra de arriba, igual en todas las páginas. En computadora: fila 1 con Buscar, logo al centro, teléfono y Cotizar; fila 2 con el menú. En celular: botón de menú, logo y lupa; el menú se abre a pantalla completa.",
+      "descripcion": "Barra de arriba, igual en todas las páginas. En computadora: una sola fila con el logo a la izquierda, las 11 entradas del menú, la lupa del buscador y el botón Cotizar. En celular: botón de menú, logo al centro y lupa; el menú se abre a pantalla completa.",
       "pagina": "/",
       "secciones": [
         {
           "id": "menu",
           "nombre": "Menú principal",
-          "descripcion": "Las 11 entradas de la segunda fila, sin submenús. En celular salen en el panel a pantalla completa.",
+          "descripcion": "Las 11 entradas, en la misma fila que el logo y sin submenús. En celular salen en el panel a pantalla completa.",
           "codigo": "src/components/Encabezado.astro",
           "aviso": "cliente",
           "nota": "Es el menú autorizado por el cliente: agregar, quitar o renombrar entradas necesita su visto bueno.",
@@ -32,15 +32,9 @@
         {
           "id": "buscador",
           "nombre": "Buscador",
-          "descripcion": "Botón «Buscar» (lupa en celular). Abre un panel con un campo que busca líneas, diseños y marcas del catálogo mientras escribes.",
+          "descripcion": "Lupa a la derecha del menú (sin texto). Abre un panel con un campo que busca líneas, diseños y marcas del catálogo mientras escribes.",
           "codigo": "src/components/Buscador.astro",
           "valores": [
-            {
-              "tipo": "fijo",
-              "etiqueta": "Texto del botón",
-              "valor": "Buscar",
-              "archivo": "src/components/Encabezado.astro"
-            },
             {
               "tipo": "fijo",
               "etiqueta": "Texto de ayuda del campo",
@@ -51,17 +45,10 @@
         },
         {
           "id": "botones",
-          "nombre": "Teléfono y botón Cotizar",
-          "descripcion": "A la derecha de la fila 1, solo en computadora. En celular, el panel del menú muestra WhatsApp y los teléfonos de las sucursales.",
+          "nombre": "Botón Cotizar y teléfono",
+          "descripcion": "Cotizar va al final de la fila, solo en computadora. El teléfono ya no sale en el encabezado de computadora (está en el pie y en Contacto); en celular, el panel del menú muestra WhatsApp y los teléfonos de las sucursales.",
           "codigo": "src/components/Encabezado.astro",
           "valores": [
-            {
-              "tipo": "dato",
-              "etiqueta": "Teléfono",
-              "archivo": "src/content/ajustes/sitio.json",
-              "ruta": "telefono",
-              "aviso": "dato"
-            },
             {
               "tipo": "fijo",
               "etiqueta": "Texto del botón",
@@ -86,7 +73,7 @@
         {
           "id": "logo",
           "nombre": "Logo",
-          "descripcion": "Al centro de la fila 1. Versión blanca sobre la foto de portada y sobre azul marino; versión a color con el encabezado sólido.",
+          "descripcion": "A la izquierda en computadora y al centro en celular. Versión blanca sobre la foto de portada y sobre azul marino; versión a color con el encabezado sólido.",
           "codigo": "src/components/Logo.astro",
           "aviso": "diseno",
           "nota": "Provisional: es el logo del sitio anterior mientras el cliente manda el definitivo. La posición y el tamaño son parte de la dirección visual aprobada. Para cambiar el archivo, pega el enlace de Drive del logo nuevo.",
@@ -94,13 +81,13 @@
             {
               "tipo": "fijo",
               "etiqueta": "Posición",
-              "valor": "Centro (computadora y celular)",
+              "valor": "Izquierda en computadora · centro en celular",
               "archivo": "src/components/Encabezado.astro"
             },
             {
               "tipo": "fijo",
               "etiqueta": "Alto",
-              "valor": "32 px en celular · 40 px en computadora",
+              "valor": "32 px · 36 px en pantallas de 1536 px o más",
               "archivo": "src/components/Encabezado.astro"
             },
             {
