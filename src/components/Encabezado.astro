@@ -1,7 +1,7 @@
 ---
-// Encabezado (decisión 0002; ajustes del 2026-12-15, issues #19 y #21: una sola fila a lo ancho, como Cosentino).
-// Escritorio (≥ 1280 px): una fila con el logo a la izquierda, las 11 entradas repartidas, la lupa y Cotizar.
-// Usa su propio ancho (hasta 1680 px, 32 px de margen) en lugar de .contenedor, para no dejar espacio a los lados.
+// Encabezado (decisión 0002; ajustes del 2026-12-15, issues #19, #21 y #23: una fila con las medidas de Cosentino).
+// Escritorio (≥ 1280 px): barra de 96 px (56 al bajar) con el logo a la izquierda, las 11 entradas al centro,
+// la lupa y Cotizar. Usa su propio ancho (contenido hasta 1650 px, 32 px de margen) en lugar de .contenedor.
 // Menos de 1280 px: menú a la izquierda, logo al centro, buscador a la derecha; el menú abre un panel a pantalla completa.
 // En la portada (`sobreFoto`) va transparente sobre la foto y se vuelve sólido al bajar 80 px.
 import Logo from './Logo.astro';
@@ -29,7 +29,7 @@ const whatsapp = enlaceWhatsApp(sitio.whatsapp, sitio.mensajeWhatsapp);
     sobreFoto ? 'fixed' : 'sticky',
   ]}
 >
-  <div class="mx-auto w-full max-w-[1680px] px-5 lg:px-8">
+  <div class="mx-auto w-full max-w-[1714px] px-5 lg:px-8">
     <div class="fila-1 grid grid-cols-[1fr_auto_1fr] items-center xl:flex xl:gap-6">
       <div class="flex items-center xl:hidden">
         <button
@@ -54,7 +54,7 @@ const whatsapp = enlaceWhatsApp(sitio.whatsapp, sitio.mensajeWhatsapp);
       </a>
 
       <nav aria-label="Principal" class="hidden h-full min-w-0 flex-1 xl:block">
-        <ul class="menu-fila flex h-full items-stretch justify-between">
+        <ul class="menu-fila flex h-full items-stretch justify-center">
           {menuPrincipal.map((item) => (
             <li class="flex">
               <a
@@ -72,7 +72,7 @@ const whatsapp = enlaceWhatsApp(sitio.whatsapp, sitio.mensajeWhatsapp);
       <div class="flex shrink-0 items-center justify-end gap-3">
         <button
           type="button"
-          class="-mr-2 grid size-11 place-items-center xl:mr-0"
+          class="-mr-2 grid size-11 place-items-center xl:mr-0 xl:size-8"
           aria-label="Buscar en el catálogo"
           data-abrir-buscador
         >
@@ -169,45 +169,39 @@ const whatsapp = enlaceWhatsApp(sitio.whatsapp, sitio.mensajeWhatsapp);
     height: 60px;
     transition: height 0.2s;
   }
+  /* Medidas del encabezado de Cosentino (issue #23, medidas en su sitio el 2026-12-15):
+     barra de 96 px (32 px arriba y abajo) que baja a 56 px; menú a 13 px, peso normal, agrupado al
+     centro con 18 px entre entradas (32 px desde 1440 px); Cotizar de 32 px de alto. */
   @media (min-width: 80rem) {
     .fila-1 {
-      height: 72px;
+      height: 96px;
     }
     .encabezado.compacto .fila-1 {
       height: 56px;
     }
   }
-  /* Menú de escritorio en una fila (issues #19 y #21): las entradas se reparten en todo el ancho
-     libre (justify-between) y el gap es solo la separación mínima. En minúsculas como Cosentino y
-     con la letra un poco condensada (eje de ancho de Archivo) para que quepan desde 1280 px. */
   .menu-fila {
-    gap: 14px;
-    /* En pantallas muy anchas no se separan más de ~40 px: el menú se agrupa al centro. */
-    max-width: 74rem;
-    margin-inline: auto;
+    gap: 18px;
   }
   .enlace-menu {
     font-size: 13px;
-    font-weight: 500;
+    font-weight: 400;
+    /* Archivo un poco condensada para que las 11 entradas quepan desde 1280 px. */
     font-stretch: 87.5%;
   }
   @media (min-width: 90rem) {
     .menu-fila {
-      gap: 20px;
-    }
-    .enlace-menu {
-      font-size: 14px;
-      font-stretch: 90%;
+      gap: 32px;
     }
   }
   .enlace-menu:hover,
   .enlace-menu[aria-current='page'] {
     border-bottom-color: var(--color-acento);
   }
-  /* Cotizar más bajo que el botón normal para que respire en la fila de 56 px. */
   .boton-encabezado {
-    min-height: 2.75rem;
-    padding-inline: 1.25rem;
+    min-height: 2rem;
+    padding-inline: 1rem;
+    font-size: 13px;
   }
   .encabezado[data-estado='transparente'] .boton-encabezado {
     background: #fff;

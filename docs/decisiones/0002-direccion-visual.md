@@ -82,6 +82,8 @@ Escritorio (desde 1280 px):
 
 > **Ajuste del 2026-12-15 (issue #21, Manolo):** el encabezado usa todo el ancho como Cosentino, sin espacio vacío a los lados: su propio contenedor de hasta 1680 px con 32 px de margen (el resto de la página sigue en `.contenedor` de 1440 px) y las entradas repartidas en el ancho libre entre el logo y la lupa, con un tope de 74rem para que en pantallas muy anchas no se separen de más.
 
+> **Ajuste del 2026-12-15 (issue #23, Manolo: "lo quiero exactamente igual con mismas medidas"):** se toman las medidas del encabezado de Cosentino, medidas en su sitio a 1280, 1440 y 1920 px: barra de **96 px** (32 px arriba y abajo) que baja a 56 px al hacer scroll; menú a **13 px, peso normal**, agrupado al centro con **18 px** entre entradas (**32 px** desde 1440 px); Cotizar y lupa de **32 px** de alto; contenido de hasta 1650 px con 32 px de margen. Se conservan la tipografía (Archivo, un poco condensada para que quepan las 11 entradas desde 1280 px), los colores y las esquinas rectas de Madeira: el botón no es pastilla como el de Cosentino. Sustituye el reparto a lo ancho del ajuste anterior.
+
 Móvil y tableta (menos de 1280 px; con 11 entradas no caben en una fila):
 
 - Una fila de 60 px: menú (tres líneas) a la izquierda, logo al centro, lupa a la derecha.
