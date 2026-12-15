@@ -1,6 +1,7 @@
 ---
-// Encabezado (decisión 0002; ajuste del 2026-12-15, issue #19: una sola fila, como Cosentino).
-// Escritorio (≥ 1280 px): una fila con el logo a la izquierda, las 11 entradas sin submenús, la lupa y Cotizar.
+// Encabezado (decisión 0002; ajustes del 2026-12-15, issues #19 y #21: una sola fila a lo ancho, como Cosentino).
+// Escritorio (≥ 1280 px): una fila con el logo a la izquierda, las 11 entradas repartidas, la lupa y Cotizar.
+// Usa su propio ancho (hasta 1680 px, 32 px de margen) en lugar de .contenedor, para no dejar espacio a los lados.
 // Menos de 1280 px: menú a la izquierda, logo al centro, buscador a la derecha; el menú abre un panel a pantalla completa.
 // En la portada (`sobreFoto`) va transparente sobre la foto y se vuelve sólido al bajar 80 px.
 import Logo from './Logo.astro';
@@ -28,7 +29,7 @@ const whatsapp = enlaceWhatsApp(sitio.whatsapp, sitio.mensajeWhatsapp);
     sobreFoto ? 'fixed' : 'sticky',
   ]}
 >
-  <div class="contenedor">
+  <div class="mx-auto w-full max-w-[1680px] px-5 lg:px-8">
     <div class="fila-1 grid grid-cols-[1fr_auto_1fr] items-center xl:flex xl:gap-6">
       <div class="flex items-center xl:hidden">
         <button
@@ -53,7 +54,7 @@ const whatsapp = enlaceWhatsApp(sitio.whatsapp, sitio.mensajeWhatsapp);
       </a>
 
       <nav aria-label="Principal" class="hidden h-full min-w-0 flex-1 xl:block">
-        <ul class="menu-fila flex h-full items-stretch justify-center">
+        <ul class="menu-fila flex h-full items-stretch justify-between">
           {menuPrincipal.map((item) => (
             <li class="flex">
               <a
@@ -176,10 +177,14 @@ const whatsapp = enlaceWhatsApp(sitio.whatsapp, sitio.mensajeWhatsapp);
       height: 56px;
     }
   }
-  /* Menú de escritorio en una fila (issue #19): en minúsculas como Cosentino y con la letra
-     un poco condensada (eje de ancho de Archivo) para que las 11 entradas quepan desde 1280 px. */
+  /* Menú de escritorio en una fila (issues #19 y #21): las entradas se reparten en todo el ancho
+     libre (justify-between) y el gap es solo la separación mínima. En minúsculas como Cosentino y
+     con la letra un poco condensada (eje de ancho de Archivo) para que quepan desde 1280 px. */
   .menu-fila {
     gap: 14px;
+    /* En pantallas muy anchas no se separan más de ~40 px: el menú se agrupa al centro. */
+    max-width: 74rem;
+    margin-inline: auto;
   }
   .enlace-menu {
     font-size: 13px;
