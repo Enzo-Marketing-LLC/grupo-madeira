@@ -173,17 +173,37 @@ const whatsapp = enlaceWhatsApp(sitio.whatsapp, sitio.mensajeWhatsapp);
      barra de 96 px (32 px arriba y abajo) que baja a 56 px; menú a 13 px, peso normal, agrupado al
      centro con 18 px entre entradas (32 px desde 1440 px); Cotizar de 32 px de alto. */
   @media (min-width: 80rem) {
-    .fila-1 {
-      height: 96px;
+    .encabezado {
+      --fila: 96px;
+      --logo: 32px;
     }
-    .encabezado.compacto .fila-1 {
-      height: 56px;
+    .encabezado.compacto {
+      --fila: 56px;
+    }
+    .fila-1 {
+      height: var(--fila);
+    }
+    /* El texto del menú se apoya en la misma línea que la base del logo (pedido de Luis Alan en el PR del issue #23):
+       el logo va centrado, así que su base queda a (fila − logo) / 2 del borde de abajo. */
+    .enlace-menu {
+      align-items: flex-end;
+      line-height: 1;
+      padding-bottom: calc((var(--fila) - var(--logo)) / 2 - var(--descenso));
+      transition: padding-bottom 0.2s;
+    }
+  }
+  @media (min-width: 96rem) {
+    .encabezado {
+      --logo: 36px;
     }
   }
   .menu-fila {
     gap: 18px;
   }
   .enlace-menu {
+    /* Cuánto baja el texto para que la base de las letras (no su caja) coincida con la base de «Madeira»
+       del logo. Medido en píxeles sobre capturas a 1280 y 1440 px, arriba y al bajar. */
+    --descenso: 5px;
     font-size: 13px;
     font-weight: 400;
     /* Archivo un poco condensada para que las 11 entradas quepan desde 1280 px. */
