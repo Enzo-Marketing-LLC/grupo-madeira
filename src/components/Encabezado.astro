@@ -1,6 +1,6 @@
 ---
-// Encabezado (decisión 0002, estilo de referencia: El Sabino).
-// Escritorio (≥ 1280 px): fila 1 con buscador, logo centrado y Cotizar; fila 2 con las 11 entradas, sin submenús.
+// Encabezado (decisión 0002; ajuste del 2026-12-15, issue #19: una sola fila, como Cosentino).
+// Escritorio (≥ 1280 px): una fila con el logo a la izquierda, las 11 entradas sin submenús, la lupa y Cotizar.
 // Menos de 1280 px: menú a la izquierda, logo al centro, buscador a la derecha; el menú abre un panel a pantalla completa.
 // En la portada (`sobreFoto`) va transparente sobre la foto y se vuelve sólido al bajar 80 px.
 import Logo from './Logo.astro';
@@ -29,11 +29,11 @@ const whatsapp = enlaceWhatsApp(sitio.whatsapp, sitio.mensajeWhatsapp);
   ]}
 >
   <div class="contenedor">
-    <div class="fila-1 grid grid-cols-[1fr_auto_1fr] items-center">
-      <div class="flex items-center">
+    <div class="fila-1 grid grid-cols-[1fr_auto_1fr] items-center xl:flex xl:gap-6">
+      <div class="flex items-center xl:hidden">
         <button
           type="button"
-          class="-ml-2 grid size-11 place-items-center xl:hidden"
+          class="-ml-2 grid size-11 place-items-center"
           aria-label="Abrir menú"
           aria-controls="panel-menu"
           aria-expanded="false"
@@ -41,60 +41,47 @@ const whatsapp = enlaceWhatsApp(sitio.whatsapp, sitio.mensajeWhatsapp);
         >
           <Icono nombre="menu" clase="size-6" />
         </button>
-        <button
-          type="button"
-          class="texto-menu hidden min-h-11 items-center gap-2 xl:inline-flex"
-          data-abrir-buscador
-        >
-          <Icono nombre="buscar" clase="size-5" />
-          Buscar
-        </button>
       </div>
 
-      <a href="/" class="block" aria-label={`${sitio.nombre}, ir al inicio`}>
+      <a href="/" class="block shrink-0" aria-label={`${sitio.nombre}, ir al inicio`}>
         <span class="logo-claro">
-          <Logo nombre={sitio.nombre} claro clase="h-8 w-auto xl:h-10" />
+          <Logo nombre={sitio.nombre} claro clase="h-8 w-auto 2xl:h-9" />
         </span>
         <span class="logo-color">
-          <Logo nombre={sitio.nombre} clase="h-8 w-auto xl:h-10" />
+          <Logo nombre={sitio.nombre} clase="h-8 w-auto 2xl:h-9" />
         </span>
       </a>
 
-      <div class="flex items-center justify-end gap-6">
-        {sitio.telefono && (
-          <a href={`tel:+52${sitio.telefono}`} class="dato-tecnico hidden text-[15px] xl:inline">
-            {formatoTelefono(sitio.telefono)}
-          </a>
-        )}
-        <a href="/contacto" class="boton boton-encabezado hidden xl:inline-flex">
-          Cotizar
-        </a>
+      <nav aria-label="Principal" class="hidden h-full min-w-0 flex-1 xl:block">
+        <ul class="menu-fila flex h-full items-stretch justify-center">
+          {menuPrincipal.map((item) => (
+            <li class="flex">
+              <a
+                href={item.href}
+                aria-current={activo(item.href) ? 'page' : undefined}
+                class="enlace-menu flex items-center border-b-2 border-transparent whitespace-nowrap"
+              >
+                {item.texto}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <div class="flex shrink-0 items-center justify-end gap-3">
         <button
           type="button"
-          class="-mr-2 grid size-11 place-items-center xl:hidden"
+          class="-mr-2 grid size-11 place-items-center xl:mr-0"
           aria-label="Buscar en el catálogo"
           data-abrir-buscador
         >
-          <Icono nombre="buscar" clase="size-6" />
+          <Icono nombre="buscar" clase="size-6 xl:size-5" />
         </button>
+        <a href="/contacto" class="boton boton-encabezado hidden xl:inline-flex">
+          Cotizar
+        </a>
       </div>
     </div>
-
-    <nav aria-label="Principal" class="hidden xl:block">
-      <ul class="flex h-12 items-stretch justify-center gap-x-[18px] 2xl:gap-x-7">
-        {menuPrincipal.map((item) => (
-          <li class="flex">
-            <a
-              href={item.href}
-              aria-current={activo(item.href) ? 'page' : undefined}
-              class="texto-menu enlace-menu flex items-center border-b-2 border-transparent whitespace-nowrap"
-            >
-              {item.texto}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
   </div>
 </header>
 
@@ -189,9 +176,33 @@ const whatsapp = enlaceWhatsApp(sitio.whatsapp, sitio.mensajeWhatsapp);
       height: 56px;
     }
   }
+  /* Menú de escritorio en una fila (issue #19): en minúsculas como Cosentino y con la letra
+     un poco condensada (eje de ancho de Archivo) para que las 11 entradas quepan desde 1280 px. */
+  .menu-fila {
+    gap: 14px;
+  }
+  .enlace-menu {
+    font-size: 13px;
+    font-weight: 500;
+    font-stretch: 87.5%;
+  }
+  @media (min-width: 90rem) {
+    .menu-fila {
+      gap: 20px;
+    }
+    .enlace-menu {
+      font-size: 14px;
+      font-stretch: 90%;
+    }
+  }
   .enlace-menu:hover,
   .enlace-menu[aria-current='page'] {
     border-bottom-color: var(--color-acento);
+  }
+  /* Cotizar más bajo que el botón normal para que respire en la fila de 56 px. */
+  .boton-encabezado {
+    min-height: 2.75rem;
+    padding-inline: 1.25rem;
   }
   .encabezado[data-estado='transparente'] .boton-encabezado {
     background: #fff;

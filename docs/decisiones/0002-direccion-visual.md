@@ -38,7 +38,7 @@ Una sola familia con eje de ancho: **Archivo** (variable, autoalojada con `@font
 |---|---|---|---|---|
 | Lista de la portada (MELAMINAS / MDF / MADERAS / HERRAJES) | 125 (expandida) | 300 la inactiva, 600 la activa | 44 → 112 px | Mayúsculas. Único lugar con títulos muy grandes |
 | Títulos de sección (h2) | 112 | 600 | 28 → 44 px | Frase normal, sin mayúsculas forzadas |
-| Menú | 100 | 500 | 12 px (13 px desde 1536 px) | Mayúsculas, espaciado 0.05em. Único otro lugar con mayúsculas. Con 11 entradas es lo máximo que cabe en una fila a 1280 px |
+| Menú | 87.5 (90 desde 1440 px) | 500 | 13 px (14 px desde 1440 px) | En minúsculas desde el ajuste del 2026-12-15 (antes mayúsculas 12/13 px); así caben logo, 11 entradas y Cotizar en una fila a 1280 px |
 | Texto | 100 | 400 | 17 px, interlínea 1.55 | Ancho de línea máximo 68 caracteres |
 | **Datos técnicos** (medidas, espesores, formato, sustrato) | 75 (condensada) | 500 | 14 px | Números tabulares (`font-variant-numeric: tabular-nums`). Es la "letra de ficha técnica" |
 
@@ -77,6 +77,8 @@ Escritorio (desde 1280 px):
 2. **Fila 2** (48 px): las 11 entradas en una sola línea centrada, separadas 28 px, mayúsculas 13 px. La página actual lleva una línea de 2 px en `acento` debajo (no cambia de color el texto). **Sin flechas ni desplegables.**
 3. **En la portada:** transparente sobre la foto con texto blanco y un velo oscuro **uniforme** de 45 % en la foto (no degradado; con 30 % el texto no se leía sobre las cocinas claras). Al bajar 80 px se vuelve sólido hueso con texto marino y la fila 1 baja de 72 a 56 px (las dos filas se conservan).
 4. **En el resto de páginas:** sólido desde el inicio.
+
+> **Ajuste del 2026-12-15 (issue #19, pedido de Manolo, "Bloquea la presentación al cliente"):** en escritorio el encabezado pasa a **una sola fila, como Cosentino**: logo a la izquierda, las 11 entradas, lupa (sin la palabra "Buscar") y **Cotizar** al final. El menú deja las mayúsculas: va en minúsculas, Archivo 500 a 13 px con ancho 87.5 % y 14 px de separación (14 px, ancho 90 % y 20 px desde 1440 px), medido para que quepa desde 1280 px. El teléfono de la matriz sale del encabezado de escritorio (sigue en el pie, en Contacto y en el panel móvil). Altura: 72 px, 56 px al bajar. Lo demás de esta sección (transparente en portada, línea `acento` en la página actual, sin desplegables, móvil) se conserva. Los puntos 1 y 2 de arriba quedan como historial.
 
 Móvil y tableta (menos de 1280 px; con 11 entradas no caben en una fila):
 
