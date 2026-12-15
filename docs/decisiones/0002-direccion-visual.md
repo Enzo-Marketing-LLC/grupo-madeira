@@ -80,6 +80,8 @@ Escritorio (desde 1280 px):
 
 > **Ajuste del 2026-12-15 (issue #19, pedido de Manolo, "Bloquea la presentación al cliente"):** en escritorio el encabezado pasa a **una sola fila, como Cosentino**: logo a la izquierda, las 11 entradas, lupa (sin la palabra "Buscar") y **Cotizar** al final. El menú deja las mayúsculas: va en minúsculas, Archivo 500 a 13 px con ancho 87.5 % y 14 px de separación (14 px, ancho 90 % y 20 px desde 1440 px), medido para que quepa desde 1280 px. El teléfono de la matriz sale del encabezado de escritorio (sigue en el pie, en Contacto y en el panel móvil). Altura: 72 px, 56 px al bajar. Lo demás de esta sección (transparente en portada, línea `acento` en la página actual, sin desplegables, móvil) se conserva. Los puntos 1 y 2 de arriba quedan como historial.
 
+> **Ajuste del 2026-12-15 (issue #21, Manolo):** el encabezado usa todo el ancho como Cosentino, sin espacio vacío a los lados: su propio contenedor de hasta 1680 px con 32 px de margen (el resto de la página sigue en `.contenedor` de 1440 px) y las entradas repartidas en el ancho libre entre el logo y la lupa, con un tope de 74rem para que en pantallas muy anchas no se separen de más.
+
 Móvil y tableta (menos de 1280 px; con 11 entradas no caben en una fila):
 
 - Una fila de 60 px: menú (tres líneas) a la izquierda, logo al centro, lupa a la derecha.
