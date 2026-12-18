@@ -1,8 +1,9 @@
 ---
-// Pie de página (decisión 0002): marino, con las 11 entradas del menú, sucursales con teléfono, redes y legales.
+// Pie de página (issue #30, referencia Cosentino): marino; arriba logo y redes, luego cuatro columnas
+// (Catálogo, Empresa, Atención al cliente, Sucursales) y abajo los legales.
 import Logo from './Logo.astro';
 import { menuPrincipal, menuLegal } from '@/config/navegacion';
-import { type Sitio, formatoTelefono } from '@/lib/sitio';
+import { type Sitio, formatoTelefono, enlaceWhatsApp } from '@/lib/sitio';
 
 interface Props {
   sitio: Sitio;
@@ -18,77 +19,137 @@ const etiquetasRedes: Record<string, string> = {
   youtube: 'YouTube',
 };
 const anio = new Date().getFullYear();
+const servicioYContacto = ['/servicios', '/ambientes', '/contacto'];
+const catalogo = [
+  ...menuPrincipal.filter((m) => !servicioYContacto.includes(m.href)),
+  { texto: 'Marcas', href: '/marcas' },
+];
+const empresa = [
+  { texto: 'Empresa', href: '/nosotros' },
+  { texto: 'Servicios', href: '/servicios' },
+  { texto: 'Ambientes', href: '/ambientes' },
+];
+const whatsapp = enlaceWhatsApp(sitio.whatsapp, sitio.mensajeWhatsapp);
+const atencion = [
+  { texto: 'Cotizar', href: '/contacto#cotizar' },
+  { texto: 'Contacto', href: '/contacto' },
+  { texto: 'Cómo llegar', href: '/contacto#sucursales' },
+  ...(whatsapp ? [{ texto: 'WhatsApp', href: whatsapp }] : []),
+];
+const columnas = [
+  { titulo: 'Catálogo', enlaces: catalogo },
+  { titulo: 'Empresa', enlaces: empresa },
+  { titulo: 'Atención al cliente', enlaces: atencion },
+];
+// Íconos de redes (trazo, como Icono.astro). Las redes sin ícono se muestran con su nombre.
+const iconosRedes: Record<string, string> = {
+  facebook: 'M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V9H6.5v3.5H9V21h3.5v-8.5H15l.5-3.5h-3V6.8c0-.5.4-.8.8-.8H15V3Z',
+  instagram:
+    'M7.5 3h9A4.5 4.5 0 0 1 21 7.5v9a4.5 4.5 0 0 1-4.5 4.5h-9A4.5 4.5 0 0 1 3 16.5v-9A4.5 4.5 0 0 1 7.5 3Z M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z M17.25 6.75h.01',
+};
 ---
 
 <footer class="bg-marca text-white">
-  <div class="contenedor grid gap-12 py-16 lg:grid-cols-[1fr_1fr_1.4fr]">
-    <div>
-      <Logo nombre={sitio.nombre} claro clase="h-9 w-auto" />
-      <p class="mt-5 max-w-sm text-white/85">{sitio.descripcion}</p>
+  <div class="contenedor">
+    <div class="flex flex-wrap items-center justify-between gap-6 border-b border-white/20 py-10">
+      <a href="/" aria-label={`${sitio.nombre}, inicio`}>
+        <Logo nombre={sitio.nombre} claro clase="h-9 w-auto" />
+      </a>
       {redes.length > 0 && (
-        <ul class="mt-6 flex flex-wrap gap-x-6 gap-y-2">
-          {redes.map(([red, url]) => (
+        <div class="flex items-center gap-4">
+          <p class="text-sm text-white/80">Síguenos</p>
+          <ul class="flex gap-2">
+            {redes.map(([red, url]) => (
+              <li>
+                <a
+                  href={url}
+                  rel="noopener"
+                  target="_blank"
+                  aria-label={etiquetasRedes[red] ?? red}
+                  class="grid size-11 place-items-center border border-white/30 transition-colors hover:border-white hover:bg-white hover:text-marca"
+                >
+                  {iconosRedes[red] ? (
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke-width="1.75"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      class="size-5"
+                      aria-hidden="true"
+                    >
+                      <path d={iconosRedes[red]} />
+                    </svg>
+                  ) : (
+                    <span class="text-xs">{(etiquetasRedes[red] ?? red).slice(0, 2)}</span>
+                  )}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+
+    <div class="grid grid-cols-2 gap-x-8 gap-y-10 py-12 lg:grid-cols-[1fr_1fr_1fr_1.6fr]">
+      {columnas.map((c) => (
+        <nav aria-label={c.titulo}>
+          <h2 class="text-base">{c.titulo}</h2>
+          <ul class="mt-4 space-y-2.5 text-white/80">
+            {c.enlaces.map((e) => (
+              <li>
+                <a
+                  href={e.href}
+                  class="hover:text-white hover:underline"
+                  {...(e.href.startsWith('http')
+                    ? { target: '_blank', rel: 'noopener', 'data-evento': 'whatsapp' }
+                    : {})}
+                >
+                  {e.texto}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ))}
+
+      <div class="col-span-2 lg:col-span-1">
+        <h2 class="text-base">Sucursales</h2>
+        <ul class="mt-4 space-y-4">
+          {sitio.sucursales.map((s) => (
             <li>
-              <a
-                href={url}
-                rel="noopener"
-                target="_blank"
-                class="underline decoration-white/40 underline-offset-4 hover:decoration-white"
-              >
-                {etiquetasRedes[red] ?? red}
-              </a>
+              <p class="font-medium">{s.nombre}</p>
+              {s.telefonos[0] ? (
+                <a
+                  href={`tel:+52${s.telefonos[0]}`}
+                  class="dato-tecnico text-base text-white/80 hover:text-white hover:underline"
+                >
+                  {formatoTelefono(s.telefonos[0])}
+                </a>
+              ) : (
+                <a href="/contacto#sucursales" class="text-sm text-white/80 hover:text-white hover:underline">
+                  Ver dirección
+                </a>
+              )}
             </li>
           ))}
         </ul>
-      )}
-    </div>
-
-    <nav aria-label="Pie de página">
-      <h2 class="text-base">Catálogo y servicios</h2>
-      <ul class="mt-4 grid grid-cols-2 gap-x-6 gap-y-2 text-white/85">
-        {[...menuPrincipal, { texto: 'Marcas', href: '/marcas' }].map((item) => (
-          <li>
-            <a href={item.href} class="hover:text-white hover:underline">
-              {item.texto}
+        {sitio.email && (
+          <p class="mt-6">
+            <a href={`mailto:${sitio.email}`} class="text-white/80 hover:text-white hover:underline">
+              {sitio.email}
             </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
-
-    <div>
-      <h2 class="text-base">Sucursales</h2>
-      <ul class="mt-4 divide-y divide-white/15 border-y border-white/15">
-        {sitio.sucursales.map((s) => (
-          <li class="grid gap-1 py-3 sm:grid-cols-[1fr_auto] sm:gap-6">
-            <div>
-              <p class="font-medium">{s.nombre}</p>
-              <p class="text-sm text-white/75">{s.direccion}</p>
-            </div>
-            {s.telefonos[0] && (
-              <a
-                href={`tel:+52${s.telefonos[0]}`}
-                class="dato-tecnico text-base whitespace-nowrap hover:underline"
-              >
-                {formatoTelefono(s.telefonos[0])}
-              </a>
-            )}
-          </li>
-        ))}
-      </ul>
-      {sitio.email && (
-        <p class="mt-4">
-          <a href={`mailto:${sitio.email}`} class="hover:underline">
-            {sitio.email}
-          </a>
-        </p>
-      )}
+          </p>
+        )}
+      </div>
     </div>
   </div>
-  <div class="border-t border-white/15">
+  <div class="border-t border-white/20">
     <div class="contenedor flex flex-col gap-3 py-6 text-sm text-white/75 sm:flex-row sm:items-center sm:justify-between">
       <p>
-        © {anio} {sitio.nombre}
+        © {anio} {sitio.nombre}. Todos los derechos reservados.
       </p>
       <ul class="flex flex-wrap gap-6">
         {menuLegal.map((item) => (

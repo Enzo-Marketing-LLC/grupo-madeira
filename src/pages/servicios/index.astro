@@ -3,7 +3,7 @@
 import { getCollection } from 'astro:content';
 import Base from '@/layouts/Base.astro';
 import Migas from '@/components/Migas.astro';
-import LlamadoAccion from '@/components/LlamadoAccion.astro';
+import CtaCotizar from '@/components/CtaCotizar.astro';
 import { obtenerSitio } from '@/lib/sitio';
 
 const sitio = await obtenerSitio();
@@ -38,9 +38,10 @@ const servicios = (await getCollection('servicios')).sort((a, b) => a.data.orden
       ))}
     </ul>
   </div>
-  <LlamadoAccion
+  <CtaCotizar
     titulo="Cotiza un servicio"
     texto="Mándanos tu lista de cortes o tu proyecto y te decimos cuántos tableros necesitas y cuánto cuesta el servicio."
-    form="servicios"
+    origen="servicios"
+    producto="Servicios"
   />
 </Base>

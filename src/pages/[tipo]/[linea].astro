@@ -6,7 +6,8 @@ import { Image, getImage } from 'astro:assets';
 import Base from '@/layouts/Base.astro';
 import Migas from '@/components/Migas.astro';
 import Muestra from '@/components/Muestra.astro';
-import FormularioContacto from '@/components/FormularioContacto.astro';
+import CtaCotizar from '@/components/CtaCotizar.astro';
+import { urlCotizar } from '@/lib/cotizar';
 import IconoWhatsApp from '@/components/IconoWhatsApp.astro';
 import Icono from '@/components/Icono.astro';
 import {
@@ -108,7 +109,7 @@ const producto = {
         <Content />
       </div>
       <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-        <a href="#cotizar" class="boton">
+        <a href={urlCotizar(`cotizar-${linea.id}`, linea.data.nombre)} class="boton">
           Cotizar {linea.data.nombre}
         </a>
         {whatsapp && (
@@ -151,26 +152,12 @@ const producto = {
     </section>
   )}
 
-  <section
-    id="cotizar"
-    class="contenedor grid gap-10 py-16 lg:grid-cols-[1fr_1.1fr] lg:gap-16"
-    aria-labelledby="titulo-cotizar"
-  >
-    <div>
-      <h2 id="titulo-cotizar" class="text-2xl sm:text-3xl">
-        Cotiza {linea.data.nombre}
-      </h2>
-      <p class="mt-4 max-w-[52ch] text-suave">
-        Dinos qué diseño, espesor y cuántas piezas necesitas, y en qué sucursal te queda mejor recogerlo. Te
-        respondemos con precio y existencia.
-      </p>
-    </div>
-    <FormularioContacto
-      form={`cotizar-${linea.id}`}
-      textoBoton="Enviar cotización"
-      mensajePorDefecto={`Me interesa ${linea.data.nombre}. Diseño: \nEspesor: \nPiezas: \nSucursal: `}
-    />
-  </section>
+  <CtaCotizar
+    titulo={`Cotiza ${linea.data.nombre}`}
+    texto="Dinos qué diseño, espesor y cuántas piezas necesitas, y en qué sucursal te queda mejor recogerlo. Te respondemos con precio y existencia."
+    origen={`cotizar-${linea.id}`}
+    producto={linea.data.nombre}
+  />
 
   <dialog
     id="ampliacion"

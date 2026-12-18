@@ -1,0 +1,73 @@
+---
+// Llamado a cotizar (issue #28): cada landing termina con esta banda y el formulario vive solo en /contacto.
+// - variante "banda": bloque marino a todo lo ancho, al final de la página.
+// - variante "tarjeta": recuadro para una columna lateral (ej. servicio).
+import { urlCotizar } from '@/lib/cotizar';
+import { obtenerSitio, enlaceWhatsApp } from '@/lib/sitio';
+import IconoWhatsApp from './IconoWhatsApp.astro';
+
+interface Props {
+  titulo: string;
+  texto?: string;
+  /** Identificador del formulario en el CRM (ej. cotizar-<linea>, marca-<marca>). */
+  origen: string;
+  /** Lo que se cotiza: prellena el mensaje en /contacto. */
+  producto?: string;
+  boton?: string;
+  variante?: 'banda' | 'tarjeta';
+}
+const { titulo, texto, origen, producto, boton = 'Cotizar', variante = 'banda' } = Astro.props;
+const sitio = await obtenerSitio();
+const whatsapp = enlaceWhatsApp(sitio.whatsapp, sitio.mensajeWhatsapp);
+const href = urlCotizar(origen, producto);
+---
+
+{variante === 'banda' ? (
+  <section class="bg-marca text-white" aria-label={titulo}>
+    <div class="contenedor flex flex-col gap-8 py-16 lg:flex-row lg:items-end lg:justify-between lg:py-20">
+      <div class="max-w-2xl">
+        <p class="text-3xl font-semibold sm:text-4xl" style="font-stretch: 112%">
+          {titulo}
+        </p>
+        {texto && <p class="mt-4 text-lg text-white/85">{texto}</p>}
+      </div>
+      <div class="flex flex-wrap items-center gap-x-8 gap-y-3">
+        <a href={href} class="boton-claro">
+          {boton} <span aria-hidden="true">→</span>
+        </a>
+        {whatsapp && (
+          <a
+            href={whatsapp}
+            target="_blank"
+            rel="noopener"
+            data-evento="whatsapp"
+            class="inline-flex min-h-12 items-center gap-2 font-semibold underline decoration-white/40 underline-offset-4 hover:decoration-white"
+          >
+            <IconoWhatsApp clase="size-5" /> WhatsApp
+          </a>
+        )}
+      </div>
+    </div>
+  </section>
+) : (
+  <div class="border-t-4 border-marca bg-fondo-alt p-6 sm:p-8">
+    <p class="text-2xl font-semibold" style="font-stretch: 112%">
+      {titulo}
+    </p>
+    {texto && <p class="mt-3 text-suave">{texto}</p>}
+    <a href={href} class="boton mt-6 w-full">
+      {boton} <span aria-hidden="true">→</span>
+    </a>
+    {whatsapp && (
+      <a
+        href={whatsapp}
+        target="_blank"
+        rel="noopener"
+        data-evento="whatsapp"
+        class="boton-secundario mt-2 w-full justify-center"
+      >
+        <IconoWhatsApp clase="size-5" /> Escríbenos por WhatsApp
+      </a>
+    )}
+  </div>
+)}

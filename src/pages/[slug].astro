@@ -4,7 +4,7 @@ import { getCollection, render, type CollectionEntry } from 'astro:content';
 import { Image } from 'astro:assets';
 import Base from '@/layouts/Base.astro';
 import Migas from '@/components/Migas.astro';
-import FormularioContacto from '@/components/FormularioContacto.astro';
+import CtaCotizar from '@/components/CtaCotizar.astro';
 
 export async function getStaticPaths() {
   const paginas = await getCollection('paginas');
@@ -28,7 +28,12 @@ const { Content } = await render(pagina);
     </div>
     {mostrarFormulario && (
       <div class="mt-12">
-        <FormularioContacto form={`pagina-${pagina.id}`} titulo="Contáctanos" />
+        <CtaCotizar
+          variante="tarjeta"
+          titulo="Contáctanos"
+          origen={`pagina-${pagina.id}`}
+          boton="Escríbenos"
+        />
       </div>
     )}
   </article>

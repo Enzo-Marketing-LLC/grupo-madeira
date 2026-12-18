@@ -1,10 +1,12 @@
 ---
 // Explorador de diseños (decisión 0002, idea tomada del explorador de colores de Cosentino).
-// - variante "carril" (inicio): marcas a la izquierda y una fila de muestras altas que se desliza.
+// - variante "carril" (inicio): marcas a la izquierda y una fila de muestras altas con flechas y barra de avance.
 // - variante "cuadricula" (/melaminas): filtros por marca y familia de color, todos los diseños.
 // El filtro corre en el navegador sobre atributos data-*, sin servidor (decisión 0004).
 import Muestra from './Muestra.astro';
 import LogoMarca from './LogoMarca.astro';
+import Icono from './Icono.astro';
+import { Image } from 'astro:assets';
 import { urlMarca, type Marca } from '@/lib/catalogo';
 import type { ImageMetadata } from 'astro';
 import { FAMILIAS_COLOR } from '@/lib/familias';
@@ -67,19 +69,22 @@ if (variante === 'carril') {
 ---
 
 {variante === 'carril' ? (
-  <div class="explorador grid gap-8 lg:grid-cols-[13rem_1fr]" data-explorador="carril">
-    <div>
+  <div
+    class="explorador grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-12"
+    data-explorador="carril"
+  >
+    <div class="flex min-w-0 flex-col">
       <p id="marcas-carril" class="dato-tecnico text-suave">
         Marcas
       </p>
       <ul
-        class="mt-3 flex gap-x-5 gap-y-1 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible"
+        class="mt-3 flex gap-x-6 gap-y-1 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible"
         aria-labelledby="marcas-carril"
       >
         <li>
           <button
             type="button"
-            class="filtro-texto"
+            class="filtro-texto filtro-grande"
             data-filtro="grupo"
             data-valor="todas"
             aria-pressed="true"
@@ -91,7 +96,7 @@ if (variante === 'carril') {
           <li>
             <button
               type="button"
-              class="filtro-texto"
+              class="filtro-texto filtro-grande"
               data-filtro="grupo"
               data-valor={m}
               aria-pressed="false"
@@ -102,89 +107,125 @@ if (variante === 'carril') {
         ))}
       </ul>
       {enlaceTodos && (
-        <a href={enlaceTodos} class="boton-secundario mt-4 hidden lg:inline-flex" data-enlace-todos>
-          Ver las {disenos.length} melaminas <span aria-hidden="true">→</span>
+        <a href={enlaceTodos} class="boton mt-8 hidden self-start lg:inline-flex" data-enlace-todos>
+          Ver las {disenos.length} melaminas
         </a>
       )}
     </div>
-    <div
-      class="-mr-5 overflow-x-auto lg:-mr-10"
-      tabindex="0"
-      aria-label="Muestras de melamina, desliza para ver más"
-    >
-      <ul class="flex gap-4 pr-5 pb-4 lg:pr-10">
-        {carril.map((d) => (
-          <li
-            class="w-40 shrink-0 sm:w-48"
-            data-grupos={d.grupos}
-            hidden={!d.grupos.split(' ').includes('todas')}
+    <div class="min-w-0">
+      <div
+        class="carril -mr-5 overflow-x-auto lg:-mr-10"
+        tabindex="0"
+        aria-label="Muestras de melamina, desliza para ver más"
+        data-carril
+      >
+        <ul class="flex gap-5 pr-5 lg:pr-10">
+          {carril.map((d) => (
+            <li
+              class="w-52 shrink-0 snap-start sm:w-60 xl:w-64"
+              data-grupos={d.grupos}
+              hidden={!d.grupos.split(' ').includes('todas')}
+            >
+              <Muestra
+                nombre={d.nombre}
+                detalle={d.marcaNombre}
+                imagen={d.imagen}
+                href={d.url}
+                forma="vertical"
+                sizes="16rem"
+              />
+              <a
+                href={d.url}
+                tabindex="-1"
+                aria-hidden="true"
+                class="dato-tecnico mt-2 inline-flex items-center gap-1 text-tinta hover:underline"
+              >
+                Ver diseño <span>→</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="mt-8 flex items-center gap-6">
+        <div class="h-0.5 flex-1 bg-borde" aria-hidden="true">
+          <div class="h-full w-1/4 bg-tinta transition-[margin,width] duration-200" data-progreso></div>
+        </div>
+        <div class="flex gap-2">
+          <button
+            type="button"
+            class="flecha-carril"
+            aria-label="Diseños anteriores"
+            data-mover="-1"
+            disabled
           >
-            <Muestra
-              nombre={d.nombre}
-              detalle={d.marcaNombre}
-              imagen={d.imagen}
-              href={d.url}
-              forma="vertical"
-              sizes="12rem"
-            />
-          </li>
-        ))}
-      </ul>
+            <Icono nombre="flecha" clase="size-5 rotate-180" />
+          </button>
+          <button type="button" class="flecha-carril" aria-label="Más diseños" data-mover="1">
+            <Icono nombre="flecha" clase="size-5" />
+          </button>
+        </div>
+      </div>
     </div>
     {enlaceTodos && (
-      <a href={enlaceTodos} class="boton-secundario lg:hidden" data-enlace-todos>
-        Ver las {disenos.length} melaminas <span aria-hidden="true">→</span>
+      <a href={enlaceTodos} class="boton lg:hidden" data-enlace-todos>
+        Ver las {disenos.length} melaminas
       </a>
     )}
   </div>
 ) : (
   <div class="explorador" data-explorador="cuadricula">
-    <div class="grid gap-5 border-y border-borde py-5 lg:grid-cols-[auto_1fr] lg:gap-x-10">
-      <p id="filtro-marca" class="dato-tecnico pt-1 text-suave">
+    <div class="grid gap-6 lg:grid-cols-[6rem_1fr] lg:gap-x-8">
+      <p id="filtro-marca" class="dato-tecnico pt-2.5 text-suave">
         Marca
       </p>
-      <ul class="flex flex-wrap gap-x-5 gap-y-2" aria-labelledby="filtro-marca">
+      <ul class="flex flex-wrap gap-2" aria-labelledby="filtro-marca">
         <li>
-          <button type="button" class="filtro-texto" data-filtro="marca" data-valor="" aria-pressed="true">
+          <button type="button" class="chip" data-filtro="marca" data-valor="" aria-pressed="true">
             Todas
           </button>
         </li>
         {marcas.map(([m, nombre]) => (
           <li>
-            <button
-              type="button"
-              class="filtro-texto"
-              data-filtro="marca"
-              data-valor={m}
-              aria-pressed="false"
-            >
+            <button type="button" class="chip" data-filtro="marca" data-valor={m} aria-pressed="false">
               {nombre}
             </button>
           </li>
         ))}
       </ul>
-      <p id="filtro-color" class="dato-tecnico pt-1 text-suave">
+      <p id="filtro-color" class="dato-tecnico pt-2.5 text-suave">
         Color
       </p>
-      <ul class="flex flex-wrap gap-x-5 gap-y-2" aria-labelledby="filtro-color">
+      <ul class="flex flex-wrap gap-2" aria-labelledby="filtro-color">
         <li>
-          <button type="button" class="filtro-texto" data-filtro="color" data-valor="" aria-pressed="true">
+          <button type="button" class="chip" data-filtro="color" data-valor="" aria-pressed="true">
             Todos
           </button>
         </li>
-        {colores.map(([c, nombre]) => (
-          <li>
-            <button
-              type="button"
-              class="filtro-texto"
-              data-filtro="color"
-              data-valor={c}
-              aria-pressed="false"
-            >
-              {nombre}
-            </button>
-          </li>
-        ))}
+        {colores.map(([c, nombre]) => {
+          const ejemplo = disenos.find((d) => d.color === c);
+          return (
+            <li>
+              <button
+                type="button"
+                class="chip pl-1.5"
+                data-filtro="color"
+                data-valor={c}
+                aria-pressed="false"
+              >
+                {ejemplo && (
+                  <Image
+                    src={ejemplo.imagen}
+                    alt=""
+                    width={56}
+                    height={56}
+                    class="size-7 shrink-0 object-cover"
+                  />
+                )}
+                {nombre}
+              </button>
+            </li>
+          );
+        })}
       </ul>
     </div>
     {tiendas.map(({ marca, tipos }) => (
@@ -206,10 +247,10 @@ if (variante === 'carril') {
         </span>
       </a>
     ))}
-    <p class="dato-tecnico mt-5 text-suave" aria-live="polite" data-cuenta>
+    <p class="dato-tecnico mt-8 border-t border-borde pt-5 text-suave" aria-live="polite" data-cuenta>
       {disenos.length} diseños
     </p>
-    <ul class="mt-4 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
+    <ul class="mt-4 grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
       {disenos.map((d) => (
         <li data-marca={d.marca} data-color={d.color}>
           <Muestra
@@ -246,6 +287,58 @@ if (variante === 'carril') {
   .filtro-texto:hover {
     color: var(--color-tinta);
   }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.25rem 1rem;
+    border: 1px solid var(--color-borde);
+    background: var(--color-fondo-alt);
+    white-space: nowrap;
+    transition:
+      border-color 0.15s,
+      background-color 0.15s,
+      color 0.15s;
+  }
+  .chip:hover {
+    border-color: var(--color-tinta);
+  }
+  .chip[aria-pressed='true'] {
+    background: var(--color-tinta);
+    border-color: var(--color-tinta);
+    color: #fff;
+    font-weight: 600;
+  }
+  .filtro-grande {
+    font-size: 1.25rem;
+    min-height: 2.5rem;
+  }
+  .carril {
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .carril::-webkit-scrollbar {
+    display: none;
+  }
+  .flecha-carril {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border: 1px solid var(--color-tinta);
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+  }
+  .flecha-carril:hover:not(:disabled) {
+    background: var(--color-tinta);
+    color: #fff;
+  }
+  .flecha-carril:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
   .tienda-marca {
     border-left: 4px solid var(--color-tienda);
   }
@@ -266,6 +359,11 @@ if (variante === 'carril') {
         explorador.querySelectorAll<HTMLElement>('[data-grupos]').forEach((li) => {
           li.hidden = !li.dataset.grupos!.split(' ').includes(g);
         });
+        const pista = explorador.querySelector<HTMLElement>('[data-carril]');
+        if (pista) {
+          pista.scrollLeft = 0;
+          pista.dispatchEvent(new Event('scroll'));
+        }
         explorador.querySelectorAll<HTMLAnchorElement>('[data-enlace-todos]').forEach((a) => {
           const url = new URL(a.href);
           if (g === 'todas') url.searchParams.delete('marca');
@@ -305,6 +403,32 @@ if (variante === 'carril') {
         aplicar();
       }),
     );
+    // Carril: flechas y barra de avance, como el explorador de colores de Cosentino.
+    const pista = explorador.querySelector<HTMLElement>('[data-carril]');
+    if (pista) {
+      const progreso = explorador.querySelector<HTMLElement>('[data-progreso]');
+      const flechas = [...explorador.querySelectorAll<HTMLButtonElement>('[data-mover]')];
+      const actualizar = () => {
+        const max = pista.scrollWidth - pista.clientWidth;
+        const visible = pista.scrollWidth ? pista.clientWidth / pista.scrollWidth : 1;
+        const avance = max > 0 ? pista.scrollLeft / max : 0;
+        if (progreso) {
+          progreso.style.width = `${Math.min(100, visible * 100)}%`;
+          progreso.style.marginLeft = `${avance * (1 - Math.min(1, visible)) * 100}%`;
+        }
+        flechas.forEach((f) => {
+          f.disabled = f.dataset.mover === '-1' ? pista.scrollLeft <= 2 : pista.scrollLeft >= max - 2;
+        });
+      };
+      flechas.forEach((f) =>
+        f.addEventListener('click', () =>
+          pista.scrollBy({ left: Number(f.dataset.mover) * pista.clientWidth * 0.8, behavior: 'smooth' }),
+        ),
+      );
+      pista.addEventListener('scroll', actualizar, { passive: true });
+      addEventListener('resize', actualizar);
+      actualizar();
+    }
     if (explorador.dataset.explorador === 'cuadricula') {
       const params = new URL(location.href).searchParams;
       for (const k of ['marca', 'color']) {

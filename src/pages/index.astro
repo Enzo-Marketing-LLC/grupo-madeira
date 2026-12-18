@@ -1,33 +1,28 @@
 ---
-// Inicio (decisión 0002; idea de estructura tomada de Cosentino, sin copiar su composición).
-// 1 Portada a sangre con la lista de materiales · 2 Catálogo por tipo · 3 Explorador de melaminas
-// 4 Servicios (bloque partido) · 5 Sucursales. Marcas y ambientes entran cuando haya logos y fotos del cliente.
-import { getCollection } from 'astro:content';
+// Inicio (decisión 0002, rediseño del issue #25 con más inspiración en Cosentino).
+// 1 Portada a sangre, limpia: solo fotos, un botón de cotizar y el indicador de material
+// 2 Quiénes somos con el área del video institucional (marcador mientras llega el video)
+// 3 Explorador de melaminas (marcas a la izquierda, muestras altas con flechas) · 4 Marcas · 5 Cotizar.
+// Servicios y sucursales ya no van en el inicio: viven en /servicios y /contacto.
 import { Image } from 'astro:assets';
+import { getEntry } from 'astro:content';
 import Base from '@/layouts/Base.astro';
-import Muestra from '@/components/Muestra.astro';
 import ExploradorDisenos from '@/components/ExploradorDisenos.astro';
-import imagenServicios from '@/assets/imagenes/inicio/servicios.jpg';
-import imagenMatriz from '@/assets/imagenes/inicio/matriz.jpg';
-import { obtenerSitio, obtenerInicio, formatoTelefono } from '@/lib/sitio';
-import { obtenerTipos, obtenerLineas, disenosParaExplorador, urlTipo } from '@/lib/catalogo';
+import MuroMarcas from '@/components/MuroMarcas.astro';
+import CtaCotizar from '@/components/CtaCotizar.astro';
+import { obtenerSitio, obtenerInicio } from '@/lib/sitio';
+import { disenosParaExplorador, obtenerMarcas, tiendaDeMarca } from '@/lib/catalogo';
 
 const sitio = await obtenerSitio();
 const inicio = await obtenerInicio();
-const servicios = (await getCollection('servicios'))
-  .filter((s) => s.data.destacado)
-  .sort((a, b) => a.data.orden - b.data.orden);
+const empresa = await getEntry('paginas', 'nosotros');
 const melaminas = await disenosParaExplorador('melaminas');
 const marcasMelamina = new Set(melaminas.map((d) => d.marca)).size;
-
-// Carril de tipos: cada tipo con la imagen de su primera línea que tenga foto.
-const tipos = await Promise.all(
-  (await obtenerTipos()).map(async (t) => {
-    const lineas = await obtenerLineas(t.id);
-    return { tipo: t, lineas: lineas.length, imagen: lineas.find((l) => l.data.imagen)?.data.imagen ?? null };
-  }),
-);
-const tiposConLineas = tipos.filter((t) => t.lineas > 0 && t.tipo.id !== 'melaminas');
+const marcas = (
+  await Promise.all(
+    (await obtenerMarcas()).map(async (m) => ((await tiendaDeMarca(m.id)).lineas.length > 0 ? m : null)),
+  )
+).filter((m) => m !== null);
 
 const negocio = {
   '@context': 'https://schema.org',
@@ -61,7 +56,11 @@ const negocio = {
   <section
     class="portada relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-tinta text-white"
     data-portada
+    aria-labelledby="titulo-portada"
   >
+    <h1 id="titulo-portada" class="sr-only">
+      {sitio.nombre}: {inicio.hero.titulo}
+    </h1>
     {inicio.portada.map((p, i) => (
       <Image
         src={p.imagen}
@@ -71,212 +70,140 @@ const negocio = {
         loading={i === 0 ? 'eager' : 'lazy'}
         fetchpriority={i === 0 ? 'high' : 'auto'}
         class:list={[
-          'foto-portada absolute inset-0 -z-20 size-full object-cover transition-opacity duration-700',
+          'foto-portada absolute inset-0 -z-20 size-full object-cover transition-opacity duration-1000',
           i > 0 && 'opacity-0',
         ]}
         data-foto={i}
       />
     ))}
-    <div class="absolute inset-0 -z-10 bg-tinta/45"></div>
+    <div class="absolute inset-0 -z-10 bg-tinta/30"></div>
 
-    <div class="contenedor flex flex-1 flex-col justify-between pt-28 pb-10 xl:pt-40 xl:pb-14">
-      <div class="max-w-md">
-        <h1 class="text-xl font-medium sm:text-2xl" style="font-stretch: 100%">
-          {inicio.hero.titulo}
-        </h1>
-        <p class="dato-tecnico mt-2 text-base text-white/85">{inicio.hero.subtitulo}</p>
-      </div>
-
-      <div class="flex flex-wrap items-end justify-between gap-8">
-        <ul class="lista-portada" aria-label="Catálogo">
-          {inicio.portada.map((p, i) => (
-            <li>
-              <a href={p.enlace} data-palabra={i} aria-current={i === 0 ? 'true' : undefined}>
-                {p.texto}
-              </a>
-            </li>
-          ))}
-        </ul>
-        <p class="dato-tecnico max-w-56 text-white/75" aria-hidden="true" data-pie-foto>
-          {inicio.portada[0]?.descripcion}
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 2 · Catálogo por tipo de material -->
-  <section class="py-20" aria-labelledby="titulo-catalogo">
-    <div class="contenedor">
-      <div class="flex flex-wrap items-end justify-between gap-4">
-        <h2 id="titulo-catalogo" class="max-w-xl text-3xl sm:text-4xl">
-          Tableros, maderas y herrajes para fabricar muebles
-        </h2>
-        <a href="/contacto" class="boton-secundario">
-          ¿No encuentras algo? Pregúntanos <span aria-hidden="true">→</span>
-        </a>
-      </div>
-    </div>
-    <div class="contenedor mt-10 pr-0 lg:pr-0">
-      <ul
-        class="flex gap-4 overflow-x-auto pr-5 pb-4 lg:pr-10"
-        tabindex="0"
-        aria-label="Tipos de material, desliza para ver más"
-      >
-        {tiposConLineas.map((t) => (
-          <li class="w-60 shrink-0 sm:w-72">
-            <Muestra
-              nombre={t.tipo.data.nombre}
-              detalle={`${t.lineas} ${t.lineas === 1 ? 'línea' : 'líneas'}`}
-              imagen={t.imagen}
-              href={urlTipo(t.tipo.id)}
-              forma="vertical"
-              sizes="18rem"
-              titulo="h3"
-            />
+    <div class="contenedor mt-auto flex flex-wrap items-end justify-between gap-x-10 gap-y-8 pb-10 xl:pb-14">
+      <a href={inicio.hero.ctaEnlace} class="boton-claro min-w-44">
+        {inicio.hero.ctaTexto} <span aria-hidden="true">→</span>
+      </a>
+      <ul class="indicadores grid w-full grid-cols-4 gap-3 sm:w-auto sm:gap-5" aria-label="Catálogo">
+        {inicio.portada.map((p, i) => (
+          <li>
+            <a href={p.enlace} data-palabra={i} aria-current={i === 0 ? 'true' : undefined}>
+              <span class="barra" aria-hidden="true"></span>
+              {p.texto}
+            </a>
           </li>
         ))}
       </ul>
     </div>
   </section>
 
+  <!-- 2 · Quiénes somos y video institucional -->
+  <section class="py-20 lg:py-28" aria-labelledby="titulo-empresa">
+    <div class="contenedor">
+      <div class="mx-auto max-w-3xl text-center">
+        <h2 id="titulo-empresa" class="text-3xl sm:text-5xl">
+          {inicio.hero.titulo}
+        </h2>
+        {empresa?.data.descripcion && (
+          <p class="mt-6 text-lg text-suave sm:text-xl">{empresa.data.descripcion}</p>
+        )}
+        <a href="/nosotros" class="boton-secundario mt-4">
+          Conoce la empresa <span aria-hidden="true">→</span>
+        </a>
+      </div>
+      <!-- Marcador honesto: el video institucional está en docs/pendientes-cliente.md -->
+      <div
+        class="mx-auto mt-12 grid aspect-video max-w-6xl place-items-center bg-borde text-center text-suave"
+        role="img"
+        aria-label="Espacio reservado para el video institucional"
+      >
+        <div>
+          <span class="mx-auto grid size-20 place-items-center border-2 border-suave" aria-hidden="true">
+            <svg viewBox="0 0 24 24" class="ml-1 size-8" fill="currentColor">
+              <path d="M8 5.5v13l11-6.5-11-6.5Z" />
+            </svg>
+          </span>
+          <p class="mt-4 text-xl font-semibold text-tinta">Aquí va un video</p>
+          <p class="dato-tecnico mt-1">Video institucional pendiente</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- 3 · Explorador de melaminas -->
   {melaminas.length > 0 && (
-    <section class="bg-fondo-alt py-20" aria-labelledby="titulo-melaminas">
+    <section class="bg-fondo-alt py-20 lg:py-24" aria-labelledby="titulo-melaminas">
       <div class="contenedor">
-        <h2 id="titulo-melaminas" class="text-3xl sm:text-4xl">
-          Melaminas
-        </h2>
-        <p class="mt-3 max-w-xl text-suave">
-          {melaminas.length} diseños de {marcasMelamina} marcas, entre ellas Mademel, nuestra marca propia.
-          Elige una marca o ve todos los diseños con filtro por color.
-        </p>
-        <div class="mt-10">
+        <div class="max-w-2xl">
+          <h2 id="titulo-melaminas" class="text-3xl sm:text-5xl">
+            Explora las melaminas
+          </h2>
+          <p class="mt-4 text-lg text-suave">
+            {melaminas.length} diseños de {marcasMelamina} marcas, entre ellas Mademel, nuestra marca propia.
+          </p>
+        </div>
+        <div class="mt-12">
           <ExploradorDisenos disenos={melaminas} variante="carril" enlaceTodos="/melaminas" />
         </div>
       </div>
     </section>
   )}
 
-  <!-- 4 · Servicios -->
-  {servicios.length > 0 && (
-    <section class="grid lg:grid-cols-2" aria-labelledby="titulo-servicios">
-      <Image
-        src={imagenServicios}
-        alt="Dimensionadora SCM Gabbiani en las instalaciones de Grupo Madeira"
-        widths={[640, 960, 1400]}
-        sizes="(min-width: 1024px) 50vw, 100vw"
-        class="aspect-[4/3] size-full object-cover lg:aspect-auto"
-      />
-      <div class="px-5 py-16 lg:px-16 lg:py-20">
-        <h2 id="titulo-servicios" class="text-3xl sm:text-4xl">
-          Te lo entregamos listo para armar
-        </h2>
-        <ul class="mt-8 border-t border-borde">
-          {servicios.map((s) => (
-            <li class="border-b border-borde">
-              <a href={`/servicios/${s.id}`} class="group block py-4">
-                <span class="block text-lg font-semibold group-hover:underline" style="font-stretch: 112%">
-                  {s.data.titulo}
-                </span>
-                <span class="mt-1 block text-suave">{s.data.resumen}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-        <a href="/servicios" class="boton mt-8">
-          Ver servicios
-        </a>
-      </div>
-    </section>
-  )}
+  <!-- 4 · Marcas -->
+  <MuroMarcas
+    marcas={marcas}
+    titulo="Las marcas que manejamos"
+    texto="Entra a cada marca para ver sus líneas y diseños."
+  />
 
-  <!-- 5 · Sucursales -->
-  {sitio.sucursales.length > 0 && (
-    <section class="relative" aria-labelledby="titulo-sucursales">
-      <Image
-        src={imagenMatriz}
-        alt="Vista aérea de la matriz de Grupo Madeira en Torreón"
-        widths={[800, 1280, 1920]}
-        sizes="100vw"
-        class="h-72 w-full object-cover sm:h-96 lg:h-[34rem]"
-      />
-      <div class="contenedor relative -mt-24 pb-20 lg:-mt-40">
-        <div class="bg-fondo px-5 pt-10 pb-6 sm:px-10 lg:mr-auto lg:w-4/5">
-          <h2 id="titulo-sucursales" class="text-3xl sm:text-4xl">
-            Sucursales
-          </h2>
-          <table class="mt-6 w-full text-left">
-            <caption class="sr-only">Sucursales de {sitio.nombre} con dirección y teléfono</caption>
-            <thead class="sr-only">
-              <tr>
-                <th scope="col">Sucursal</th>
-                <th scope="col">Dirección</th>
-                <th scope="col">Teléfono</th>
-              </tr>
-            </thead>
-            <tbody>
-              {sitio.sucursales.map((s) => (
-                <tr class="grid gap-1 border-t border-borde py-4 md:table-row">
-                  <th scope="row" class="font-semibold md:w-56 md:py-4 md:pr-6 md:align-top">
-                    {s.nombre}
-                  </th>
-                  <td class="text-suave md:py-4 md:pr-6 md:align-top">{s.direccion}</td>
-                  <td class="md:py-4 md:text-right md:align-top">
-                    {s.telefonos[0] ? (
-                      <a
-                        href={`tel:+52${s.telefonos[0]}`}
-                        class="dato-tecnico text-base whitespace-nowrap underline underline-offset-4"
-                      >
-                        {formatoTelefono(s.telefonos[0])}
-                      </a>
-                    ) : (
-                      <a href={`mailto:${s.correo}`} class="underline underline-offset-4">
-                        {s.correo}
-                      </a>
-                    )}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <a href="/contacto" class="boton-secundario mt-4">
-            Cómo llegar y más teléfonos <span aria-hidden="true">→</span>
-          </a>
-        </div>
-      </div>
-    </section>
-  )}
+  <!-- 5 · Cotizar -->
+  <CtaCotizar titulo={inicio.ctaFinal.titulo} texto={inicio.ctaFinal.texto} origen="inicio" />
 </Base>
 
 <style>
-  .lista-portada a {
+  .indicadores a {
     display: block;
-    font-size: clamp(2.75rem, 9vw, 7rem);
-    line-height: 0.98;
-    font-stretch: 125%;
-    font-weight: 300;
-    text-transform: uppercase;
-    letter-spacing: -0.01em;
-    color: rgb(255 255 255 / 0.72);
-    transition:
-      color 0.3s,
-      font-weight 0.3s;
+    min-height: 2.75rem;
+    font-size: 0.875rem;
+    color: rgb(255 255 255 / 0.75);
+    transition: color 0.3s;
   }
-  .lista-portada a[aria-current='true'],
-  .lista-portada a:hover,
-  .lista-portada a:focus-visible {
+  .indicadores .barra {
+    display: block;
+    height: 2px;
+    margin-bottom: 0.625rem;
+    background: rgb(255 255 255 / 0.35);
+    position: relative;
+    overflow: hidden;
+  }
+  .indicadores .barra::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: #fff;
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  .indicadores a[aria-current='true'],
+  .indicadores a:hover,
+  .indicadores a:focus-visible {
     color: #fff;
-    font-weight: 600;
+  }
+  .indicadores a[aria-current='true'] .barra::after {
+    transform: scaleX(1);
+    transition: transform 6s linear;
+  }
+  @media (min-width: 640px) {
+    .indicadores a {
+      width: 8rem;
+    }
   }
 </style>
 
 <script>
-  // La palabra activa cambia la foto; avanza sola cada 6 s salvo con movimiento reducido o al interactuar.
+  // El material activo cambia la foto; avanza solo cada 6 s salvo con movimiento reducido o al interactuar.
   const portada = document.querySelector<HTMLElement>('[data-portada]');
   if (portada) {
     const palabras = [...portada.querySelectorAll<HTMLAnchorElement>('[data-palabra]')];
     const fotos = [...portada.querySelectorAll<HTMLImageElement>('[data-foto]')];
-    const pie = portada.querySelector('[data-pie-foto]');
     let actual = 0;
     let pausa = false;
     const mostrar = (i: number) => {
@@ -288,7 +215,6 @@ const negocio = {
         if (j === i) f.loading = 'eager';
         f.classList.toggle('opacity-0', j !== i);
       });
-      if (pie) pie.textContent = fotos[i]?.alt ?? '';
     };
     palabras.forEach((p, i) => {
       p.addEventListener('mouseenter', () => ((pausa = true), mostrar(i)));

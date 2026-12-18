@@ -85,6 +85,11 @@
     @apply inline-flex min-h-12 items-center justify-center gap-2 bg-marca px-6 font-semibold text-white transition-colors hover:bg-tinta;
     font-stretch: 112%;
   }
+  /* Botón sobre fondo marino: rectángulo blanco con texto marino. */
+  .boton-claro {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 bg-white px-6 font-semibold text-marca transition-colors hover:bg-fondo;
+    font-stretch: 112%;
+  }
   /* Botón secundario: solo texto subrayado con flecha. */
   .boton-secundario {
     @apply inline-flex min-h-12 items-center gap-2 font-semibold underline decoration-1 underline-offset-4 hover:decoration-2;

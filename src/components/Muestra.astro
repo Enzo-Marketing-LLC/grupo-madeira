@@ -13,8 +13,12 @@ interface Props {
   href?: string;
   /** Si se pasa, la muestra es un botón con estos atributos data-* (ej. ampliar). */
   boton?: Record<string, string>;
-  /** Proporción de la imagen: cuadrada (muestras) o vertical 3:4 (carriles). */
-  forma?: 'cuadrada' | 'vertical';
+  /** Proporción de la imagen: cuadrada (muestras), vertical 3:4 (carriles) u horizontal 4:3 (líneas). */
+  forma?: 'cuadrada' | 'vertical' | 'horizontal';
+  /** Texto corto bajo el nombre (ej. resumen de una línea en la página de su tipo). */
+  resumen?: string;
+  /** Texto del enlace al pie (ej. "Ver línea"). */
+  accion?: string;
   sizes?: string;
   carga?: 'lazy' | 'eager';
   /** Atributos data-* para filtros y ampliación. */
@@ -33,7 +37,10 @@ const {
   carga = 'lazy',
   datos = {},
   titulo: Titulo = 'h3',
+  resumen,
+  accion,
 } = Astro.props;
+const proporcion = { cuadrada: 'aspect-square', vertical: 'aspect-[3/4]', horizontal: 'aspect-[4/3]' }[forma];
 const Contenedor = href ? 'a' : boton ? 'button' : 'div';
 const aData = (o: Record<string, string>) =>
   Object.fromEntries(Object.entries(o).map(([k, v]) => [`data-${k}`, v]));
@@ -47,9 +54,7 @@ const TituloFinal = boton ? 'span' : Titulo;
 
 <article id={id} class="muestra group" {...atributosDatos}>
   <Contenedor href={href} class="block w-full text-left" {...atributosContenedor}>
-    <span
-      class:list={['block overflow-hidden bg-borde', forma === 'vertical' ? 'aspect-[3/4]' : 'aspect-square']}
-    >
+    <span class:list={['block overflow-hidden bg-borde', proporcion]}>
       {imagen ? (
         <Image
           src={imagen}
@@ -68,6 +73,12 @@ const TituloFinal = boton ? 'span' : Titulo;
         {nombre}
       </TituloFinal>
       {detalle && <span class="dato-tecnico mt-0.5 block text-suave">{detalle}</span>}
+      {resumen && <span class="mt-2 line-clamp-3 block text-suave">{resumen}</span>}
+      {accion && (
+        <span class="mt-3 inline-flex items-center gap-1 font-semibold" aria-hidden="true">
+          {accion} <span class="transition-transform group-hover:translate-x-1">→</span>
+        </span>
+      )}
     </span>
   </Contenedor>
 </article>

@@ -1,0 +1,74 @@
+---
+// Muro de logos de marcas (issues #25, #26 y #27): cada logo entra a la tienda de la marca (/marcas/<marca>).
+// Al pasar el cursor aparece una línea inferior del color de la marca (decisión 0004).
+import LogoMarca from './LogoMarca.astro';
+import { urlMarca, type Marca } from '@/lib/catalogo';
+
+interface Props {
+  marcas: Marca[];
+  titulo: string;
+  texto?: string;
+  /** Id del encabezado (único por página). */
+  id?: string;
+  enlaceTodos?: boolean;
+}
+const { marcas, titulo, texto, id = 'titulo-marcas', enlaceTodos = true } = Astro.props;
+// La marca propia va primero.
+// En escritorio todas caben en una fila (hasta 7); con más, filas de 7.
+const columnasLg: Record<number, string> = {
+  3: 'lg:grid-cols-3',
+  4: 'lg:grid-cols-4',
+  5: 'lg:grid-cols-5',
+  6: 'lg:grid-cols-6',
+  7: 'lg:grid-cols-7',
+};
+const ordenadas = [...marcas].sort((a, b) => Number(b.data.propia) - Number(a.data.propia));
+---
+
+{ordenadas.length > 0 && (
+  <section class="py-20" aria-labelledby={id}>
+    <div class="contenedor">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div class="max-w-2xl">
+          <h2 id={id} class="text-3xl sm:text-4xl">
+            {titulo}
+          </h2>
+          {texto && <p class="mt-3 text-lg text-suave">{texto}</p>}
+        </div>
+        {enlaceTodos && (
+          <a href="/marcas" class="boton-secundario">
+            Todas las marcas <span aria-hidden="true">→</span>
+          </a>
+        )}
+      </div>
+      <ul
+        class:list={[
+          'mt-10 grid grid-cols-2 border-t border-l border-borde sm:grid-cols-3',
+          columnasLg[Math.min(Math.max(ordenadas.length, 3), 7)],
+        ]}
+      >
+        {ordenadas.map((m) => (
+          <li class="border-r border-b border-borde">
+            <a
+              href={urlMarca(m.id)}
+              class="celda-marca flex h-32 items-center justify-center bg-fondo-alt px-6"
+              style={`--color-celda: ${m.data.color || 'var(--color-acento)'}`}
+            >
+              <LogoMarca marca={m} alto="max-h-11" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}
+
+<style>
+  .celda-marca {
+    transition: box-shadow 0.15s;
+  }
+  .celda-marca:hover,
+  .celda-marca:focus-visible {
+    box-shadow: inset 0 -3px 0 var(--color-celda);
+  }
+</style>

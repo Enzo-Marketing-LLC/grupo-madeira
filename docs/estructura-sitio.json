@@ -113,24 +113,25 @@
         {
           "id": "portada",
           "nombre": "Portada",
-          "descripcion": "Foto grande a todo lo ancho con el título, la zona y accesos a los tipos de material. La foto va cambiando entre los mosaicos.",
+          "descripcion": "Foto grande a todo lo ancho, sin textos encima: solo el botón Cotizar y, abajo a la derecha, los nombres de los materiales con una barra que avanza. La foto cambia sola entre los materiales.",
           "codigo": "src/pages/index.astro",
+          "aviso": "diseno",
           "valores": [
             {
               "tipo": "dato",
-              "etiqueta": "Título",
+              "etiqueta": "Botón",
               "archivo": "src/content/ajustes/inicio.json",
-              "ruta": "hero.titulo"
+              "ruta": "hero.ctaTexto"
             },
             {
               "tipo": "dato",
-              "etiqueta": "Subtítulo",
+              "etiqueta": "A dónde lleva el botón",
               "archivo": "src/content/ajustes/inicio.json",
-              "ruta": "hero.subtitulo"
+              "ruta": "hero.ctaEnlace"
             },
             {
               "tipo": "lista",
-              "etiqueta": "Accesos de la portada",
+              "etiqueta": "Materiales de la portada",
               "archivo": "src/content/ajustes/inicio.json",
               "ruta": "portada",
               "campos": {
@@ -142,29 +143,41 @@
           ]
         },
         {
-          "id": "catalogo",
-          "nombre": "Catálogo por tipo de material",
-          "descripcion": "Un mosaico por cada tipo de material que ya tiene líneas publicadas, con su número de líneas. Los tipos salen del catálogo; no se escriben a mano.",
+          "id": "empresa",
+          "nombre": "Quiénes somos y video",
+          "descripcion": "Título centrado con la descripción corta de la empresa y el enlace «Conoce la empresa»; debajo, el espacio del video institucional (hoy un recuadro gris que dice «Aquí va un video» hasta que el cliente lo mande).",
           "codigo": "src/pages/index.astro",
           "valores": [
             {
-              "tipo": "fijo",
+              "tipo": "dato",
               "etiqueta": "Título",
-              "valor": "Tableros, maderas y herrajes para fabricar muebles",
+              "archivo": "src/content/ajustes/inicio.json",
+              "ruta": "hero.titulo"
+            },
+            {
+              "tipo": "dato",
+              "etiqueta": "Texto",
+              "archivo": "src/content/paginas/nosotros.md",
+              "ruta": "descripcion"
+            },
+            {
+              "tipo": "fijo",
+              "etiqueta": "Marcador del video",
+              "valor": "Aquí va un video",
               "archivo": "src/pages/index.astro"
             }
           ]
         },
         {
           "id": "melaminas",
-          "nombre": "Melaminas",
-          "descripcion": "Carril con diseños de melamina para explorar, con el total de diseños y marcas y un enlace a todo el catálogo de melaminas.",
+          "nombre": "Explora las melaminas",
+          "descripcion": "Al estilo del explorador de colores de Cosentino: marcas a la izquierda y muestras altas que se deslizan con flechas y una barra de avance, con el botón para ver todas las melaminas.",
           "codigo": "src/pages/index.astro",
           "valores": [
             {
               "tipo": "fijo",
               "etiqueta": "Título",
-              "valor": "Melaminas",
+              "valor": "Explora las melaminas",
               "archivo": "src/pages/index.astro"
             },
             {
@@ -176,43 +189,42 @@
           ]
         },
         {
-          "id": "servicios",
-          "nombre": "Servicios",
-          "descripcion": "Foto a la izquierda y la lista de servicios con su resumen.",
-          "codigo": "src/pages/index.astro",
+          "id": "marcas",
+          "nombre": "Marcas",
+          "descripcion": "Logos de las marcas con productos publicados; cada uno entra a la tienda de la marca.",
+          "codigo": "src/components/MuroMarcas.astro",
           "valores": [
             {
               "tipo": "fijo",
               "etiqueta": "Título",
-              "valor": "Te lo entregamos listo para armar",
+              "valor": "Las marcas que manejamos",
+              "archivo": "src/pages/index.astro"
+            },
+            {
+              "tipo": "fijo",
+              "etiqueta": "Texto",
+              "valor": "Entra a cada marca para ver sus líneas y diseños.",
               "archivo": "src/pages/index.astro"
             }
           ]
         },
         {
-          "id": "sucursales",
-          "nombre": "Sucursales",
-          "descripcion": "Foto de la matriz con la tabla de sucursales: dirección, teléfono y correo.",
-          "codigo": "src/pages/index.astro",
-          "aviso": "dato",
+          "id": "cotizar",
+          "nombre": "Cotizar",
+          "descripcion": "Banda azul marino con el botón Cotizar (lleva al formulario de /contacto) y WhatsApp si hay número.",
+          "codigo": "src/components/CtaCotizar.astro",
           "valores": [
             {
-              "tipo": "fijo",
+              "tipo": "dato",
               "etiqueta": "Título",
-              "valor": "Sucursales",
-              "archivo": "src/pages/index.astro"
+              "archivo": "src/content/ajustes/inicio.json",
+              "ruta": "ctaFinal.titulo"
             },
             {
-              "tipo": "lista",
-              "etiqueta": "Sucursales",
-              "archivo": "src/content/ajustes/sitio.json",
-              "ruta": "sucursales",
-              "campos": {
-                "nombre": "Nombre",
-                "direccion": "Dirección",
-                "telefonos": "Teléfonos",
-                "correo": "Correo"
-              }
+              "tipo": "dato",
+              "etiqueta": "Texto",
+              "archivo": "src/content/ajustes/inicio.json",
+              "ruta": "ctaFinal.texto"
             }
           ]
         }
@@ -310,8 +322,8 @@
         {
           "id": "cotizar",
           "nombre": "Cotizar",
-          "descripcion": "Formulario de cotización de la marca. Las cotizaciones llegan al CRM marcadas con la marca.",
-          "codigo": "src/pages/marcas/[marca].astro",
+          "descripcion": "Banda azul marino con el botón Cotizar: lleva al formulario de /contacto con la marca ya escrita y llega al CRM como «marca-<marca>».",
+          "codigo": "src/components/CtaCotizar.astro",
           "valores": [
             {
               "tipo": "fijo",
@@ -323,12 +335,6 @@
               "tipo": "fijo",
               "etiqueta": "Texto",
               "valor": "Dinos qué línea o diseño de <marca> buscas, cuántas piezas y en qué sucursal te queda mejor recogerlo. Te respondemos con precio y existencia.",
-              "archivo": "src/pages/marcas/[marca].astro"
-            },
-            {
-              "tipo": "fijo",
-              "etiqueta": "Botón",
-              "valor": "Enviar cotización",
               "archivo": "src/pages/marcas/[marca].astro"
             }
           ]
@@ -357,72 +363,95 @@
       "secciones": [
         {
           "id": "cabecera",
-          "nombre": "Título y descripción",
-          "descripcion": "Arriba de la página: el nombre del tipo, su descripción (si tiene) y cuántas líneas hay.",
+          "nombre": "Portada del tipo",
+          "descripcion": "Portada partida: a la izquierda el nombre, una introducción, cuántas líneas, diseños y marcas hay y los botones Cotizar y Ver; a la derecha la foto del tipo (la de la portada del inicio o la de su primera línea).",
           "codigo": "src/pages/[tipo]/index.astro",
-          "nota": "Los tipos son las entradas del menú: agregar o quitar uno también cambia el menú autorizado por el cliente.",
+          "nota": "Los tipos son las entradas del menú: agregar o quitar uno también cambia el menú autorizado.",
           "valores": [
             {
-              "tipo": "coleccion",
-              "etiqueta": "Tipos de material",
-              "carpeta": "src/content/tipos",
-              "orden": "orden",
-              "campos": {
-                "nombre": "Nombre",
-                "descripcion": "Descripción"
-              }
+              "tipo": "fijo",
+              "etiqueta": "Texto (melaminas)",
+              "valor": "Busca por marca o por color y abre cada diseño para verlo en grande. Si no lo encuentras, pregúntanos: tenemos más de lo que está publicado.",
+              "archivo": "src/pages/[tipo]/index.astro"
+            },
+            {
+              "tipo": "fijo",
+              "etiqueta": "Texto (los demás tipos)",
+              "valor": "Elige una línea para ver sus medidas, espesores y diseños. Si no encuentras lo que buscas, pregúntanos.",
+              "archivo": "src/pages/[tipo]/index.astro"
+            },
+            {
+              "tipo": "fijo",
+              "etiqueta": "Texto (tipo sin líneas)",
+              "valor": "Estamos preparando esta sección del catálogo. Mientras tanto, pregúntanos por lo que buscas y te decimos si lo tenemos en existencia.",
+              "archivo": "src/pages/[tipo]/index.astro"
             }
           ]
         },
         {
           "id": "explorador",
-          "nombre": "Explorador de diseños (solo Melaminas)",
-          "descripcion": "En Melaminas, todos los diseños en cuadrícula con filtros por marca y por color, y la entrada a la tienda de cada marca. Sale solo del catálogo.",
-          "codigo": "src/pages/[tipo]/index.astro",
+          "nombre": "Encuentra tu diseño (solo Melaminas)",
+          "descripcion": "Todos los diseños de melamina con filtros en botones por marca y por color (cada color con una muestrita), y la entrada a la tienda de la marca elegida. Sale solo del catálogo.",
+          "codigo": "src/components/ExploradorDisenos.astro",
           "valores": [
             {
               "tipo": "fijo",
-              "etiqueta": "Título debajo",
-              "valor": "Las <n> líneas de melamina",
+              "etiqueta": "Título",
+              "valor": "Encuentra tu diseño",
               "archivo": "src/pages/[tipo]/index.astro"
             }
           ]
         },
         {
           "id": "lineas",
-          "nombre": "Lista de líneas",
-          "descripcion": "Una fila por línea con su foto, marca y datos técnicos; si el tipo tiene grupos, van separados por grupo. Sale solo del catálogo.",
-          "codigo": "src/pages/[tipo]/index.astro",
-          "valores": []
-        },
-        {
-          "id": "vacio",
-          "nombre": "Tipo sin líneas todavía",
-          "descripcion": "Lo que se ve mientras un tipo no tiene líneas publicadas.",
+          "nombre": "Líneas",
+          "descripcion": "Las líneas del tipo como muestras grandes con foto, datos técnicos, resumen y «Ver línea». Si los grupos tienen varias líneas se separan por grupo; si casi todos tienen una sola, van juntas con el grupo en el renglón técnico.",
           "codigo": "src/pages/[tipo]/index.astro",
           "valores": [
             {
               "tipo": "fijo",
+              "etiqueta": "Título",
+              "valor": "Líneas de <tipo>",
+              "archivo": "src/pages/[tipo]/index.astro"
+            }
+          ]
+        },
+        {
+          "id": "marcas",
+          "nombre": "Marcas del tipo",
+          "descripcion": "Logos de las marcas que tienen líneas en este tipo; cada uno entra a su tienda.",
+          "codigo": "src/components/MuroMarcas.astro",
+          "valores": [
+            {
+              "tipo": "fijo",
+              "etiqueta": "Título",
+              "valor": "Marcas de <tipo>",
+              "archivo": "src/pages/[tipo]/index.astro"
+            },
+            {
+              "tipo": "fijo",
               "etiqueta": "Texto",
-              "valor": "Estamos preparando esta sección del catálogo.",
+              "valor": "Entra a cada marca para ver todo lo que tenemos de ella.",
+              "archivo": "src/pages/[tipo]/index.astro"
+            }
+          ]
+        },
+        {
+          "id": "cotizar",
+          "nombre": "Cotizar",
+          "descripcion": "Banda azul marino con el botón Cotizar: lleva al formulario de /contacto con el tipo ya escrito y llega al CRM como «tipo-<tipo>».",
+          "codigo": "src/components/CtaCotizar.astro",
+          "valores": [
+            {
+              "tipo": "fijo",
+              "etiqueta": "Título",
+              "valor": "Cotiza <tipo>",
               "archivo": "src/pages/[tipo]/index.astro"
             },
             {
               "tipo": "fijo",
-              "etiqueta": "Texto secundario",
-              "valor": "Mientras tanto, pregúntanos por lo que buscas y te decimos si lo tenemos en existencia.",
-              "archivo": "src/pages/[tipo]/index.astro"
-            },
-            {
-              "tipo": "fijo",
-              "etiqueta": "Botón",
-              "valor": "Preguntar por un producto",
-              "archivo": "src/pages/[tipo]/index.astro"
-            },
-            {
-              "tipo": "fijo",
-              "etiqueta": "El botón lleva a",
-              "valor": "/contacto",
+              "etiqueta": "Texto",
+              "valor": "Dinos qué línea, diseño, espesor y cuántas piezas necesitas. Te respondemos con precio y existencia en la sucursal que te quede mejor.",
               "archivo": "src/pages/[tipo]/index.astro"
             }
           ]
@@ -479,8 +508,8 @@
         {
           "id": "cotizar",
           "nombre": "Cotizar",
-          "descripcion": "Formulario de cotización de la línea. Las cotizaciones llegan al CRM marcadas con la línea.",
-          "codigo": "src/pages/[tipo]/[linea].astro",
+          "descripcion": "Banda azul marino con el botón Cotizar: lleva al formulario de /contacto con la línea ya escrita y llega al CRM como «cotizar-<línea>».",
+          "codigo": "src/components/CtaCotizar.astro",
           "valores": [
             {
               "tipo": "fijo",
@@ -492,12 +521,6 @@
               "tipo": "fijo",
               "etiqueta": "Texto",
               "valor": "Dinos qué diseño, espesor y cuántas piezas necesitas, y en qué sucursal te queda mejor recogerlo. Te respondemos con precio y existencia.",
-              "archivo": "src/pages/[tipo]/[linea].astro"
-            },
-            {
-              "tipo": "fijo",
-              "etiqueta": "Botón",
-              "valor": "Enviar cotización",
               "archivo": "src/pages/[tipo]/[linea].astro"
             }
           ]
@@ -601,8 +624,8 @@
         {
           "id": "llamado",
           "nombre": "Cotiza un servicio",
-          "descripcion": "Bloque con formulario al final del listado.",
-          "codigo": "src/pages/servicios/index.astro",
+          "descripcion": "Banda azul marino al final del listado con el botón Cotizar (lleva al formulario de /contacto; llega al CRM como «servicios»).",
+          "codigo": "src/components/CtaCotizar.astro",
           "valores": [
             {
               "tipo": "fijo",
@@ -621,19 +644,19 @@
         {
           "id": "detalle",
           "nombre": "Página de cada servicio",
-          "descripcion": "Al abrir un servicio: nombre, resumen, foto y el texto completo, con un formulario a un lado.",
+          "descripcion": "Al abrir un servicio: nombre, resumen, foto y el texto completo; a un lado, un recuadro «Cotiza este servicio» que lleva al formulario de /contacto (llega al CRM como «servicio-<servicio>»).",
           "codigo": "src/pages/servicios/[slug].astro",
           "valores": [
             {
               "tipo": "fijo",
-              "etiqueta": "Título del formulario",
-              "valor": "Solicita información",
+              "etiqueta": "Recuadro",
+              "valor": "Cotiza este servicio",
               "archivo": "src/pages/servicios/[slug].astro"
             },
             {
               "tipo": "fijo",
-              "etiqueta": "Mensaje que trae el formulario",
-              "valor": "Me interesa el servicio: <servicio>",
+              "etiqueta": "Texto del recuadro",
+              "valor": "Mándanos tu lista de cortes o tu proyecto y te decimos cuánto cuesta.",
               "archivo": "src/pages/servicios/[slug].astro"
             }
           ]
@@ -643,13 +666,13 @@
     {
       "id": "contacto",
       "nombre": "Contacto",
-      "descripcion": "La página /contacto: a un lado el texto, WhatsApp y las sucursales; al otro, el formulario de cotización.",
+      "descripcion": "La página /contacto: el único formulario del sitio. Arriba, el texto con las formas de contacto a un lado y el formulario al otro; abajo, las sucursales en tarjetas.",
       "pagina": "/contacto",
       "secciones": [
         {
           "id": "cabecera",
-          "nombre": "Título, texto y WhatsApp",
-          "descripcion": "Arriba a la izquierda.",
+          "nombre": "Título, texto y formas de contacto",
+          "descripcion": "Arriba a la izquierda: título, texto y una lista con WhatsApp (si hay número), teléfono, correo y el enlace a las sucursales.",
           "codigo": "src/pages/contacto.astro",
           "valores": [
             {
@@ -665,12 +688,6 @@
               "archivo": "src/pages/contacto.astro"
             },
             {
-              "tipo": "fijo",
-              "etiqueta": "Botón",
-              "valor": "Escríbenos por WhatsApp (solo si hay número de WhatsApp)",
-              "archivo": "src/pages/contacto.astro"
-            },
-            {
               "tipo": "dato",
               "etiqueta": "WhatsApp",
               "archivo": "src/content/ajustes/sitio.json",
@@ -682,13 +699,27 @@
               "etiqueta": "Mensaje que trae WhatsApp",
               "archivo": "src/content/ajustes/sitio.json",
               "ruta": "mensajeWhatsapp"
+            },
+            {
+              "tipo": "dato",
+              "etiqueta": "Teléfono",
+              "archivo": "src/content/ajustes/sitio.json",
+              "ruta": "telefono",
+              "aviso": "dato"
+            },
+            {
+              "tipo": "dato",
+              "etiqueta": "Correo",
+              "archivo": "src/content/ajustes/sitio.json",
+              "ruta": "email",
+              "aviso": "dato"
             }
           ]
         },
         {
           "id": "sucursales",
           "nombre": "Sucursales",
-          "descripcion": "Lista de sucursales con dirección, teléfonos, correo y enlace «Cómo llegar» a Google Maps.",
+          "descripcion": "Banda blanca con una tarjeta por sucursal: dirección, todos los teléfonos, correo y «Cómo llegar» a Google Maps.",
           "codigo": "src/pages/contacto.astro",
           "aviso": "dato",
           "valores": [
@@ -715,7 +746,7 @@
         {
           "id": "formulario",
           "nombre": "Formulario",
-          "descripcion": "Formulario de cotización. Los mensajes llegan al CRM como «contacto».",
+          "descripcion": "El único formulario del sitio. Si se llega desde «Cotizar» de otra página, muestra «Cotizando: …», prellena el mensaje y el CRM recibe de qué página vino (por ejemplo «cotizar-mademel»); si no, llega como «contacto».",
           "codigo": "src/components/FormularioContacto.astro",
           "valores": [
             {
@@ -727,8 +758,14 @@
             {
               "tipo": "fijo",
               "etiqueta": "Botón",
-              "valor": "Enviar",
+              "valor": "Enviar cotización",
               "archivo": "src/pages/contacto.astro"
+            },
+            {
+              "tipo": "fijo",
+              "etiqueta": "Nota bajo el botón",
+              "valor": "Déjanos un teléfono o un correo y te respondemos con precio y existencia.",
+              "archivo": "src/components/FormularioContacto.astro"
             }
           ]
         }
@@ -878,17 +915,11 @@
       "secciones": [
         {
           "id": "marca",
-          "nombre": "Logo, descripción y redes",
-          "descripcion": "Primera columna: logo en blanco, la descripción del negocio y los enlaces a redes sociales (solo las que tienen dirección).",
+          "nombre": "Logo y redes",
+          "descripcion": "Arriba: el logo en blanco y, a la derecha, «Síguenos» con los íconos de las redes que tienen dirección.",
           "codigo": "src/components/PiePagina.astro",
           "aviso": "dato",
           "valores": [
-            {
-              "tipo": "dato",
-              "etiqueta": "Descripción",
-              "archivo": "src/content/ajustes/sitio.json",
-              "ruta": "descripcion"
-            },
             {
               "tipo": "dato",
               "etiqueta": "Facebook",
@@ -923,33 +954,22 @@
         },
         {
           "id": "enlaces",
-          "nombre": "Catálogo y servicios",
-          "descripcion": "Segunda columna: las mismas entradas del menú principal más «Marcas».",
+          "nombre": "Catálogo, Empresa y Atención al cliente",
+          "descripcion": "Tres columnas: Catálogo (los tipos del menú y Marcas), Empresa (Empresa, Servicios, Ambientes) y Atención al cliente (Cotizar, Contacto, Cómo llegar y WhatsApp si hay número).",
           "codigo": "src/components/PiePagina.astro",
           "valores": [
             {
               "tipo": "fijo",
-              "etiqueta": "Título",
-              "valor": "Catálogo y servicios",
+              "etiqueta": "Títulos",
+              "valor": "Catálogo · Empresa · Atención al cliente",
               "archivo": "src/components/PiePagina.astro"
-            },
-            {
-              "tipo": "lista",
-              "etiqueta": "Entradas (las del menú + Marcas)",
-              "archivo": "src/config/navegacion.ts",
-              "formato": "menu",
-              "ruta": "menuPrincipal",
-              "campos": {
-                "texto": "Texto",
-                "href": "Lleva a"
-              }
             }
           ]
         },
         {
           "id": "sucursales",
           "nombre": "Sucursales y correo",
-          "descripcion": "Tercera columna: cada sucursal con su dirección y su primer teléfono, y el correo general.",
+          "descripcion": "Cuarta columna: cada sucursal con su primer teléfono y el correo general.",
           "codigo": "src/components/PiePagina.astro",
           "aviso": "dato",
           "valores": [
@@ -966,9 +986,7 @@
               "ruta": "sucursales",
               "campos": {
                 "nombre": "Nombre",
-                "direccion": "Dirección",
-                "telefonos": "Teléfonos",
-                "correo": "Correo"
+                "telefonos": "Teléfonos"
               }
             },
             {

@@ -3,7 +3,7 @@ import { getCollection, render, type CollectionEntry } from 'astro:content';
 import { Image } from 'astro:assets';
 import Base from '@/layouts/Base.astro';
 import Migas from '@/components/Migas.astro';
-import FormularioContacto from '@/components/FormularioContacto.astro';
+import CtaCotizar from '@/components/CtaCotizar.astro';
 import { obtenerSitio } from '@/lib/sitio';
 
 export async function getStaticPaths() {
@@ -52,10 +52,12 @@ const jsonLd = {
       </div>
     </div>
     <aside class="lg:sticky lg:top-32 lg:self-start">
-      <FormularioContacto
-        form={`servicio-${servicio.id}`}
-        titulo="Solicita información"
-        mensajePorDefecto={`Me interesa el servicio: ${titulo}`}
+      <CtaCotizar
+        variante="tarjeta"
+        titulo="Cotiza este servicio"
+        texto="Mándanos tu lista de cortes o tu proyecto y te decimos cuánto cuesta."
+        origen={`servicio-${servicio.id}`}
+        producto={`Servicio de ${titulo}`}
       />
     </aside>
   </article>

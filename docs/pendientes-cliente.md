@@ -15,6 +15,7 @@
 | Revisión del aviso de privacidad | Lanzamiento | `src/content/paginas/` | ⏳ |
 | Cómo se cotiza: ¿formulario al CRM, WhatsApp o ambos? Número de WhatsApp y a quién llega cada sucursal | Diseño | `src/content/ajustes/sitio.json` | ⏳ |
 | Paleta oficial: ¿el azul marino `#00325F`, el azul `#00A2E3` y el verde `#3BBD00` del sitio actual son los colores de marca? | Dirección visual | `src/styles/global.css` | ⏳ |
+| **Video institucional** para el inicio (hoy hay un recuadro gris "Aquí va un video"). Formato horizontal 16:9; si es largo, ¿se sube a YouTube o Vimeo? | Diseño | `src/pages/index.astro` (sección Quiénes somos) | ⏳ (pedido por Manolo, issue #25) |
 | Fotos de ambientes (cocinas, clósets, baños, comercios) hechas con sus materiales: la portada estilo Cosentino depende de ellas | Diseño | `src/assets/imagenes/ambientes/` | ⏳ |
 | ¿Cada diseño necesita página propia o basta con la cuadrícula con ampliación? | Catálogo | decisión `0004-modelo-del-catalogo.md` | ⏳ |
 | Qué catálogos de proveedores se publican completos (hoy hay 226 diseños; podrían ser hasta ~2,000) | Catálogo | `docs/catalogo-actual.md` | ⏳ |
