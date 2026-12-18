@@ -1,10 +1,14 @@
 ---
-// Página de cada tipo de material del menú (/melaminas, /mdf…). Decisiones 0002 y 0004.
-// Melaminas muestra todos los diseños con filtro por marca y color; los demás tipos, sus líneas por grupo.
+// Página de cada tipo de material del menú (/melaminas, /mdf…). Decisiones 0002 y 0004; rediseño de los
+// issues #26 y #27 (referencia Cosentino): portada partida con foto, líneas como muestras grandes por grupo,
+// muro de las marcas del tipo y banda para cotizar. Melaminas suma el explorador con filtros por marca y color.
+import { Image } from 'astro:assets';
 import Base from '@/layouts/Base.astro';
 import Migas from '@/components/Migas.astro';
+import Muestra from '@/components/Muestra.astro';
 import ExploradorDisenos from '@/components/ExploradorDisenos.astro';
-import FilaLinea from '@/components/FilaLinea.astro';
+import MuroMarcas from '@/components/MuroMarcas.astro';
+import CtaCotizar from '@/components/CtaCotizar.astro';
 import {
   obtenerTipos,
   obtenerLineas,
@@ -12,9 +16,11 @@ import {
   disenosParaExplorador,
   obtenerMarcas,
   tiendaDeMarca,
+  urlLinea,
   type Tipo,
 } from '@/lib/catalogo';
-import { obtenerSitio } from '@/lib/sitio';
+import { urlCotizar } from '@/lib/cotizar';
+import { obtenerSitio, obtenerInicio } from '@/lib/sitio';
 
 export async function getStaticPaths() {
   const tipos = await obtenerTipos();
@@ -23,14 +29,18 @@ export async function getStaticPaths() {
 
 const { tipo } = Astro.props as { tipo: Tipo };
 const sitio = await obtenerSitio();
+const inicio = await obtenerInicio();
 const lineas = await obtenerLineas(tipo.id);
 const grupos = agruparLineas(lineas);
 const disenos = await disenosParaExplorador(tipo.id);
 const esExplorador = tipo.id === 'melaminas' && disenos.length > 0;
-// Entrada a la tienda de cada marca que aparece en el filtro (/marcas/<marca>).
+const nombre = tipo.data.nombre;
+
+// Marcas con líneas en este tipo: muro de logos y, en melaminas, entrada a su tienda desde el filtro.
+const marcasDelTipo = (await obtenerMarcas()).filter((m) => lineas.some((l) => l.data.marca?.id === m.id));
 const tiendas = esExplorador
   ? await Promise.all(
-      (await obtenerMarcas())
+      marcasDelTipo
         .filter((m) => disenos.some((d) => d.marca === m.id))
         .map(async (marca) => ({
           marca,
@@ -38,61 +48,165 @@ const tiendas = esExplorador
         })),
     )
   : [];
+
+// Foto de la portada: la de la portada del inicio para este tipo o, si no hay, la de su primera línea con foto.
+const foto =
+  inicio.portada.find((p) => p.enlace === `/${tipo.id}`) ??
+  (() => {
+    const l = lineas.find((x) => x.data.imagen);
+    return l?.data.imagen ? { imagen: l.data.imagen, descripcion: `${nombre}: ${l.data.nombre}` } : null;
+  })();
+
+const resumenCifras = [
+  lineas.length > 0 && `${lineas.length} ${lineas.length === 1 ? 'línea' : 'líneas'}`,
+  disenos.length > 0 && `${disenos.length} diseños`,
+  marcasDelTipo.length > 0 && `${marcasDelTipo.length} ${marcasDelTipo.length === 1 ? 'marca' : 'marcas'}`,
+].filter(Boolean);
+
 const descripcion =
   tipo.data.descripcion ||
   (esExplorador
     ? `${disenos.length} diseños de melamina de ${new Set(disenos.map((d) => d.marca)).size} marcas en ${sitio.nombre}. Filtra por marca y color y cotiza en tu sucursal.`
-    : `${tipo.data.nombre} en ${sitio.nombre}: ${lineas
-        .map((l) => l.data.nombre)
-        .slice(0, 6)
-        .join(', ')}. Cotiza en Torreón, Gómez Palacio y Durango.`);
+    : lineas.length > 0
+      ? `${nombre} en ${sitio.nombre}: ${lineas
+          .map((l) => l.data.nombre)
+          .slice(0, 6)
+          .join(', ')}. Cotiza en Torreón, Gómez Palacio y Durango.`
+      : `${nombre} en ${sitio.nombre}. Pregúntanos por lo que buscas y te decimos si lo tenemos en existencia.`);
+const intro =
+  tipo.data.descripcion ||
+  (esExplorador
+    ? 'Busca por marca o por color y abre cada diseño para verlo en grande. Si no lo encuentras, pregúntanos: tenemos más de lo que está publicado.'
+    : lineas.length > 0
+      ? 'Elige una línea para ver sus medidas, espesores y diseños. Si no encuentras lo que buscas, pregúntanos.'
+      : 'Estamos preparando esta sección del catálogo. Mientras tanto, pregúntanos por lo que buscas y te decimos si lo tenemos en existencia.');
+// Si casi todos los grupos tienen una sola línea, se muestran juntas en una cuadrícula
+// con el grupo en el renglón técnico (evita una columna larga de títulos con una tarjeta cada uno).
+const plano = grupos.length > 1 && lineas.length / grupos.length < 2;
+const etiquetaLinea = (l: (typeof lineas)[number]) =>
+  l.data.ficha
+    .slice(0, 2)
+    .map((f) => `${f.dato} ${f.valor}`)
+    .join(' · ');
 ---
 
-<Base titulo={tipo.data.nombre} descripcion={descripcion}>
-  <Migas items={[{ texto: tipo.data.nombre }]} />
-  <div class="contenedor pt-8 pb-20">
-    <header class="max-w-3xl">
-      <h1 class="canto text-4xl sm:text-5xl">{tipo.data.nombre}</h1>
-      {tipo.data.descripcion && <p class="mt-5 text-lg text-suave">{tipo.data.descripcion}</p>}
-      {lineas.length > 0 && !esExplorador && (
-        <p class="dato-tecnico mt-5 text-suave">
-          {lineas.length} {lineas.length === 1 ? 'línea' : 'líneas'}
-        </p>
-      )}
-    </header>
+<Base titulo={nombre} descripcion={descripcion}>
+  <Migas items={[{ texto: nombre }]} />
 
-    {esExplorador && (
-      <div class="mt-10">
-        <ExploradorDisenos disenos={disenos} variante="cuadricula" tiendas={tiendas} />
-        <h2 class="mt-20 text-2xl sm:text-3xl">Las {lineas.length} líneas de melamina</h2>
+  <!-- Portada partida: texto y foto -->
+  <section class="contenedor grid gap-10 pt-6 pb-16 lg:grid-cols-2 lg:items-center lg:gap-16 lg:pb-20">
+    <div>
+      <h1 class="canto text-5xl sm:text-6xl">{nombre}</h1>
+      <p class="mt-6 max-w-[48ch] text-lg text-suave sm:text-xl">{intro}</p>
+      {resumenCifras.length > 0 && <p class="dato-tecnico mt-6 text-suave">{resumenCifras.join(' · ')}</p>}
+      <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3">
+        <a href={urlCotizar(`tipo-${tipo.id}`, nombre)} class="boton">
+          Cotizar {nombre}
+        </a>
+        {lineas.length > 0 && (
+          <a href={esExplorador ? '#disenos' : '#lineas'} class="boton-secundario">
+            {esExplorador ? 'Ver los diseños' : 'Ver las líneas'} <span aria-hidden="true">↓</span>
+          </a>
+        )}
+      </div>
+    </div>
+    {foto ? (
+      <Image
+        src={foto.imagen}
+        alt={foto.descripcion}
+        widths={[640, 960, 1400]}
+        sizes="(min-width: 1024px) 50vw, 100vw"
+        loading="eager"
+        class="aspect-[4/3] w-full object-cover lg:aspect-[5/4]"
+      />
+    ) : (
+      <div class="grid aspect-[4/3] place-items-center bg-borde text-suave lg:aspect-[5/4]">
+        Foto pendiente
       </div>
     )}
+  </section>
 
-    {lineas.length === 0 ? (
-      <div class="mt-10 max-w-2xl border-t border-borde pt-8">
-        <p class="text-lg">Estamos preparando esta sección del catálogo.</p>
-        <p class="mt-3 text-suave">
-          Mientras tanto, pregúntanos por lo que buscas y te decimos si lo tenemos en existencia.
-        </p>
-        <a href="/contacto" class="boton mt-6">
-          Preguntar por un producto
-        </a>
+  {esExplorador && (
+    <section id="disenos" class="scroll-mt-28 bg-fondo-alt py-16 lg:py-20" aria-labelledby="titulo-disenos">
+      <div class="contenedor">
+        <h2 id="titulo-disenos" class="text-3xl sm:text-4xl">
+          Encuentra tu diseño
+        </h2>
+        <div class="mt-8">
+          <ExploradorDisenos disenos={disenos} variante="cuadricula" tiendas={tiendas} />
+        </div>
       </div>
-    ) : (
-      grupos.map((g) => (
-        <section class="mt-12" aria-labelledby={g.nombre ? `grupo-${g.nombre}` : undefined}>
-          {g.nombre && grupos.length > 1 && (
-            <h2 id={`grupo-${g.nombre}`} class="border-b border-borde pb-3 text-2xl">
-              {g.nombre}
-            </h2>
-          )}
-          <ul class="divide-y divide-borde">
-            {g.lineas.map((l) => (
-              <FilaLinea linea={l} />
+    </section>
+  )}
+
+  {lineas.length > 0 && (
+    <section id="lineas" class="scroll-mt-28 py-16 lg:py-20" aria-labelledby="titulo-lineas">
+      <div class="contenedor">
+        <h2 id="titulo-lineas" class="text-3xl sm:text-4xl">
+          {esExplorador ? `Las ${lineas.length} líneas de melamina` : `Líneas de ${nombre}`}
+        </h2>
+        {plano ? (
+          <ul class="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+            {lineas.map((l) => (
+              <li>
+                <Muestra
+                  nombre={l.data.nombre}
+                  detalle={[l.data.grupo, etiquetaLinea(l)].filter(Boolean).join(' · ') || undefined}
+                  resumen={l.data.resumen}
+                  imagen={l.data.imagen}
+                  href={urlLinea(l)}
+                  forma="horizontal"
+                  sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 100vw"
+                  accion="Ver línea"
+                />
+              </li>
             ))}
           </ul>
-        </section>
-      ))
-    )}
-  </div>
+        ) : (
+          grupos.map((g) => (
+            <div class="mt-12 first-of-type:mt-10">
+              {g.nombre && grupos.length > 1 && (
+                <h3 class="border-b border-borde pb-3 text-xl sm:text-2xl">{g.nombre}</h3>
+              )}
+              <ul class="mt-6 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+                {g.lineas.map((l) => (
+                  <li>
+                    <Muestra
+                      nombre={l.data.nombre}
+                      detalle={etiquetaLinea(l) || undefined}
+                      resumen={l.data.resumen}
+                      imagen={l.data.imagen}
+                      href={urlLinea(l)}
+                      forma="horizontal"
+                      sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 100vw"
+                      accion="Ver línea"
+                      titulo={g.nombre && grupos.length > 1 ? 'p' : 'h3'}
+                    />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        )}
+      </div>
+    </section>
+  )}
+
+  {marcasDelTipo.length > 0 && (
+    <div class="border-t border-borde">
+      <MuroMarcas
+        marcas={marcasDelTipo}
+        titulo={`Marcas de ${nombre}`}
+        texto="Entra a cada marca para ver todo lo que tenemos de ella."
+        id="titulo-marcas-tipo"
+      />
+    </div>
+  )}
+
+  <CtaCotizar
+    titulo={`Cotiza ${nombre}`}
+    texto="Dinos qué línea, diseño, espesor y cuántas piezas necesitas. Te respondemos con precio y existencia en la sucursal que te quede mejor."
+    origen={`tipo-${tipo.id}`}
+    producto={nombre}
+  />
 </Base>

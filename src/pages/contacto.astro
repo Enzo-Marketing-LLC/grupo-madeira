@@ -1,7 +1,9 @@
 ---
-// Contacto: formulario de cotización y las 4 sucursales (docs/referencia-sitio-actual.md).
+// Contacto (issues #28 y #29): el único formulario del sitio y las sucursales en tarjetas ordenadas.
+// Las demás páginas enlazan aquí con ?origen=<form del CRM>&producto=<lo que se cotiza> (src/lib/cotizar.ts).
 import Base from '@/layouts/Base.astro';
 import Migas from '@/components/Migas.astro';
+import Icono from '@/components/Icono.astro';
 import IconoWhatsApp from '@/components/IconoWhatsApp.astro';
 import FormularioContacto from '@/components/FormularioContacto.astro';
 import { obtenerSitio, enlaceWhatsApp, formatoTelefono } from '@/lib/sitio';
@@ -10,6 +12,7 @@ const sitio = await obtenerSitio();
 const whatsapp = enlaceWhatsApp(sitio.whatsapp, sitio.mensajeWhatsapp);
 const mapa = (direccion: string) =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${sitio.nombre}, ${direccion}`)}`;
+const telefonoPrincipal = sitio.telefono || sitio.sucursales[0]?.telefonos[0] || '';
 ---
 
 <Base
@@ -17,46 +20,151 @@ const mapa = (direccion: string) =>
   descripcion={`Cotiza con ${sitio.nombre}: matriz en Torreón y sucursales en Gómez Palacio y Durango. Teléfonos, correo y cómo llegar.`}
 >
   <Migas items={[{ texto: 'Contacto' }]} />
-  <div class="contenedor grid gap-12 pt-8 pb-20 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
-    <div>
+
+  <section
+    class="contenedor grid gap-12 pt-8 pb-20 lg:grid-cols-[1fr_1.25fr] lg:gap-20"
+    aria-label="Cotización"
+  >
+    <div class="lg:pt-6">
       <h1 class="canto text-4xl sm:text-5xl">Contacto</h1>
-      <p class="mt-5 max-w-[52ch] text-lg text-suave">
+      <p class="mt-6 max-w-[44ch] text-xl text-suave">
         Cuéntanos qué material o servicio necesitas y te respondemos con precio y existencia en la sucursal
         que te quede mejor.
       </p>
-      {whatsapp && (
-        <a href={whatsapp} target="_blank" rel="noopener" data-evento="whatsapp" class="boton mt-6">
-          <IconoWhatsApp clase="size-5" /> Escríbenos por WhatsApp
-        </a>
-      )}
 
-      <h2 class="mt-12 text-2xl">Sucursales</h2>
-      <ul class="mt-4 border-t border-borde">
+      <ul class="mt-10 border-t border-borde">
+        {whatsapp && (
+          <li class="border-b border-borde">
+            <a
+              href={whatsapp}
+              target="_blank"
+              rel="noopener"
+              data-evento="whatsapp"
+              class="group flex min-h-16 items-center gap-4"
+            >
+              <IconoWhatsApp clase="size-6 text-marca" />
+              <span class="font-semibold group-hover:underline">Escríbenos por WhatsApp</span>
+            </a>
+          </li>
+        )}
+        {telefonoPrincipal && (
+          <li class="border-b border-borde">
+            <a
+              href={`tel:+52${telefonoPrincipal}`}
+
+              class="group flex min-h-16 items-center gap-4"
+            >
+              <Icono nombre="telefono" clase="size-6 text-marca" />
+              <span>
+                <span class="block font-semibold group-hover:underline">Llámanos</span>
+                <span class="dato-tecnico block text-base text-suave">
+                  {formatoTelefono(telefonoPrincipal)}
+                </span>
+              </span>
+            </a>
+          </li>
+        )}
+        {sitio.email && (
+          <li class="border-b border-borde">
+            <a href={`mailto:${sitio.email}`} class="group flex min-h-16 items-center gap-4">
+              <Icono nombre="correo" clase="size-6 text-marca" />
+              <span>
+                <span class="block font-semibold group-hover:underline">Escríbenos un correo</span>
+                <span class="block text-suave">{sitio.email}</span>
+              </span>
+            </a>
+          </li>
+        )}
+        <li class="border-b border-borde">
+          <a href="#sucursales" class="group flex min-h-16 items-center gap-4">
+            <Icono nombre="ubicacion" clase="size-6 text-marca" />
+            <span class="font-semibold group-hover:underline">
+              Visítanos en una de nuestras {sitio.sucursales.length} sucursales
+            </span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div id="cotizar" class="scroll-mt-32">
+      <p class="dato-tecnico mb-3 hidden text-suave" data-cotizando>
+        Cotizando: <span class="text-base font-semibold text-tinta" data-cotizando-producto></span>
+      </p>
+      <FormularioContacto form="contacto" titulo="Pide tu cotización" textoBoton="Enviar cotización" />
+    </div>
+  </section>
+
+  <section id="sucursales" class="scroll-mt-28 bg-fondo-alt py-20" aria-labelledby="titulo-sucursales">
+    <div class="contenedor">
+      <h2 id="titulo-sucursales" class="text-3xl sm:text-4xl">
+        Sucursales
+      </h2>
+      <ul class="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 xl:grid-cols-4">
         {sitio.sucursales.map((s) => (
-          <li class="border-b border-borde py-5">
-            <p class="font-semibold">{s.nombre}</p>
-            <p class="mt-1 text-suave">{s.direccion}</p>
-            <div class="mt-3 flex flex-wrap gap-x-6 gap-y-2">
-              {s.telefonos.map((t) => (
-                <a href={`tel:+52${t}`} class="dato-tecnico text-base underline underline-offset-4">
-                  {formatoTelefono(t)}
-                </a>
-              ))}
-              {s.correo && (
-                <a href={`mailto:${s.correo}`} class="underline underline-offset-4">
+          <li class="flex flex-col border-t-[3px] border-marca pt-6">
+            <h3 class="text-xl">{s.nombre}</h3>
+            <p class="mt-3 flex gap-3 text-suave">
+              <Icono nombre="ubicacion" clase="mt-0.5 size-5 shrink-0" />
+              <span>{s.direccion}</span>
+            </p>
+            {s.telefonos.length > 0 && (
+              <ul class="mt-4 space-y-1">
+                {s.telefonos.map((t) => (
+                  <li class="flex items-center gap-3">
+                    <Icono nombre="telefono" clase="size-5 shrink-0 text-suave" />
+                    <a
+                      href={`tel:+52${t}`}
+
+                      class="dato-tecnico text-base underline-offset-4 hover:underline"
+                    >
+                      {formatoTelefono(t)}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {s.correo && (
+              <p class="mt-1 flex items-center gap-3">
+                <Icono nombre="correo" clase="size-5 shrink-0 text-suave" />
+                <a
+                  href={`mailto:${s.correo}`}
+
+                  class="break-all underline-offset-4 hover:underline"
+                >
                   {s.correo}
                 </a>
-              )}
-              <a href={mapa(s.direccion)} target="_blank" rel="noopener" class="underline underline-offset-4">
-                Cómo llegar
-              </a>
-            </div>
+              </p>
+            )}
+            <a href={mapa(s.direccion)} target="_blank" rel="noopener" class="boton-secundario mt-auto pt-4">
+              Cómo llegar <span aria-hidden="true">→</span>
+            </a>
           </li>
         ))}
       </ul>
     </div>
-    <div class="lg:pt-4">
-      <FormularioContacto form="contacto" titulo="Pide tu cotización" textoBoton="Enviar" />
-    </div>
-  </div>
+  </section>
 </Base>
+
+<script>
+  import { PATRON_ORIGEN } from '@/lib/cotizar';
+
+  // Llegada desde "Cotizar" en otra página: conserva el origen para el CRM y prellena el mensaje.
+  const params = new URL(location.href).searchParams;
+  const formulario = document.querySelector<HTMLFormElement>('#cotizar form');
+  const origen = params.get('origen') ?? '';
+  const producto = (params.get('producto') ?? '').slice(0, 120);
+  if (formulario && PATRON_ORIGEN.test(origen)) {
+    const campo = formulario.querySelector<HTMLInputElement>('input[name="form"]');
+    if (campo) campo.value = origen;
+  }
+  if (formulario && producto) {
+    const mensaje = formulario.querySelector<HTMLTextAreaElement>('textarea[name="message"]');
+    if (mensaje && !mensaje.value) mensaje.value = `Me interesa: ${producto}\nMedidas o piezas: \nSucursal: `;
+    const aviso = document.querySelector<HTMLElement>('[data-cotizando]');
+    const texto = document.querySelector<HTMLElement>('[data-cotizando-producto]');
+    if (aviso && texto) {
+      texto.textContent = producto;
+      aviso.classList.remove('hidden');
+    }
+  }
+</script>

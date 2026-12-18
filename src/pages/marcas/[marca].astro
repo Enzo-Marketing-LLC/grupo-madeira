@@ -8,7 +8,8 @@ import Migas from '@/components/Migas.astro';
 import Muestra from '@/components/Muestra.astro';
 import FilaLinea from '@/components/FilaLinea.astro';
 import LogoMarca from '@/components/LogoMarca.astro';
-import FormularioContacto from '@/components/FormularioContacto.astro';
+import CtaCotizar from '@/components/CtaCotizar.astro';
+import { urlCotizar } from '@/lib/cotizar';
 import IconoWhatsApp from '@/components/IconoWhatsApp.astro';
 import Icono from '@/components/Icono.astro';
 import {
@@ -107,7 +108,7 @@ const jsonLd = {
             {disenos.length > 0 && `, ${disenos.length} diseños`}
           </p>
           <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 lg:mt-auto lg:pt-8">
-            <a href="#cotizar" class="boton-tienda">
+            <a href={urlCotizar(`marca-${marca.id}`, nombre)} class="boton-tienda">
               Cotizar {nombre}
             </a>
             {whatsapp && (
@@ -223,26 +224,12 @@ const jsonLd = {
       ))}
     </div>
 
-    <section
-      id="cotizar"
-      class="contenedor grid gap-10 border-t border-borde py-16 lg:grid-cols-[1fr_1.1fr] lg:gap-16"
-      aria-labelledby="titulo-cotizar"
-    >
-      <div>
-        <h2 id="titulo-cotizar" class="text-2xl sm:text-3xl">
-          Cotiza {nombre}
-        </h2>
-        <p class="mt-4 max-w-[52ch] text-suave">
-          Dinos qué línea o diseño de {nombre} buscas, cuántas piezas y en qué sucursal te queda mejor
-          recogerlo. Te respondemos con precio y existencia.
-        </p>
-      </div>
-      <FormularioContacto
-        form={`marca-${marca.id}`}
-        textoBoton="Enviar cotización"
-        mensajePorDefecto={`Me interesa ${nombre}. Línea o diseño: \nPiezas: \nSucursal: `}
-      />
-    </section>
+    <CtaCotizar
+      titulo={`Cotiza ${nombre}`}
+      texto={`Dinos qué línea o diseño de ${nombre} buscas, cuántas piezas y en qué sucursal te queda mejor recogerlo. Te respondemos con precio y existencia.`}
+      origen={`marca-${marca.id}`}
+      producto={nombre}
+    />
 
     {otras.length > 0 && (
       <section class="bg-fondo-alt py-14" aria-labelledby="titulo-otras">
