@@ -78,7 +78,7 @@ const whatsapp = enlaceWhatsApp(sitio.whatsapp, sitio.mensajeWhatsapp);
         >
           <Icono nombre="buscar" clase="size-6 xl:size-5" />
         </button>
-        <a href="/contacto" class="boton boton-encabezado hidden xl:inline-flex">
+        <a href="/contacto" class="boton-encabezado hidden xl:inline-flex">
           Cotizar
         </a>
       </div>
@@ -220,14 +220,37 @@ const whatsapp = enlaceWhatsApp(sitio.whatsapp, sitio.mensajeWhatsapp);
   .enlace-menu[aria-current='page'] {
     border-bottom-color: var(--color-acento);
   }
+  /* Cotizar como el «Dónde comprar» de Cosentino (pedido de Luis Alan, 2026-12-21, medido en su sitio):
+     pastilla de 32 px, 18 px a los lados, 13 px peso normal, sin borde. Gris claro con texto oscuro en la
+     barra sólida; blanco translúcido con texto blanco sobre la foto de la portada. */
   .boton-encabezado {
-    min-height: 2rem;
-    padding-inline: 1rem;
+    align-items: center;
+    justify-content: center;
+    height: 2rem;
+    padding-inline: 18px;
+    border-radius: 999px;
+    background: var(--color-gris-boton);
+    color: var(--color-tinta);
     font-size: 13px;
+    font-weight: 400;
+    white-space: nowrap;
+    transition:
+      background-color 0.2s,
+      color 0.2s;
   }
+  .boton-encabezado:hover {
+    background: var(--color-borde);
+  }
+  /* Sobre la foto: vidrio esmerilado como Cosentino, pero oscureciendo lo que queda detrás para que el
+     texto blanco tenga contraste ≥ 4.5 aun sobre las fotos claras de la portada. */
   .encabezado[data-estado='transparente'] .boton-encabezado {
-    background: #fff;
-    color: var(--color-marca);
+    background: rgb(255 255 255 / 0.12);
+    -webkit-backdrop-filter: blur(12px) brightness(0.5);
+    backdrop-filter: blur(12px) brightness(0.5);
+    color: white;
+  }
+  .encabezado[data-estado='transparente'] .boton-encabezado:hover {
+    background: rgb(255 255 255 / 0.28);
   }
 </style>
 

@@ -86,6 +86,8 @@ Escritorio (desde 1280 px):
 
 > **Ajuste del 2026-12-21 (Luis Alan):** al bajar, la barra pasa de 96 a **76 px** (no a 56 como Cosentino) para dejar ≈ 20 px libres bajo el texto del menú, como se ve en Cosentino, **sin cambiar el tamaño del logo ni la alineación del texto con su base**, que debe ser idéntica arriba de todo y al bajar.
 
+> **Ajuste del 2026-12-21 (Luis Alan): botón Cotizar del encabezado como el de Cosentino.** Pastilla (esquinas redondas: **única excepción** a las esquinas rectas del sitio), 32 px de alto, 18 px a los lados, 13 px peso normal, sin borde. En la barra sólida, gris claro `gris-boton` (#ecece8) con texto `tinta`; sobre la foto de la portada, vidrio esmerilado con texto blanco. Cosentino usa blanco translúcido al 24 %; aquí además se oscurece lo que queda detrás (`backdrop-filter: brightness(0.5)`) porque con las fotos claras el texto blanco quedaba con contraste de 2 a 3.9 y ahora queda entre 4.9 y 8.7.
+
 Móvil y tableta (menos de 1280 px; con 11 entradas no caben en una fila):
 
 - Una fila de 60 px: menú (tres líneas) a la izquierda, logo al centro, lupa a la derecha.
