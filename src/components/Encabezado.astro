@@ -177,11 +177,24 @@ const whatsapp = enlaceWhatsApp(sitio.whatsapp, sitio.mensajeWhatsapp);
       --fila: 96px;
       --logo: 32px;
     }
+    /* Al bajar (pedido de Luis Alan, 2026-12-21): como Cosentino, todo va centrado en la barra de 56 px:
+       el texto del menú queda a la mitad (~21 px libres abajo, igual que Cosentino), igual que la lupa y
+       Cotizar, y el logo baja a 24 px. La alineación con la base del logo aplica solo arriba de todo. */
     .encabezado.compacto {
       --fila: 56px;
+      --logo: 24px;
+    }
+    .encabezado.compacto .enlace-menu {
+      align-items: center;
+      padding-bottom: 0;
     }
     .fila-1 {
       height: var(--fila);
+    }
+    .logo-claro :global(img),
+    .logo-color :global(img) {
+      height: var(--logo);
+      transition: height 0.2s;
     }
     /* El texto del menú se apoya en la misma línea que la base del logo (pedido de Luis Alan en el PR del issue #23):
        el logo va centrado, así que su base queda a (fila − logo) / 2 del borde de abajo. */
@@ -195,6 +208,9 @@ const whatsapp = enlaceWhatsApp(sitio.whatsapp, sitio.mensajeWhatsapp);
   @media (min-width: 96rem) {
     .encabezado {
       --logo: 36px;
+    }
+    .encabezado.compacto {
+      --logo: 24px;
     }
   }
   .menu-fila {

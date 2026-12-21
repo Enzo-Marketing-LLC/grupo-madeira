@@ -84,6 +84,8 @@ Escritorio (desde 1280 px):
 
 > **Ajuste del 2026-12-15 (issue #23, Manolo: "lo quiero exactamente igual con mismas medidas"):** se toman las medidas del encabezado de Cosentino, medidas en su sitio a 1280, 1440 y 1920 px: barra de **96 px** (32 px arriba y abajo) que baja a 56 px al hacer scroll; menú a **13 px, peso normal**, agrupado al centro con **18 px** entre entradas (**32 px** desde 1440 px); Cotizar y lupa de **32 px** de alto; contenido de hasta 1650 px con 32 px de margen. Se conservan la tipografía (Archivo, un poco condensada para que quepan las 11 entradas desde 1280 px), los colores y las esquinas rectas de Madeira: el botón no es pastilla como el de Cosentino. Sustituye el reparto a lo ancho del ajuste anterior.
 
+> **Ajuste del 2026-12-21 (Luis Alan):** al bajar, la barra de 56 px se acomoda como la de Cosentino: el texto del menú va centrado en la barra (≈ 21 px libres abajo, antes 8–10 px) igual que la lupa y Cotizar, y el logo baja a 24 px. Arriba de todo no cambia: el texto se apoya en la base del logo.
+
 Móvil y tableta (menos de 1280 px; con 11 entradas no caben en una fila):
 
 - Una fila de 60 px: menú (tres líneas) a la izquierda, logo al centro, lupa a la derecha.
