@@ -1,0 +1,227 @@
+---
+// «Lo más nuevo» del inicio, como el carrusel de Novedades de Cosentino:
+// título con flecha, contador 01/05 con barra de avance y flechas, y tarjetas con la foto a sangre,
+// la marca (o el tipo), el nombre en mayúsculas, un botón «+» y la etiqueta «Nuevo».
+// Las líneas se eligen en el panel: Página de inicio → Lo más nuevo.
+import { Image } from 'astro:assets';
+import Icono from '@/components/Icono.astro';
+import { urlLinea, type Linea } from '@/lib/catalogo';
+
+interface Props {
+  titulo: string;
+  tarjetas: { linea: Linea; etiqueta: string; titulo: string }[];
+}
+const { titulo, tarjetas } = Astro.props;
+const total = String(tarjetas.length).padStart(2, '0');
+---
+
+{tarjetas.length > 0 && (
+  <section class="novedades py-20 lg:py-24" aria-labelledby="titulo-novedades" data-novedades>
+    <div class="contenedor">
+      <h2 id="titulo-novedades" class="flex items-end gap-4 text-3xl sm:text-5xl">
+        {titulo}
+        <svg
+          viewBox="0 0 40 24"
+          class="mb-1 h-5 w-9 shrink-0 sm:mb-2 sm:h-6 sm:w-10"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          aria-hidden="true"
+        >
+          <path d="M1 6h30v15M25 15l6 6 6-6" />
+        </svg>
+      </h2>
+
+      <div class="mt-10 flex items-end gap-8">
+        <div class="flex-1">
+          <p class="dato-tecnico" aria-live="polite">
+            <span data-actual>01</span>/{total}
+          </p>
+          <div class="mt-4 h-0.5 bg-borde" aria-hidden="true">
+            <div class="h-full w-1/4 bg-tinta transition-[margin,width] duration-200" data-progreso></div>
+          </div>
+        </div>
+        <div class="flex shrink-0 gap-2">
+          <button type="button" class="flecha-novedades" aria-label="Anterior" data-mover="-1" disabled>
+            <Icono nombre="flecha" clase="size-6 rotate-180" />
+          </button>
+          <button type="button" class="flecha-novedades" aria-label="Siguiente" data-mover="1">
+            <Icono nombre="flecha" clase="size-6" />
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pista mt-8" tabindex="0" aria-label={`${titulo}, desliza para ver más`} data-pista>
+      <ul class="fila">
+        {tarjetas.map((t) => (
+          <li>
+            <a href={urlLinea(t.linea)} class="tarjeta group">
+              {t.linea.data.imagen && (
+                <Image
+                  src={t.linea.data.imagen}
+                  alt=""
+                  widths={[480, 800, 1000]}
+                  sizes="(min-width: 1024px) 33vw, 85vw"
+                  class="absolute inset-0 -z-10 size-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                  loading="lazy"
+                />
+              )}
+              <span class="absolute inset-0 -z-10 bg-tinta/50" aria-hidden="true"></span>
+              <span class="text-[15px]">{t.etiqueta}</span>
+              <span class="titulo-tarjeta mt-3">{t.titulo}</span>
+              <span class="mas mt-auto" aria-hidden="true">
+                <svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="1.25">
+                  <path d="M12 4v16M4 12h16" />
+                </svg>
+              </span>
+              <span class="nuevo">Nuevo</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}
+
+<style>
+  .novedades {
+    container-type: inline-size;
+    --margen: var(--margen-pagina);
+    --hueco: 12px;
+  }
+  @media (min-width: 64rem) {
+    .novedades {
+      --hueco: 20px;
+    }
+  }
+  .pista {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--margen);
+    scrollbar-width: none;
+  }
+  .pista::-webkit-scrollbar {
+    display: none;
+  }
+  .fila {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 85cqw;
+    gap: var(--hueco);
+    width: max-content;
+    padding-inline: var(--margen);
+  }
+  /* Como Cosentino: tres tarjetas ocupan el ancho del contenido y la cuarta asoma por la orilla. */
+  @media (min-width: 48rem) {
+    .fila {
+      grid-auto-columns: calc((100cqw - 2 * var(--margen) - var(--hueco)) / 2);
+    }
+  }
+  @media (min-width: 64rem) {
+    .fila {
+      grid-auto-columns: calc((100cqw - 2 * var(--margen) - 2 * var(--hueco)) / 3);
+    }
+  }
+  .fila li {
+    scroll-snap-align: start;
+  }
+  .tarjeta {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    aspect-ratio: 6 / 5;
+    overflow: hidden;
+    padding: 2rem 2.5rem;
+    color: white;
+  }
+  @media (max-width: 39.99rem) {
+    .tarjeta {
+      aspect-ratio: 4 / 5;
+      padding: 1.5rem;
+    }
+  }
+  .titulo-tarjeta {
+    max-width: 18ch;
+    font-size: clamp(1.5rem, 2.2cqw, 2rem);
+    font-weight: 300;
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+  .mas {
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.25);
+    backdrop-filter: blur(8px);
+    transition: background-color 0.2s;
+  }
+  .tarjeta:hover .mas,
+  .tarjeta:focus-visible .mas {
+    background: rgb(255 255 255 / 0.4);
+  }
+  .nuevo {
+    position: absolute;
+    right: 2.5rem;
+    bottom: 2.5rem;
+    padding: 0.25rem 0.75rem;
+    background: white;
+    color: var(--color-tinta);
+    font-size: 14px;
+  }
+  @media (max-width: 39.99rem) {
+    .nuevo {
+      right: 1.5rem;
+      bottom: 1.5rem;
+    }
+  }
+  .flecha-novedades {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    color: var(--color-tinta);
+    transition: opacity 0.2s;
+  }
+  .flecha-novedades:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+</style>
+
+<script>
+  for (const seccion of document.querySelectorAll<HTMLElement>('[data-novedades]')) {
+    const pista = seccion.querySelector<HTMLElement>('[data-pista]')!;
+    const progreso = seccion.querySelector<HTMLElement>('[data-progreso]');
+    const actual = seccion.querySelector<HTMLElement>('[data-actual]');
+    const flechas = [...seccion.querySelectorAll<HTMLButtonElement>('[data-mover]')];
+    const tarjetas = [...pista.querySelectorAll<HTMLElement>('li')];
+    const paso = () => (tarjetas[1] ? tarjetas[1].offsetLeft - tarjetas[0].offsetLeft : pista.clientWidth);
+    const actualizar = () => {
+      const max = pista.scrollWidth - pista.clientWidth;
+      const avance = max > 0 ? pista.scrollLeft / max : 0;
+      const n = Math.min(tarjetas.length, Math.round(pista.scrollLeft / paso()) + 1);
+      if (actual)
+        actual.textContent = String(max - pista.scrollLeft <= 2 ? tarjetas.length : n).padStart(2, '0');
+      if (progreso) {
+        const visible = pista.scrollWidth ? pista.clientWidth / pista.scrollWidth : 1;
+        progreso.style.width = `${Math.min(100, visible * 100)}%`;
+        progreso.style.marginLeft = `${avance * (1 - Math.min(1, visible)) * 100}%`;
+      }
+      flechas.forEach((f) => {
+        f.disabled = f.dataset.mover === '-1' ? pista.scrollLeft <= 2 : pista.scrollLeft >= max - 2;
+      });
+    };
+    flechas.forEach((f) =>
+      f.addEventListener('click', () =>
+        pista.scrollBy({ left: Number(f.dataset.mover) * paso(), behavior: 'smooth' }),
+      ),
+    );
+    pista.addEventListener('scroll', actualizar, { passive: true });
+    addEventListener('resize', actualizar);
+    actualizar();
+  }
+</script>

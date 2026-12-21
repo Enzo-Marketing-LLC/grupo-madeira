@@ -132,6 +132,18 @@ export default config({
             itemLabel: (p) => p.fields.texto.value || 'Palabra',
           },
         ),
+        novedades: fields.array(
+          fields.object({
+            linea: fields.relationship({ label: 'Línea', collection: 'lineas', validation: { isRequired: true } }),
+            titulo: texto('Título de la tarjeta', {
+              description: 'Opcional. Vacío = nombre de la línea. Ej. «Gizir Technomatt: alto brillo sin huellas».',
+            }),
+          }),
+          {
+            label: 'Lo más nuevo (líneas recientes, de 3 a 8)',
+            itemLabel: (p) => p.fields.titulo.value || p.fields.linea.value || 'Línea',
+          },
+        ),
         galeria: fields.array(
           fields.object({
             imagen: fields.image({
