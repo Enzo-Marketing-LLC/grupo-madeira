@@ -189,6 +189,32 @@
           ]
         },
         {
+          "id": "novedades",
+          "nombre": "Lo más nuevo",
+          "descripcion": "Como «Novedades» de Cosentino: título con flecha, contador 01/05 con barra de avance y flechas, y tarjetas con la foto de la línea a sangre, la marca (o el tipo de material si no tiene marca), el nombre en mayúsculas, un botón «+» y la etiqueta «Nuevo». Cada tarjeta lleva a su línea.",
+          "codigo": "src/components/Novedades.astro",
+          "aviso": "cliente",
+          "nota": "Las 5 líneas son provisionales (se eligieron por tener foto de ambiente): falta que el cliente diga cuáles son realmente sus novedades.",
+          "valores": [
+            {
+              "tipo": "fijo",
+              "etiqueta": "Título",
+              "valor": "Lo más nuevo",
+              "archivo": "src/pages/index.astro"
+            },
+            {
+              "tipo": "lista",
+              "etiqueta": "Líneas",
+              "archivo": "src/content/ajustes/inicio.json",
+              "ruta": "novedades",
+              "campos": {
+                "linea": "Línea",
+                "titulo": "Título de la tarjeta (opcional)"
+              }
+            }
+          ]
+        },
+        {
           "id": "galeria",
           "nombre": "Galerías de inspiración",
           "descripcion": "Como la de Cosentino: pestañas por espacio (Todos los espacios, Cocinas, Clósets y vestidores, Recámaras, Baños, Otros interiores; solo salen las que tienen fotos), selector de vista de 4, 2 o 1 columna y una fila que se desliza con flechas y barra de avance. Al tocar una foto se abre el visor a pantalla completa con contador, zoom, flechas, descripción y miniaturas.",

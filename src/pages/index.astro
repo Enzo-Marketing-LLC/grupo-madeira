@@ -3,15 +3,17 @@
 // 1 Portada a sangre, limpia: solo fotos, un botón de cotizar y el indicador de material
 // 2 Quiénes somos con el área del video institucional (marcador mientras llega el video)
 // 3 Explorador de melaminas (marcas a la izquierda, muestras altas con flechas)
-// 4 Galería de inspiración (pestañas por espacio y visor) · 5 Marcas · 6 Cotizar.
+// 4 Lo más nuevo (carrusel de líneas recientes) · 5 Galería de inspiración (pestañas por espacio y visor)
+// 6 Marcas · 7 Cotizar.
 // Servicios y sucursales ya no van en el inicio: viven en /servicios y /contacto.
 import { Image } from 'astro:assets';
-import { getEntry } from 'astro:content';
+import { getEntry, getEntries } from 'astro:content';
 import Base from '@/layouts/Base.astro';
 import ExploradorDisenos from '@/components/ExploradorDisenos.astro';
 import MuroMarcas from '@/components/MuroMarcas.astro';
 import CtaCotizar from '@/components/CtaCotizar.astro';
 import GaleriaInspiracion from '@/components/GaleriaInspiracion.astro';
+import Novedades from '@/components/Novedades.astro';
 import { obtenerSitio, obtenerInicio } from '@/lib/sitio';
 import { disenosParaExplorador, obtenerMarcas, tiendaDeMarca } from '@/lib/catalogo';
 
@@ -25,6 +27,23 @@ const marcas = (
     (await obtenerMarcas()).map(async (m) => ((await tiendaDeMarca(m.id)).lineas.length > 0 ? m : null)),
   )
 ).filter((m) => m !== null);
+
+// «Lo más nuevo»: la etiqueta es la marca de la línea o, si no tiene, su tipo de material.
+const novedades = (
+  await Promise.all(
+    inicio.novedades.map(async (n) => {
+      const linea = await getEntry(n.linea);
+      if (!linea) return null;
+      const [marca] = linea.data.marca ? await getEntries([linea.data.marca]) : [];
+      const tipo = await getEntry(linea.data.tipo);
+      return {
+        linea,
+        etiqueta: marca?.data.nombre ?? tipo?.data.nombre ?? '',
+        titulo: n.titulo || linea.data.nombre,
+      };
+    }),
+  )
+).filter((n) => n !== null);
 
 const negocio = {
   '@context': 'https://schema.org',
@@ -149,21 +168,24 @@ const negocio = {
     </section>
   )}
 
-  <!-- 4 · Galería de inspiración (como Cosentino; fotos del sitio anterior) -->
+  <!-- 4 · Lo más nuevo (como Novedades de Cosentino) -->
+  <Novedades titulo="Lo más nuevo" tarjetas={novedades} />
+
+  <!-- 5 · Galería de inspiración (como Cosentino; fotos del sitio anterior) -->
   <GaleriaInspiracion
     fotos={inicio.galeria}
     titulo="Galerías de inspiración"
     texto="Algunos ejemplos de lo que puedes crear con Madeira."
   />
 
-  <!-- 5 · Marcas -->
+  <!-- 6 · Marcas -->
   <MuroMarcas
     marcas={marcas}
     titulo="Las marcas que manejamos"
     texto="Entra a cada marca para ver sus líneas y diseños."
   />
 
-  <!-- 6 · Cotizar -->
+  <!-- 7 · Cotizar -->
   <CtaCotizar titulo={inicio.ctaFinal.titulo} texto={inicio.ctaFinal.texto} origen="inicio" />
 </Base>
 

@@ -89,6 +89,10 @@ const inicio = defineCollection({
       portada: z
         .array(z.object({ texto: z.string(), enlace: z.string(), imagen: image(), descripcion: z.string() }))
         .default([]),
+      // «Lo más nuevo» (como Novedades de Cosentino): líneas del catálogo; el título es opcional (vacío = nombre de la línea).
+      novedades: z
+        .array(z.object({ linea: reference('lineas'), titulo: z.string().default('') }))
+        .default([]),
       // Galería de inspiración (como Cosentino): fotos de ambientes filtradas por espacio.
       galeria: z
         .array(z.object({ imagen: image(), descripcion: z.string(), espacio: z.enum(claves(ESPACIOS)) }))

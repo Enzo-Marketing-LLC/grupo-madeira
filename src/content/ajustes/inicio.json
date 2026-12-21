@@ -43,6 +43,28 @@
       "descripcion": "Cajón de cocina abierto con herrajes de extracción total (foto de fabricante)"
     }
   ],
+  "novedades": [
+    {
+      "linea": "gizir-technomatt",
+      "titulo": ""
+    },
+    {
+      "linea": "lambrin-wpc",
+      "titulo": ""
+    },
+    {
+      "linea": "placa-pvc-marmol",
+      "titulo": ""
+    },
+    {
+      "linea": "make-mirror",
+      "titulo": ""
+    },
+    {
+      "linea": "mademel",
+      "titulo": ""
+    }
+  ],
   "galeria": [
     {
       "imagen": "../../assets/imagenes/inspiracion/cocina-grafito-repisas-iluminadas.jpg",

@@ -37,6 +37,7 @@
 | Si **Madelam** también es marca propia (como Mademel) | `docs/brief.md` | ⏳ |
 | Vigencia y condiciones de "Envíos a todo México" | `docs/brief.md` | ⏳ |
 | Horarios de cada sucursal y número de WhatsApp | `src/content/ajustes/sitio.json` | ⏳ |
+| «Lo más nuevo» del inicio: cuáles líneas son realmente novedad (hoy, provisionales: Gizir Technomatt, Lambrín WPC, Placa PVC mármol, Make Mirror y Mademel, elegidas por tener foto de ambiente) y, si quieren, una frase por tarjeta | panel: Página de inicio → Lo más nuevo | ⏳ |
 | Galería de inspiración del inicio: confirmar que la licencia de las 12 fotos de banco (Adobe Stock y Shutterstock) de «La inspiración que necesitas» del sitio anterior cubre el sitio nuevo, y si hay fotos de proyectos propios para sumar o reemplazarlas | `src/assets/imagenes/inspiracion/` · panel: Página de inicio → Galería de inspiración | ⏳ |
 | Lista oficial de marcas que manejan, con logos en vector | `src/assets/imagenes/marcas/` | ⏳ |
 | Fichas técnicas en PDF por línea (el sitio actual tiene "Descargar ficha técnica") | `public/documentos/` | ⏳ |
