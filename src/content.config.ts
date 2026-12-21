@@ -4,7 +4,7 @@
 import { defineCollection, reference } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
-import { FAMILIAS_COLOR, ACABADOS } from './lib/familias';
+import { FAMILIAS_COLOR, ACABADOS, ESPACIOS } from './lib/familias';
 
 const seo = z
   .object({
@@ -70,6 +70,9 @@ const sitio = defineCollection({
   }),
 });
 
+const claves = <T extends Record<string, string>>(o: T) =>
+  Object.keys(o) as [keyof T & string, ...(keyof T & string)[]];
+
 const inicio = defineCollection({
   loader: glob({ pattern: 'inicio.json', base: './src/content/ajustes' }),
   schema: ({ image }) =>
@@ -85,6 +88,10 @@ const inicio = defineCollection({
       // Lista grande de la portada (decisión 0002): cada palabra enlaza a su página y cambia la foto de fondo.
       portada: z
         .array(z.object({ texto: z.string(), enlace: z.string(), imagen: image(), descripcion: z.string() }))
+        .default([]),
+      // Galería de inspiración (como Cosentino): fotos de ambientes filtradas por espacio.
+      galeria: z
+        .array(z.object({ imagen: image(), descripcion: z.string(), espacio: z.enum(claves(ESPACIOS)) }))
         .default([]),
       beneficios: z.array(z.object({ titulo: z.string(), texto: z.string() })).default([]),
       testimonios: z.array(z.object({ nombre: z.string(), texto: z.string() })).default([]),
@@ -119,9 +126,6 @@ const paginas = defineCollection({
 });
 
 // ---------- Catálogo (decisión 0004): tipos → líneas → diseños, y marcas ----------
-
-const claves = <T extends Record<string, string>>(o: T) =>
-  Object.keys(o) as [keyof T & string, ...(keyof T & string)[]];
 
 /** Tipos de material: las entradas de producto del menú (Melaminas, MDF…). URL: /<tipo> */
 const tipos = defineCollection({

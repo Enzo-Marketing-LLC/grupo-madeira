@@ -2,7 +2,8 @@
 // Inicio (decisión 0002, rediseño del issue #25 con más inspiración en Cosentino).
 // 1 Portada a sangre, limpia: solo fotos, un botón de cotizar y el indicador de material
 // 2 Quiénes somos con el área del video institucional (marcador mientras llega el video)
-// 3 Explorador de melaminas (marcas a la izquierda, muestras altas con flechas) · 4 Marcas · 5 Cotizar.
+// 3 Explorador de melaminas (marcas a la izquierda, muestras altas con flechas)
+// 4 Galería de inspiración (pestañas por espacio y visor) · 5 Marcas · 6 Cotizar.
 // Servicios y sucursales ya no van en el inicio: viven en /servicios y /contacto.
 import { Image } from 'astro:assets';
 import { getEntry } from 'astro:content';
@@ -10,6 +11,7 @@ import Base from '@/layouts/Base.astro';
 import ExploradorDisenos from '@/components/ExploradorDisenos.astro';
 import MuroMarcas from '@/components/MuroMarcas.astro';
 import CtaCotizar from '@/components/CtaCotizar.astro';
+import GaleriaInspiracion from '@/components/GaleriaInspiracion.astro';
 import { obtenerSitio, obtenerInicio } from '@/lib/sitio';
 import { disenosParaExplorador, obtenerMarcas, tiendaDeMarca } from '@/lib/catalogo';
 
@@ -147,14 +149,21 @@ const negocio = {
     </section>
   )}
 
-  <!-- 4 · Marcas -->
+  <!-- 4 · Galería de inspiración (como Cosentino; fotos del sitio anterior) -->
+  <GaleriaInspiracion
+    fotos={inicio.galeria}
+    titulo="Galerías de inspiración"
+    texto="Algunos ejemplos de lo que puedes crear con Madeira."
+  />
+
+  <!-- 5 · Marcas -->
   <MuroMarcas
     marcas={marcas}
     titulo="Las marcas que manejamos"
     texto="Entra a cada marca para ver sus líneas y diseños."
   />
 
-  <!-- 5 · Cotizar -->
+  <!-- 6 · Cotizar -->
   <CtaCotizar titulo={inicio.ctaFinal.titulo} texto={inicio.ctaFinal.texto} origen="inicio" />
 </Base>
 

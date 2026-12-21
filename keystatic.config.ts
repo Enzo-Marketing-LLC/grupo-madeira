@@ -132,6 +132,36 @@ export default config({
             itemLabel: (p) => p.fields.texto.value || 'Palabra',
           },
         ),
+        galeria: fields.array(
+          fields.object({
+            imagen: fields.image({
+              label: 'Foto',
+              description: 'Foto de un ambiente terminado, mínimo 1200 px de ancho. Se recorta en cuadrado.',
+              directory: 'src/assets/imagenes/inspiracion',
+              publicPath: '../../assets/imagenes/inspiracion/',
+              validation: { isRequired: true },
+            }),
+            descripcion: texto('Descripción de la foto', {
+              description: 'Se muestra al ampliar la foto y la leen quienes no ven la imagen.',
+              requerido: true,
+            }),
+            espacio: fields.select({
+              label: 'Espacio (pestaña)',
+              options: [
+                { label: 'Cocinas', value: 'cocinas' },
+                { label: 'Clósets y vestidores', value: 'closets' },
+                { label: 'Recámaras', value: 'recamaras' },
+                { label: 'Baños', value: 'banos' },
+                { label: 'Otros interiores', value: 'otros' },
+              ],
+              defaultValue: 'cocinas',
+            }),
+          }),
+          {
+            label: 'Galería de inspiración',
+            itemLabel: (p) => p.fields.descripcion.value || 'Foto',
+          },
+        ),
         beneficios: fields.array(
           fields.object({
             titulo: texto('Título', { requerido: true }),

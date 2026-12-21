@@ -1,0 +1,503 @@
+---
+// Galería de inspiración del inicio, como la de Cosentino:
+// pestañas por espacio, selector de vista (4, 2 o 1 columna), fila que se desliza hasta el borde
+// y visor a pantalla completa con contador, zoom, flechas, pie de foto y tira de miniaturas.
+// Las fotos y su espacio se editan en el panel: Página de inicio → Galería de inspiración.
+import { Image, getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Icono from '@/components/Icono.astro';
+import { ESPACIOS } from '@/lib/familias';
+
+interface Props {
+  fotos: { imagen: ImageMetadata; descripcion: string; espacio: keyof typeof ESPACIOS }[];
+  titulo: string;
+  texto?: string;
+}
+const { fotos, titulo, texto } = Astro.props;
+
+// Solo las pestañas que tienen fotos, en el orden de ESPACIOS.
+const pestanas = (Object.keys(ESPACIOS) as (keyof typeof ESPACIOS)[]).filter((e) =>
+  fotos.some((f) => f.espacio === e),
+);
+const grandes = await Promise.all(fotos.map((f) => getImage({ src: f.imagen, width: 1600, format: 'webp' })));
+const miniaturas = await Promise.all(
+  fotos.map((f) => getImage({ src: f.imagen, width: 160, height: 160, fit: 'cover', format: 'webp' })),
+);
+const vistas = [
+  { valor: '4', nombre: 'Cuatro columnas' },
+  { valor: '2', nombre: 'Dos columnas' },
+  { valor: '1', nombre: 'Una columna' },
+];
+---
+
+{fotos.length > 0 && (
+  <section class="galeria py-20 lg:py-28" aria-labelledby="titulo-galeria" data-galeria data-vista="4">
+    <div class="contenedor">
+      <h2 id="titulo-galeria" class="text-3xl sm:text-5xl">
+        {titulo}
+      </h2>
+      {texto && <p class="mt-4 max-w-2xl text-lg text-suave">{texto}</p>}
+
+      <div class="mt-10 flex items-end justify-between gap-6">
+        <div class="pestanas -mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0" role="group" aria-label="Espacios">
+          <ul class="flex gap-7 whitespace-nowrap">
+            <li>
+              <button type="button" class="pestana" data-espacio="todos" aria-pressed="true">
+                Todos los espacios
+              </button>
+            </li>
+            {pestanas.map((e) => (
+              <li>
+                <button type="button" class="pestana" data-espacio={e} aria-pressed="false">
+                  {ESPACIOS[e]}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="hidden shrink-0 gap-3 sm:flex" role="group" aria-label="Vista de la galería">
+          {vistas.map((v) => (
+            <button
+              type="button"
+              class="vista"
+              data-vista-boton={v.valor}
+              aria-pressed={v.valor === '4' ? 'true' : 'false'}
+              aria-label={v.nombre}
+              title={v.nombre}
+            >
+              <span class={`icono-vista icono-vista-${v.valor}`} aria-hidden="true"></span>
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <div class="pista mt-8" tabindex="0" aria-label={`${titulo}, desliza para ver más`} data-pista>
+      <ul class="rejilla">
+        {fotos.map((f, i) => (
+          <li data-foto={i} data-espacio={f.espacio}>
+            <button
+              type="button"
+              class="group block size-full overflow-hidden bg-borde"
+              aria-haspopup="dialog"
+              data-abrir={i}
+            >
+              <Image
+                src={f.imagen}
+                alt={f.descripcion}
+                widths={[480, 800, 1200]}
+                sizes="(min-width: 640px) 50vw, 85vw"
+                class="size-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                loading="lazy"
+              />
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="contenedor mt-8 flex items-center gap-6">
+      <div class="h-0.5 flex-1 bg-borde" aria-hidden="true">
+        <div class="h-full w-1/4 bg-tinta transition-[margin,width] duration-200" data-progreso></div>
+      </div>
+      <div class="flex gap-2">
+        <button type="button" class="flecha-galeria" aria-label="Fotos anteriores" data-mover="-1" disabled>
+          <Icono nombre="flecha" clase="size-5 rotate-180" />
+        </button>
+        <button type="button" class="flecha-galeria" aria-label="Más fotos" data-mover="1">
+          <Icono nombre="flecha" clase="size-5" />
+        </button>
+      </div>
+    </div>
+
+    <!-- Visor a pantalla completa -->
+    <dialog class="visor" aria-label={titulo} data-visor>
+      <div class="flex h-full flex-col">
+        <div class="flex items-center justify-between px-5 py-4 lg:px-10">
+          <p class="dato-tecnico text-white" aria-live="polite" data-contador></p>
+          <div class="flex gap-2">
+            <button type="button" class="boton-visor" aria-label="Acercar" aria-pressed="false" data-zoom>
+              <Icono nombre="ampliar" clase="size-6" />
+            </button>
+            <button type="button" class="boton-visor" aria-label="Cerrar" data-cerrar>
+              <Icono nombre="cerrar" clase="size-6" />
+            </button>
+          </div>
+        </div>
+
+        <figure class="relative flex min-h-0 flex-1 flex-col items-center justify-center px-12 sm:px-16 lg:px-24">
+          <div
+            class="marco-visor flex min-h-0 w-full flex-1 items-center justify-center overflow-hidden"
+            data-marco
+          >
+            <img src="" alt="" class="foto-visor max-h-full max-w-full object-contain" data-foto-grande />
+          </div>
+          <figcaption class="mt-4 min-h-6 text-center text-white" data-pie></figcaption>
+          <button
+            type="button"
+            class="boton-visor absolute top-1/2 left-0 -translate-y-1/2 sm:left-2 lg:left-6"
+            aria-label="Foto anterior"
+            data-paso="-1"
+          >
+            <Icono nombre="chevron" clase="size-8 rotate-180" />
+          </button>
+          <button
+            type="button"
+            class="boton-visor absolute top-1/2 right-0 -translate-y-1/2 sm:right-2 lg:right-6"
+            aria-label="Foto siguiente"
+            data-paso="1"
+          >
+            <Icono nombre="chevron" clase="size-8" />
+          </button>
+        </figure>
+
+        <ul
+          class="miniaturas flex justify-center-safe gap-2 overflow-x-auto px-5 py-5"
+          aria-label="Miniaturas"
+        >
+          {fotos.map((f, i) => (
+            <li data-miniatura={i}>
+              <button
+                type="button"
+                class="miniatura"
+                data-ir={i}
+                data-grande={grandes[i].src}
+                data-descripcion={f.descripcion}
+                aria-label={`Ver foto ${i + 1}: ${f.descripcion}`}
+              >
+                <img
+                  src={miniaturas[i].src}
+                  alt=""
+                  width="80"
+                  height="80"
+                  loading="lazy"
+                  class="size-full object-cover"
+                />
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </dialog>
+  </section>
+)}
+
+<style>
+  /* Margen igual al de .contenedor: la fila empieza alineada con el título y sale por la derecha. */
+  .galeria {
+    container-type: inline-size;
+    --margen: max(1.25rem, calc((100cqw - 1440px) / 2 + 1.25rem));
+    --hueco: 12px;
+    --columnas: 1;
+    --filas: 1;
+    --proporcion: 1 / 1;
+  }
+  @media (min-width: 64rem) {
+    .galeria {
+      --margen: max(2.5rem, calc((100cqw - 1440px) / 2 + 2.5rem));
+      --hueco: 16px;
+    }
+  }
+  @media (min-width: 40rem) {
+    .galeria[data-vista='4'] {
+      --columnas: 4;
+      --filas: 2;
+    }
+    .galeria[data-vista='2'] {
+      --columnas: 2;
+      --proporcion: 4 / 3;
+    }
+    .galeria[data-vista='1'] {
+      --columnas: 1;
+      --proporcion: 16 / 9;
+    }
+  }
+  .pista {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--margen);
+    scrollbar-width: none;
+  }
+  .pista::-webkit-scrollbar {
+    display: none;
+  }
+  .rejilla {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(var(--filas), auto);
+    grid-auto-columns: calc(
+      (100cqw - 2 * var(--margen) - (var(--columnas) - 1) * var(--hueco)) / var(--columnas)
+    );
+    gap: var(--hueco);
+    width: max-content;
+    padding-inline: var(--margen);
+  }
+  /* En el móvil, una fila con la siguiente foto asomando. */
+  @media (max-width: 39.99rem) {
+    .rejilla {
+      grid-auto-columns: 80cqw;
+    }
+  }
+  .rejilla li {
+    aspect-ratio: var(--proporcion);
+    scroll-snap-align: start;
+  }
+  .rejilla li[hidden] {
+    display: none;
+  }
+
+  .pestana {
+    padding-bottom: 2px;
+    border-bottom: 1px solid transparent;
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--color-tinta);
+    transition: border-color 0.2s;
+  }
+  .pestana:hover {
+    border-bottom-color: var(--color-borde);
+  }
+  .pestana[aria-pressed='true'] {
+    font-weight: 400;
+    border-bottom-color: var(--color-tinta);
+  }
+  .pestanas {
+    scrollbar-width: none;
+  }
+
+  .vista {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2.5rem;
+    border-bottom: 1px solid transparent;
+    color: var(--color-suave);
+  }
+  .vista:hover,
+  .vista[aria-pressed='true'] {
+    color: var(--color-tinta);
+  }
+  .vista[aria-pressed='true'] {
+    border-bottom-color: var(--color-tinta);
+  }
+  .icono-vista {
+    display: block;
+    width: 30px;
+    height: 30px;
+    border: 1px solid currentColor;
+  }
+  .icono-vista-4 {
+    background:
+      linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat,
+      linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat;
+  }
+  .icono-vista-2 {
+    background: linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat;
+  }
+
+  .flecha-galeria {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border: 1px solid var(--color-tinta);
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+  }
+  .flecha-galeria:hover:not(:disabled) {
+    background: var(--color-tinta);
+    color: #fff;
+  }
+  .flecha-galeria:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+
+  .visor {
+    width: 100vw;
+    max-width: none;
+    height: 100svh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    background: black;
+    color: white;
+  }
+  .visor::backdrop {
+    background: black;
+  }
+  .boton-visor {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    color: rgb(255 255 255 / 0.85);
+    transition: color 0.2s;
+  }
+  .boton-visor:hover {
+    color: white;
+  }
+  .boton-visor:focus-visible,
+  .miniatura:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 2px;
+  }
+  .marco-visor {
+    cursor: zoom-in;
+  }
+  .marco-visor.zoom {
+    cursor: zoom-out;
+  }
+  .foto-visor {
+    transition: transform 0.3s;
+  }
+  .miniaturas {
+    scrollbar-width: none;
+  }
+  .miniatura {
+    display: block;
+    width: 64px;
+    height: 64px;
+    opacity: 0.5;
+    border: 2px solid transparent;
+    transition: opacity 0.2s;
+  }
+  @media (min-width: 64rem) {
+    .miniatura {
+      width: 80px;
+      height: 80px;
+    }
+  }
+  .miniatura:hover {
+    opacity: 0.85;
+  }
+  .miniatura[aria-current='true'] {
+    opacity: 1;
+    border-color: white;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .foto-visor {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  for (const galeria of document.querySelectorAll<HTMLElement>('[data-galeria]')) {
+    const fotos = [...galeria.querySelectorAll<HTMLLIElement>('[data-foto]')];
+    const pestanas = [...galeria.querySelectorAll<HTMLButtonElement>('[data-espacio]')].filter(
+      (b) => b.tagName === 'BUTTON',
+    );
+    const vistas = [...galeria.querySelectorAll<HTMLButtonElement>('[data-vista-boton]')];
+    const pista = galeria.querySelector<HTMLElement>('[data-pista]')!;
+    const progreso = galeria.querySelector<HTMLElement>('[data-progreso]');
+    const flechas = [...galeria.querySelectorAll<HTMLButtonElement>('[data-mover]')];
+
+    // Barra de avance y flechas, como el carril de melaminas.
+    const actualizar = () => {
+      const max = pista.scrollWidth - pista.clientWidth;
+      const visible = pista.scrollWidth ? pista.clientWidth / pista.scrollWidth : 1;
+      const avance = max > 0 ? pista.scrollLeft / max : 0;
+      if (progreso) {
+        progreso.style.width = `${Math.min(100, visible * 100)}%`;
+        progreso.style.marginLeft = `${avance * (1 - Math.min(1, visible)) * 100}%`;
+      }
+      flechas.forEach((f) => {
+        f.disabled = f.dataset.mover === '-1' ? pista.scrollLeft <= 2 : pista.scrollLeft >= max - 2;
+      });
+    };
+    flechas.forEach((f) =>
+      f.addEventListener('click', () =>
+        pista.scrollBy({ left: Number(f.dataset.mover) * pista.clientWidth * 0.75, behavior: 'smooth' }),
+      ),
+    );
+    pista.addEventListener('scroll', actualizar, { passive: true });
+    addEventListener('resize', actualizar);
+
+    pestanas.forEach((p) =>
+      p.addEventListener('click', () => {
+        const espacio = p.dataset.espacio;
+        pestanas.forEach((b) => b.setAttribute('aria-pressed', String(b === p)));
+        fotos.forEach((f) => (f.hidden = espacio !== 'todos' && f.dataset.espacio !== espacio));
+        pista.scrollLeft = 0;
+        actualizar();
+      }),
+    );
+    vistas.forEach((v) =>
+      v.addEventListener('click', () => {
+        galeria.dataset.vista = v.dataset.vistaBoton;
+        vistas.forEach((b) => b.setAttribute('aria-pressed', String(b === v)));
+        pista.scrollLeft = 0;
+        actualizar();
+      }),
+    );
+    actualizar();
+
+    // Visor: recorre solo las fotos de la pestaña elegida.
+    const visor = galeria.querySelector<HTMLDialogElement>('[data-visor]')!;
+    const grande = visor.querySelector<HTMLImageElement>('[data-foto-grande]')!;
+    const marco = visor.querySelector<HTMLElement>('[data-marco]')!;
+    const pie = visor.querySelector<HTMLElement>('[data-pie]')!;
+    const contador = visor.querySelector<HTMLElement>('[data-contador]')!;
+    const zoom = visor.querySelector<HTMLButtonElement>('[data-zoom]')!;
+    const miniaturas = [...visor.querySelectorAll<HTMLButtonElement>('[data-ir]')];
+    let actual = 0;
+
+    const visibles = () => fotos.filter((f) => !f.hidden).map((f) => Number(f.dataset.foto));
+    const acercar = (si: boolean) => {
+      marco.classList.toggle('zoom', si);
+      grande.style.transform = si ? 'scale(2)' : '';
+      zoom.setAttribute('aria-pressed', String(si));
+      zoom.setAttribute('aria-label', si ? 'Alejar' : 'Acercar');
+    };
+    const mostrar = (i: number) => {
+      actual = i;
+      const lista = visibles();
+      const m = miniaturas[i];
+      acercar(false);
+      grande.src = m.dataset.grande!;
+      grande.alt = m.dataset.descripcion!;
+      pie.textContent = m.dataset.descripcion!;
+      contador.textContent = `${lista.indexOf(i) + 1} / ${lista.length}`;
+      miniaturas.forEach((b, j) => {
+        b.parentElement!.hidden = !lista.includes(j);
+        if (j === i) {
+          b.setAttribute('aria-current', 'true');
+          b.scrollIntoView({ block: 'nearest', inline: 'center' });
+        } else b.removeAttribute('aria-current');
+      });
+    };
+    const paso = (d: number) => {
+      const lista = visibles();
+      mostrar(lista[(lista.indexOf(actual) + d + lista.length) % lista.length]);
+    };
+
+    galeria.querySelectorAll<HTMLButtonElement>('[data-abrir]').forEach((b) =>
+      b.addEventListener('click', () => {
+        visor.showModal();
+        mostrar(Number(b.dataset.abrir));
+      }),
+    );
+    visor.addEventListener('close', () => {
+      acercar(false);
+      galeria.querySelector<HTMLButtonElement>(`[data-abrir="${actual}"]`)?.focus();
+    });
+    visor.querySelector('[data-cerrar]')!.addEventListener('click', () => visor.close());
+    visor
+      .querySelectorAll<HTMLButtonElement>('[data-paso]')
+      .forEach((b) => b.addEventListener('click', () => paso(Number(b.dataset.paso))));
+    miniaturas.forEach((b) => b.addEventListener('click', () => mostrar(Number(b.dataset.ir))));
+    zoom.addEventListener('click', () => acercar(!marco.classList.contains('zoom')));
+    marco.addEventListener('click', () => acercar(!marco.classList.contains('zoom')));
+    marco.addEventListener('mousemove', (e) => {
+      if (!marco.classList.contains('zoom')) return;
+      const r = marco.getBoundingClientRect();
+      grande.style.transformOrigin = `${((e.clientX - r.left) / r.width) * 100}% ${((e.clientY - r.top) / r.height) * 100}%`;
+    });
+    visor.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') paso(-1);
+      if (e.key === 'ArrowRight') paso(1);
+    });
+  }
+</script>

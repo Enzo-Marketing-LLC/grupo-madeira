@@ -189,6 +189,39 @@
           ]
         },
         {
+          "id": "galeria",
+          "nombre": "Galerías de inspiración",
+          "descripcion": "Como la de Cosentino: pestañas por espacio (Todos los espacios, Cocinas, Clósets y vestidores, Recámaras, Baños, Otros interiores; solo salen las que tienen fotos), selector de vista de 4, 2 o 1 columna y una fila que se desliza con flechas y barra de avance. Al tocar una foto se abre el visor a pantalla completa con contador, zoom, flechas, descripción y miniaturas.",
+          "codigo": "src/components/GaleriaInspiracion.astro",
+          "aviso": "cliente",
+          "nota": "Las 12 fotos vienen de «La inspiración que necesitas» del sitio anterior (fotos de banco de imágenes); falta que el cliente confirme que su licencia cubre el sitio nuevo.",
+          "valores": [
+            {
+              "tipo": "fijo",
+              "etiqueta": "Título",
+              "valor": "Galerías de inspiración",
+              "archivo": "src/pages/index.astro"
+            },
+            {
+              "tipo": "fijo",
+              "etiqueta": "Texto",
+              "valor": "Algunos ejemplos de lo que puedes crear con Madeira.",
+              "archivo": "src/pages/index.astro"
+            },
+            {
+              "tipo": "lista",
+              "etiqueta": "Fotos",
+              "archivo": "src/content/ajustes/inicio.json",
+              "ruta": "galeria",
+              "campos": {
+                "imagen": "Foto",
+                "descripcion": "Descripción",
+                "espacio": "Espacio (pestaña)"
+              }
+            }
+          ]
+        },
+        {
           "id": "marcas",
           "nombre": "Marcas",
           "descripcion": "Logos de las marcas con productos publicados; cada uno entra a la tienda de la marca.",
