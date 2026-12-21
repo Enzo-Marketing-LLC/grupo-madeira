@@ -209,19 +209,41 @@ const whatsapp = enlaceWhatsApp(sitio.whatsapp, sitio.mensajeWhatsapp);
       --logo: 36px;
     }
   }
+  /* Tamaño del menú según el ancho disponible (pedido de Luis Alan, 2026-12-21: «un poco más grande sin que se
+     empalme»). Antes era 13 px fijo. Medido para que las 11 entradas quepan en una fila con aire:
+     1280 px → 13.5 px · 1366 → 14 · 1536 → 15 · 1920 → 16 (Cosentino usa 15–16 con menos entradas). */
   .menu-fila {
-    gap: 14px;
+    --tam-menu: 13.5px;
+    gap: 12px;
   }
   .enlace-menu {
     /* Cuánto baja el texto para que la base de las letras (no su caja) coincida con la base de «Madeira»
-       del logo. Medido en píxeles sobre capturas a 1280 y 1440 px, arriba y al bajar. */
-    --descenso: 4px;
-    font-size: 13px;
+       del logo. Es proporcional al tamaño (4 px a 13 px); medido en píxeles arriba y al bajar. */
+    --descenso: calc(var(--tam-menu) * 4 / 13);
+    font-size: var(--tam-menu);
     font-weight: 400;
+  }
+  @media (min-width: 85.375rem) {
+    .menu-fila {
+      --tam-menu: 14px;
+      gap: 16px;
+    }
   }
   @media (min-width: 90rem) {
     .menu-fila {
-      gap: 28px;
+      gap: 22px;
+    }
+  }
+  @media (min-width: 96rem) {
+    .menu-fila {
+      --tam-menu: 15px;
+      gap: 24px;
+    }
+  }
+  @media (min-width: 120rem) {
+    .menu-fila {
+      --tam-menu: 16px;
+      gap: 32px;
     }
   }
   .enlace-menu:hover,
