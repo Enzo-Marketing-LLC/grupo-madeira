@@ -1,6 +1,7 @@
 @import 'tailwindcss';
-/* Archivo con eje de ancho (62 % a 125 %) y de peso. Decisión 0002. */
-@import '@fontsource-variable/archivo/wdth.css';
+/* Hanken Grotesk (variable, peso 100 a 900, licencia OFL): la más parecida a Diagramm, la de Cosentino.
+   Decisión 0002, ajuste del 2026-12-21. */
+@import '@fontsource-variable/hanken-grotesk/wght.css';
 
 /* Marca de Grupo Madeira (docs/decisiones/0002-direccion-visual.md).
    Colores y tipografía SOLO aquí. Contrastes verificados contra `fondo` (#f4f2ee) y blanco. */
@@ -17,7 +18,7 @@
   --color-acento: #00a2e3; /* SOLO decoración (2.89 sobre blanco): línea activa, canto, foco */
   --color-verde: #3bbd00; /* SOLO logo y estado activo sobre marino (5.22) */
 
-  --font-sans: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Hanken Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
   --font-titulos: var(--font-sans);
 
   /* Esquinas rectas y cero sombras en todo el sitio (decisión 0002). */
@@ -48,16 +49,22 @@
     font-size: 1.0625rem; /* 17 px */
     line-height: 1.55;
   }
+  /* Títulos como Cosentino: h1 y h2 en mayúsculas y peso 300 (delgados); h3 y h4 en frase normal, peso 400. */
   h1,
   h2,
   h3,
   h4 {
     font-family: var(--font-titulos);
-    font-stretch: 112%;
-    font-weight: 600;
-    line-height: 1.1;
-    letter-spacing: -0.01em;
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: 0;
     text-wrap: balance;
+  }
+  h1,
+  h2 {
+    font-weight: 300;
+    line-height: 1.05;
+    text-transform: uppercase;
   }
   :focus-visible {
     outline: 2px solid var(--color-acento);
@@ -83,30 +90,26 @@
 
   /* Botón principal: rectángulo marino, 48 px de alto, frase normal (sin mayúsculas). */
   .boton {
-    @apply inline-flex min-h-12 items-center justify-center gap-2 bg-marca px-6 font-semibold text-white transition-colors hover:bg-tinta;
-    font-stretch: 112%;
+    @apply inline-flex min-h-12 items-center justify-center gap-2 bg-marca px-6 font-medium text-white transition-colors hover:bg-tinta;
   }
   /* Botón sobre fondo marino: rectángulo blanco con texto marino. */
   .boton-claro {
-    @apply inline-flex min-h-12 items-center justify-center gap-2 bg-white px-6 font-semibold text-marca transition-colors hover:bg-fondo;
-    font-stretch: 112%;
+    @apply inline-flex min-h-12 items-center justify-center gap-2 bg-white px-6 font-medium text-marca transition-colors hover:bg-fondo;
   }
   /* Botón secundario: solo texto subrayado con flecha. */
   .boton-secundario {
-    @apply inline-flex min-h-12 items-center gap-2 font-semibold underline decoration-1 underline-offset-4 hover:decoration-2;
-    font-stretch: 112%;
+    @apply inline-flex min-h-12 items-center gap-2 font-medium underline decoration-1 underline-offset-4 hover:decoration-2;
   }
 
-  /* Mayúsculas: SOLO menú y lista de la portada. */
+  /* Mayúsculas: solo h1 y h2 (base) y esta utilidad para etiquetas cortas. */
   .texto-menu {
     @apply text-[12px] font-medium uppercase 2xl:text-[13px];
     letter-spacing: 0.05em;
   }
 
-  /* Letra de ficha técnica: condensada y con números tabulares (no monoespaciada). */
+  /* Letra de ficha técnica: chica, con números tabulares (no monoespaciada). */
   .dato-tecnico {
-    @apply text-sm font-medium;
-    font-stretch: 75%;
+    @apply text-[13px] font-normal;
     font-variant-numeric: tabular-nums;
     letter-spacing: 0.01em;
   }

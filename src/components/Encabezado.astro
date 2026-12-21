@@ -111,8 +111,7 @@ const whatsapp = enlaceWhatsApp(sitio.whatsapp, sitio.mensajeWhatsapp);
             <a
               href={item.href}
               aria-current={activo(item.href) ? 'page' : undefined}
-              class="flex min-h-14 items-center text-2xl font-medium aria-[current=page]:text-verde"
-              style="font-stretch: 112%"
+              class="flex min-h-14 items-center text-2xl font-light aria-[current=page]:text-verde"
             >
               {item.texto}
             </a>
@@ -211,20 +210,18 @@ const whatsapp = enlaceWhatsApp(sitio.whatsapp, sitio.mensajeWhatsapp);
     }
   }
   .menu-fila {
-    gap: 18px;
+    gap: 14px;
   }
   .enlace-menu {
     /* Cuánto baja el texto para que la base de las letras (no su caja) coincida con la base de «Madeira»
        del logo. Medido en píxeles sobre capturas a 1280 y 1440 px, arriba y al bajar. */
-    --descenso: 5px;
+    --descenso: 4px;
     font-size: 13px;
     font-weight: 400;
-    /* Archivo un poco condensada para que las 11 entradas quepan desde 1280 px. */
-    font-stretch: 87.5%;
   }
   @media (min-width: 90rem) {
     .menu-fila {
-      gap: 32px;
+      gap: 28px;
     }
   }
   .enlace-menu:hover,

@@ -44,6 +44,8 @@ Una sola familia con eje de ancho: **Archivo** (variable, autoalojada con `@font
 
 **Por qué Archivo y no otra:** las fuentes que hoy delatan una página hecha con IA son Inter, Poppins, Outfit, Space Grotesk, DM Sans, Manrope, Plus Jakarta Sans, Geist, Bricolage Grotesque y la pareja "serif elegante (Fraunces, Playfair, Instrument Serif) + sans". Archivo nació para textos editoriales y técnicos, y su eje de ancho da una voz propia sin una segunda familia. No usamos fuente monoespaciada para los datos técnicos (es otro tic de "página de IA"): para eso está el ancho condensado.
 
+> **Ajuste del 2026-12-21 (Luis Alan): tipografía como Cosentino.** Lo de arriba queda como historial. Cosentino usa **Diagramm** (fuente de pago); se compararon 5 fuentes libres con su misma composición y Luis Alan eligió **Hanken Grotesk** (variable, peso 100 a 900, OFL, `@fontsource-variable/hanken-grotesk`), la más parecida. Reemplaza a Archivo, que sale del proyecto. Como en Cosentino, la elegancia viene del **peso delgado**, no del ancho: `h1` y `h2` en **mayúsculas, peso 300**, sin espaciado extra; `h3` y `h4` en frase normal, peso 400; textos en peso normal; botones y énfasis en peso 500 (nada en 600 o más, salvo el aviso de cookies, que no se toca sin consultar). Sin eje de ancho: los datos técnicos (`.dato-tecnico`) pasan a 13 px normal con números tabulares. El menú a 13 px sigue cabiendo en una fila desde 1280 px con 14 px entre entradas (28 px desde 1440 px), y se volvió a medir la alineación del texto con la base del logo (`--descenso: 4px`).
+
 ### Paleta
 
 [POR CONFIRMAR con el cliente que estos son sus colores oficiales; hoy salen del tema del sitio anterior.]

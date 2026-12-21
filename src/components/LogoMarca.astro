@@ -24,7 +24,7 @@ const { marca, alto = 'max-h-12', clase = '', alt = marca.data.nombre } = Astro.
   />
 ) : (
   <span
-    class:list={['nombre-marca text-2xl font-semibold', clase]}
+    class:list={['nombre-marca text-2xl font-light', clase]}
     aria-hidden={alt === '' ? 'true' : undefined}
   >
     {marca.data.nombre}
@@ -33,6 +33,7 @@ const { marca, alto = 'max-h-12', clase = '', alt = marca.data.nombre } = Astro.
 
 <style>
   .nombre-marca {
-    font-stretch: 125%;
+    font-weight: 300;
+    text-transform: uppercase;
   }
 </style>
