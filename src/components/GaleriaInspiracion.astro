@@ -39,7 +39,7 @@ const vistas = [
       {texto && <p class="mt-4 max-w-2xl text-lg text-suave">{texto}</p>}
 
       <div class="mt-10 flex items-end justify-between gap-6">
-        <div class="pestanas -mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0" role="group" aria-label="Espacios">
+        <div class="pestanas -mx-(--margen-pagina) overflow-x-auto px-(--margen-pagina) sm:mx-0 sm:px-0" role="group" aria-label="Espacios">
           <ul class="flex gap-7 whitespace-nowrap">
             <li>
               <button type="button" class="pestana" data-espacio="todos" aria-pressed="true">
@@ -113,7 +113,7 @@ const vistas = [
     <!-- Visor a pantalla completa -->
     <dialog class="visor" aria-label={titulo} data-visor>
       <div class="flex h-full flex-col">
-        <div class="flex items-center justify-between px-5 py-4 lg:px-10">
+        <div class="flex items-center justify-between px-(--margen-pagina) py-4">
           <p class="dato-tecnico text-white" aria-live="polite" data-contador></p>
           <div class="flex gap-2">
             <button type="button" class="boton-visor" aria-label="Acercar" aria-pressed="false" data-zoom>
@@ -186,7 +186,7 @@ const vistas = [
   /* Margen igual al de .contenedor: la fila empieza alineada con el título y sale por la derecha. */
   .galeria {
     container-type: inline-size;
-    --margen: max(1.25rem, calc((100cqw - 1440px) / 2 + 1.25rem));
+    --margen: var(--margen-pagina);
     --hueco: 12px;
     --columnas: 1;
     --filas: 1;
@@ -194,7 +194,6 @@ const vistas = [
   }
   @media (min-width: 64rem) {
     .galeria {
-      --margen: max(2.5rem, calc((100cqw - 1440px) / 2 + 2.5rem));
       --hueco: 16px;
     }
   }

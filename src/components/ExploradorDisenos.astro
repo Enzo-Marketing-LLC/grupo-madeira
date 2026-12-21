@@ -114,12 +114,12 @@ if (variante === 'carril') {
     </div>
     <div class="min-w-0">
       <div
-        class="carril -mr-5 overflow-x-auto lg:-mr-10"
+        class="carril -mr-(--margen-pagina) overflow-x-auto"
         tabindex="0"
         aria-label="Muestras de melamina, desliza para ver más"
         data-carril
       >
-        <ul class="flex gap-5 pr-5 lg:pr-10">
+        <ul class="flex gap-5 pr-(--margen-pagina)">
           {carril.map((d) => (
             <li
               class="w-52 shrink-0 snap-start sm:w-60 xl:w-64"

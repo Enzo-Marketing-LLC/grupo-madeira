@@ -40,6 +40,14 @@
 }
 
 @layer base {
+  :root {
+    --margen-pagina: 1.25rem;
+  }
+  @media (min-width: 48rem) {
+    :root {
+      --margen-pagina: 38px;
+    }
+  }
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
@@ -84,8 +92,12 @@
 }
 
 @layer components {
+  /* Como Cosentino: el cuerpo usa casi todo el ancho, sin ancho máximo; solo un margen ligero
+     a los lados (20 px en celular, 38 px desde 768 px). --margen-pagina lo usan también los carriles
+     que salen por la orilla derecha. */
   .contenedor {
-    @apply mx-auto w-full max-w-[1440px] px-5 lg:px-10;
+    @apply mx-auto w-full;
+    padding-inline: var(--margen-pagina);
   }
 
   /* Botón principal: rectángulo marino, 48 px de alto, frase normal (sin mayúsculas). */
