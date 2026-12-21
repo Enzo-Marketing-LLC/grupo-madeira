@@ -33,7 +33,7 @@ Melaminas · MDF · Aglomerado · Triplay · Maderas · Piedras y Cuarzo · Herr
 | `/<tipo>/<linea>#<diseno>` | Diseño: se amplía en la página de su línea (sin página propia mientras el cliente no lo pida) | `src/content/disenos/` | `cotizar-<linea>` |
 | `/marcas` | Directorio de marcas (muro de logos); la marca propia va primero. Solo marcas con líneas publicadas | `src/content/marcas/` | — |
 | `/marcas/<marca>` | Tienda de la marca: banda con su color y logo, sus líneas y diseños en todos los tipos, otras marcas | `src/content/marcas/` + `lineas/` + `disenos/` | `marca-<marca>` |
-| `/servicios` y `/servicios/<slug>` | Corte, dimensionado, enchapado de cantos, enchapado de tableros, CNC | `src/content/servicios/` | `servicio-<slug>` |
+| `/servicios` (cada servicio en `/servicios#<slug>`) | Corte, dimensionado, enchapado de cantos, enchapado de tableros, CNC, todo en una página; `/servicios/<slug>` redirige con 301 a su bloque | `src/content/servicios/` | `servicio-<slug>` (y `servicios` en la banda final) |
 | `/ambientes` | Ambientes: marcador honesto hasta tener fotos | `src/content/paginas/ambientes.md` | — |
 | `/buscar.json` | Índice de búsqueda del catálogo (no es página) | `src/pages/buscar.json.ts` | — |
 | `/nosotros` | Empresa | `src/content/paginas/nosotros.md` | — |

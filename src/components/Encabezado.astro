@@ -1,6 +1,6 @@
 ---
 // Encabezado (decisión 0002; ajustes del 2026-12-15, issues #19, #21 y #23: una fila con las medidas de Cosentino).
-// Escritorio (≥ 1280 px): barra de 96 px (56 al bajar) con el logo a la izquierda, las 11 entradas al centro,
+// Escritorio (≥ 1280 px): barra de 96 px (76 al bajar) con el logo a la izquierda, las 11 entradas al centro,
 // la lupa y Cotizar. Usa su propio ancho (contenido hasta 1650 px, 32 px de margen) en lugar de .contenedor.
 // Menos de 1280 px: menú a la izquierda, logo al centro, buscador a la derecha; el menú abre un panel a pantalla completa.
 // En la portada (`sobreFoto`) va transparente sobre la foto y se vuelve sólido al bajar 80 px.
@@ -69,7 +69,7 @@ const whatsapp = enlaceWhatsApp(sitio.whatsapp, sitio.mensajeWhatsapp);
         </ul>
       </nav>
 
-      <div class="flex shrink-0 items-center justify-end gap-3">
+      <div class="acciones flex shrink-0 items-center justify-end gap-3">
         <button
           type="button"
           class="-mr-2 grid size-11 place-items-center xl:mr-0 xl:size-8"
@@ -78,7 +78,7 @@ const whatsapp = enlaceWhatsApp(sitio.whatsapp, sitio.mensajeWhatsapp);
         >
           <Icono nombre="buscar" clase="size-6 xl:size-5" />
         </button>
-        <a href="/contacto" class="boton boton-encabezado hidden xl:inline-flex">
+        <a href="/contacto" class="boton-encabezado hidden xl:inline-flex">
           Cotizar
         </a>
       </div>
@@ -111,8 +111,7 @@ const whatsapp = enlaceWhatsApp(sitio.whatsapp, sitio.mensajeWhatsapp);
             <a
               href={item.href}
               aria-current={activo(item.href) ? 'page' : undefined}
-              class="flex min-h-14 items-center text-2xl font-medium aria-[current=page]:text-verde"
-              style="font-stretch: 112%"
+              class="flex min-h-14 items-center text-2xl font-light aria-[current=page]:text-verde"
             >
               {item.texto}
             </a>
@@ -170,15 +169,17 @@ const whatsapp = enlaceWhatsApp(sitio.whatsapp, sitio.mensajeWhatsapp);
     transition: height 0.2s;
   }
   /* Medidas del encabezado de Cosentino (issue #23, medidas en su sitio el 2026-12-15):
-     barra de 96 px (32 px arriba y abajo) que baja a 56 px; menú a 13 px, peso normal, agrupado al
+     barra de 96 px (32 px arriba y abajo) que baja a 76 px (Cosentino: 56; ajuste del 2026-12-21); menú a 13 px, peso normal, agrupado al
      centro con 18 px entre entradas (32 px desde 1440 px); Cotizar de 32 px de alto. */
   @media (min-width: 80rem) {
     .encabezado {
       --fila: 96px;
       --logo: 32px;
     }
+    /* Al bajar (pedido de Luis Alan, 2026-12-21): ~20 px libres bajo el texto del menú, como Cosentino, sin
+       mover la alineación con la base del logo ni cambiar su tamaño. Por eso la barra baja a 76 px y no a 56. */
     .encabezado.compacto {
-      --fila: 56px;
+      --fila: 76px;
     }
     .fila-1 {
       height: var(--fila);
@@ -191,6 +192,17 @@ const whatsapp = enlaceWhatsApp(sitio.whatsapp, sitio.mensajeWhatsapp);
       padding-bottom: calc((var(--fila) - var(--logo)) / 2 - var(--descenso));
       transition: padding-bottom 0.2s;
     }
+    /* Lupa y Cotizar en la misma línea que el menú y la base del logo (pedido de Luis Alan, 2026-12-21):
+       el texto de Cotizar se apoya en la misma base que el menú y la lupa queda centrada con el botón.
+       --ajuste-acciones = distancia de la base del texto de Cotizar al borde de abajo del botón, menos
+       el descenso del menú (12 px); medido en píxeles a 1280, 1440 y 1600 px, arriba y al bajar. */
+    .acciones {
+      --ajuste-acciones: 12px;
+      align-self: stretch;
+      align-items: flex-end;
+      padding-bottom: calc((var(--fila) - var(--logo)) / 2 - var(--ajuste-acciones));
+      transition: padding-bottom 0.2s;
+    }
   }
   @media (min-width: 96rem) {
     .encabezado {
@@ -198,34 +210,55 @@ const whatsapp = enlaceWhatsApp(sitio.whatsapp, sitio.mensajeWhatsapp);
     }
   }
   .menu-fila {
-    gap: 18px;
+    gap: 14px;
   }
   .enlace-menu {
     /* Cuánto baja el texto para que la base de las letras (no su caja) coincida con la base de «Madeira»
        del logo. Medido en píxeles sobre capturas a 1280 y 1440 px, arriba y al bajar. */
-    --descenso: 5px;
+    --descenso: 4px;
     font-size: 13px;
     font-weight: 400;
-    /* Archivo un poco condensada para que las 11 entradas quepan desde 1280 px. */
-    font-stretch: 87.5%;
   }
   @media (min-width: 90rem) {
     .menu-fila {
-      gap: 32px;
+      gap: 28px;
     }
   }
   .enlace-menu:hover,
   .enlace-menu[aria-current='page'] {
     border-bottom-color: var(--color-acento);
   }
+  /* Cotizar como el «Dónde comprar» de Cosentino (pedido de Luis Alan, 2026-12-21, medido en su sitio):
+     pastilla de 32 px, 18 px a los lados, 13 px peso normal, sin borde. Gris claro con texto oscuro en la
+     barra sólida; blanco translúcido con texto blanco sobre la foto de la portada. */
   .boton-encabezado {
-    min-height: 2rem;
-    padding-inline: 1rem;
+    align-items: center;
+    justify-content: center;
+    height: 2rem;
+    padding-inline: 18px;
+    border-radius: 999px;
+    background: var(--color-gris-boton);
+    color: var(--color-tinta);
     font-size: 13px;
+    font-weight: 400;
+    white-space: nowrap;
+    transition:
+      background-color 0.2s,
+      color 0.2s;
   }
+  .boton-encabezado:hover {
+    background: var(--color-borde);
+  }
+  /* Sobre la foto: vidrio esmerilado como Cosentino, pero oscureciendo lo que queda detrás para que el
+     texto blanco tenga contraste ≥ 4.5 aun sobre las fotos claras de la portada. */
   .encabezado[data-estado='transparente'] .boton-encabezado {
-    background: #fff;
-    color: var(--color-marca);
+    background: rgb(255 255 255 / 0.12);
+    -webkit-backdrop-filter: blur(12px) brightness(0.5);
+    backdrop-filter: blur(12px) brightness(0.5);
+    color: white;
+  }
+  .encabezado[data-estado='transparente'] .boton-encabezado:hover {
+    background: rgb(255 255 255 / 0.28);
   }
 </style>
 

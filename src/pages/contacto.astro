@@ -43,7 +43,7 @@ const telefonoPrincipal = sitio.telefono || sitio.sucursales[0]?.telefonos[0] ||
               class="group flex min-h-16 items-center gap-4"
             >
               <IconoWhatsApp clase="size-6 text-marca" />
-              <span class="font-semibold group-hover:underline">Escríbenos por WhatsApp</span>
+              <span class="font-medium group-hover:underline">Escríbenos por WhatsApp</span>
             </a>
           </li>
         )}
@@ -56,7 +56,7 @@ const telefonoPrincipal = sitio.telefono || sitio.sucursales[0]?.telefonos[0] ||
             >
               <Icono nombre="telefono" clase="size-6 text-marca" />
               <span>
-                <span class="block font-semibold group-hover:underline">Llámanos</span>
+                <span class="block font-medium group-hover:underline">Llámanos</span>
                 <span class="dato-tecnico block text-base text-suave">
                   {formatoTelefono(telefonoPrincipal)}
                 </span>
@@ -69,7 +69,7 @@ const telefonoPrincipal = sitio.telefono || sitio.sucursales[0]?.telefonos[0] ||
             <a href={`mailto:${sitio.email}`} class="group flex min-h-16 items-center gap-4">
               <Icono nombre="correo" clase="size-6 text-marca" />
               <span>
-                <span class="block font-semibold group-hover:underline">Escríbenos un correo</span>
+                <span class="block font-medium group-hover:underline">Escríbenos un correo</span>
                 <span class="block text-suave">{sitio.email}</span>
               </span>
             </a>
@@ -78,7 +78,7 @@ const telefonoPrincipal = sitio.telefono || sitio.sucursales[0]?.telefonos[0] ||
         <li class="border-b border-borde">
           <a href="#sucursales" class="group flex min-h-16 items-center gap-4">
             <Icono nombre="ubicacion" clase="size-6 text-marca" />
-            <span class="font-semibold group-hover:underline">
+            <span class="font-medium group-hover:underline">
               Visítanos en una de nuestras {sitio.sucursales.length} sucursales
             </span>
           </a>
@@ -88,7 +88,7 @@ const telefonoPrincipal = sitio.telefono || sitio.sucursales[0]?.telefonos[0] ||
 
     <div id="cotizar" class="scroll-mt-32">
       <p class="dato-tecnico mb-3 hidden text-suave" data-cotizando>
-        Cotizando: <span class="text-base font-semibold text-tinta" data-cotizando-producto></span>
+        Cotizando: <span class="text-base font-medium text-tinta" data-cotizando-producto></span>
       </p>
       <FormularioContacto form="contacto" titulo="Pide tu cotización" textoBoton="Enviar cotización" />
     </div>

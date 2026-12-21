@@ -96,7 +96,7 @@ const iconosRedes: Record<string, string> = {
     <div class="grid grid-cols-2 gap-x-8 gap-y-10 py-12 lg:grid-cols-[1fr_1fr_1fr_1.6fr]">
       {columnas.map((c) => (
         <nav aria-label={c.titulo}>
-          <h2 class="text-base">{c.titulo}</h2>
+          <h2 class="text-base font-medium normal-case">{c.titulo}</h2>
           <ul class="mt-4 space-y-2.5 text-white/80">
             {c.enlaces.map((e) => (
               <li>
@@ -116,7 +116,7 @@ const iconosRedes: Record<string, string> = {
       ))}
 
       <div class="col-span-2 lg:col-span-1">
-        <h2 class="text-base">Sucursales</h2>
+        <h2 class="text-base font-medium normal-case">Sucursales</h2>
         <ul class="mt-4 space-y-4">
           {sitio.sucursales.map((s) => (
             <li>

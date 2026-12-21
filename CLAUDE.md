@@ -47,7 +47,7 @@ Reglas:
 
 ## Marca
 
-- Paleta, tipografía (Archivo con eje de ancho), menú e inicio: `docs/decisiones/0002-direccion-visual.md` (aceptada). Marino `#00325f`, texto `#1a1d21`, acento `#00a2e3` y verde `#3bbd00` **solo decoración**.
+- Paleta, tipografía (Hanken Grotesk; `h1` y `h2` en mayúsculas peso 300, como Cosentino), menú e inicio: `docs/decisiones/0002-direccion-visual.md` (aceptada). Marino `#00325f`, texto `#1a1d21`, acento `#00a2e3` y verde `#3bbd00` **solo decoración**.
 - Los colores y la tipografía se definen SOLO en `src/styles/global.css` (bloque `@theme`). Usa las clases `bg-marca`, `text-tinta`, `text-suave`, `bg-fondo`, `bg-fondo-alt`, `border-borde`, `border-acento` y las utilidades `.boton`, `.boton-secundario`, `.texto-menu`, `.dato-tecnico` y `.canto`. Esquinas rectas y sin sombras en todo el sitio. La única tarjeta es `Muestra.astro`. No pongas colores hex sueltos en los componentes.
 - Tono de voz: español de México, cercano y profesional, de "tú" (ajustar según `docs/brief.md`).
 

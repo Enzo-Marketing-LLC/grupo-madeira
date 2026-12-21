@@ -69,13 +69,11 @@ const TituloFinal = boton ? 'span' : Titulo;
       )}
     </span>
     <span class="mt-2 block border-t border-borde pt-2">
-      <TituloFinal class="block leading-tight font-medium group-hover:underline" style="font-stretch: 100%">
-        {nombre}
-      </TituloFinal>
+      <TituloFinal class="block leading-tight font-medium group-hover:underline">{nombre}</TituloFinal>
       {detalle && <span class="dato-tecnico mt-0.5 block text-suave">{detalle}</span>}
       {resumen && <span class="mt-2 line-clamp-3 block text-suave">{resumen}</span>}
       {accion && (
-        <span class="mt-3 inline-flex items-center gap-1 font-semibold" aria-hidden="true">
+        <span class="mt-3 inline-flex items-center gap-1 font-medium" aria-hidden="true">
           {accion} <span class="transition-transform group-hover:translate-x-1">→</span>
         </span>
       )}

@@ -42,5 +42,67 @@
       "imagen": "../../assets/imagenes/inicio/herrajes.jpg",
       "descripcion": "Cajón de cocina abierto con herrajes de extracción total (foto de fabricante)"
     }
+  ],
+  "galeria": [
+    {
+      "imagen": "../../assets/imagenes/inspiracion/cocina-grafito-repisas-iluminadas.jpg",
+      "descripcion": "Cocina gris grafito con repisas iluminadas y tarja integrada",
+      "espacio": "cocinas"
+    },
+    {
+      "imagen": "../../assets/imagenes/inspiracion/vestidor-isla-madera-oscura.jpg",
+      "descripcion": "Vestidor con isla al centro y repisas de madera oscura",
+      "espacio": "closets"
+    },
+    {
+      "imagen": "../../assets/imagenes/inspiracion/cocina-blanca-en-l.jpg",
+      "descripcion": "Cocina blanca en L con muro de madera clara",
+      "espacio": "cocinas"
+    },
+    {
+      "imagen": "../../assets/imagenes/inspiracion/recamara-cabecera-madera.jpg",
+      "descripcion": "Recámara con cabecera de madera a lo largo del muro",
+      "espacio": "recamaras"
+    },
+    {
+      "imagen": "../../assets/imagenes/inspiracion/cocina-gris-con-isla.jpg",
+      "descripcion": "Cocina gris con isla y campana de acero",
+      "espacio": "cocinas"
+    },
+    {
+      "imagen": "../../assets/imagenes/inspiracion/closet-abierto-gris-led.jpg",
+      "descripcion": "Clóset abierto gris oscuro con iluminación LED",
+      "espacio": "closets"
+    },
+    {
+      "imagen": "../../assets/imagenes/inspiracion/comedor-celosia-madera.jpg",
+      "descripcion": "Comedor con muros y celosía de madera",
+      "espacio": "otros"
+    },
+    {
+      "imagen": "../../assets/imagenes/inspiracion/cocina-isla-nogal.jpg",
+      "descripcion": "Cocina con isla en madera tono nogal y muro de ladrillo blanco",
+      "espacio": "cocinas"
+    },
+    {
+      "imagen": "../../assets/imagenes/inspiracion/bano-mueble-flotante.jpg",
+      "descripcion": "Baño con mueble flotante blanco y repisa de madera",
+      "espacio": "banos"
+    },
+    {
+      "imagen": "../../assets/imagenes/inspiracion/cocina-barra-madera.jpg",
+      "descripcion": "Cocina con barra de madera y repisas iluminadas",
+      "espacio": "cocinas"
+    },
+    {
+      "imagen": "../../assets/imagenes/inspiracion/muebles-flotantes-sala.jpg",
+      "descripcion": "Muebles flotantes de sala en blanco y gris",
+      "espacio": "otros"
+    },
+    {
+      "imagen": "../../assets/imagenes/inspiracion/detalle-cajones-cubierta-madera.jpg",
+      "descripcion": "Detalle de cajones blancos con cubierta de madera y jaladeras negras",
+      "espacio": "cocinas"
+    }
   ]
 }

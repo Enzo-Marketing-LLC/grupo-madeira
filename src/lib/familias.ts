@@ -17,3 +17,12 @@ export const ACABADOS = {
   supermate: 'Supermate',
   espejo: 'Espejo',
 } as const;
+
+/** Espacios de la galería de inspiración del inicio (pestañas). */
+export const ESPACIOS = {
+  cocinas: 'Cocinas',
+  closets: 'Clósets y vestidores',
+  recamaras: 'Recámaras',
+  banos: 'Baños',
+  otros: 'Otros interiores',
+} as const;
