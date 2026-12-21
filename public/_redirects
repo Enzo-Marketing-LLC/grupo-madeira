@@ -230,3 +230,10 @@
 /mi-cuenta/  /contacto  301
 /mi-cuenta  /contacto  301
 # --- Fin del catálogo del sitio anterior ---
+
+# --- Servicios en una sola página (2026-12-21): las páginas de cada servicio pasan a su bloque en /servicios ---
+/servicios/optimizacion-de-corte  /servicios#optimizacion-de-corte  301
+/servicios/dimensionado-de-tableros  /servicios#dimensionado-de-tableros  301
+/servicios/enchapado-de-cantos  /servicios#enchapado-de-cantos  301
+/servicios/maquinado-cnc  /servicios#maquinado-cnc  301
+/servicios/enchapado-de-tableros  /servicios#enchapado-de-tableros  301

@@ -105,8 +105,12 @@ const servicios = defineCollection({
   schema: ({ image }) =>
     z.object({
       titulo: z.string(),
+      // Frase corta debajo del título en /servicios.
+      subtitulo: z.string().default(''),
       resumen: z.string(),
       imagen: image().nullish(),
+      // Fotos del servicio en /servicios (la primera es la grande).
+      fotos: z.array(z.object({ imagen: image(), descripcion: z.string() })).default([]),
       orden: z.number().default(99),
       destacado: z.boolean().default(false),
       seo,

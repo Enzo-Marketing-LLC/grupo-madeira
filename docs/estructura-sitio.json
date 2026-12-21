@@ -612,13 +612,13 @@
     {
       "id": "servicios",
       "nombre": "Servicios",
-      "descripcion": "El listado de servicios (/servicios) y la página de cada servicio.",
+      "descripcion": "Todos los servicios en una sola página (/servicios), sin página aparte por servicio.",
       "pagina": "/servicios",
       "secciones": [
         {
           "id": "cabecera",
-          "nombre": "Título y texto",
-          "descripcion": "Arriba del listado.",
+          "nombre": "Portada",
+          "descripcion": "Foto real del taller a todo lo ancho, oscurecida para que se lea el texto blanco: título, texto y los accesos directos a cada servicio (bajan a su bloque).",
           "codigo": "src/pages/servicios/index.astro",
           "valores": [
             {
@@ -632,13 +632,19 @@
               "etiqueta": "Texto",
               "valor": "Además del material, lo dejamos listo para armar: lo cortamos, lo enchapamos y lo maquinamos en nuestras instalaciones.",
               "archivo": "src/pages/servicios/index.astro"
+            },
+            {
+              "tipo": "fijo",
+              "etiqueta": "Foto",
+              "valor": "Trabajador cortando madera (sitio anterior)",
+              "archivo": "src/assets/imagenes/servicios/portada/taller-corte-de-madera.jpg"
             }
           ]
         },
         {
           "id": "lista",
-          "nombre": "Lista de servicios",
-          "descripcion": "Una fila por servicio con su nombre, su resumen y el botón Ver. Cada servicio se edita en el panel, en Servicios.",
+          "nombre": "Bloques de servicio",
+          "descripcion": "Un bloque por servicio, con la foto de un lado y el texto del otro (cambian de lado en cada servicio): una foto grande y otra angosta del taller, el nombre, una frase corta, la explicación, los datos técnicos en filas y el botón «Cotizar este servicio» (lleva al formulario de /contacto; llega al CRM como «servicio-<servicio>»). Cada servicio se edita en el panel, en Servicios.",
           "codigo": "src/pages/servicios/index.astro",
           "aviso": "dato",
           "valores": [
@@ -649,7 +655,9 @@
               "orden": "orden",
               "campos": {
                 "titulo": "Servicio",
-                "resumen": "Resumen"
+                "subtitulo": "Frase corta",
+                "contenido": "Explicación y datos técnicos",
+                "fotos": "Fotos"
               }
             }
           ]
@@ -671,26 +679,6 @@
               "etiqueta": "Texto",
               "valor": "Mándanos tu lista de cortes o tu proyecto y te decimos cuántos tableros necesitas y cuánto cuesta el servicio.",
               "archivo": "src/pages/servicios/index.astro"
-            }
-          ]
-        },
-        {
-          "id": "detalle",
-          "nombre": "Página de cada servicio",
-          "descripcion": "Al abrir un servicio: nombre, resumen, foto y el texto completo; a un lado, un recuadro «Cotiza este servicio» que lleva al formulario de /contacto (llega al CRM como «servicio-<servicio>»).",
-          "codigo": "src/pages/servicios/[slug].astro",
-          "valores": [
-            {
-              "tipo": "fijo",
-              "etiqueta": "Recuadro",
-              "valor": "Cotiza este servicio",
-              "archivo": "src/pages/servicios/[slug].astro"
-            },
-            {
-              "tipo": "fijo",
-              "etiqueta": "Texto del recuadro",
-              "valor": "Mándanos tu lista de cortes o tu proyecto y te decimos cuánto cuesta.",
-              "archivo": "src/pages/servicios/[slug].astro"
             }
           ]
         }

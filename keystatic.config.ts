@@ -279,9 +279,32 @@ export default config({
         resumen: texto('Resumen', {
           multiline: true,
           requerido: true,
-          description: 'Una o dos frases. Se muestra en las tarjetas.',
+          description: 'Una o dos frases. Para buscadores y al compartir la página.',
         }),
-        imagen: imagen('servicios', 'Imagen', 'Horizontal, 1200×800 px recomendado.'),
+        subtitulo: texto('Frase corta', {
+          description: 'Debajo del título en /servicios. Ej. «Menos tableros por proyecto».',
+        }),
+        imagen: imagen('servicios', 'Imagen para compartir', 'Horizontal, 1200×800 px recomendado.'),
+        fotos: fields.array(
+          fields.object({
+            imagen: fields.image({
+              label: 'Foto',
+              description:
+                'Foto real del servicio (máquina, taller o trabajo terminado), mínimo 1200 px de ancho.',
+              directory: 'src/assets/imagenes/servicios',
+              publicPath: '../../assets/imagenes/servicios/',
+              validation: { isRequired: true },
+            }),
+            descripcion: texto('Descripción de la foto', {
+              description: 'Para personas que no ven la imagen.',
+              requerido: true,
+            }),
+          }),
+          {
+            label: 'Fotos (1 o 2; la primera sale grande)',
+            itemLabel: (p) => p.fields.descripcion.value || 'Foto',
+          },
+        ),
         orden,
         destacado: fields.checkbox({ label: 'Mostrar en la página de inicio', defaultValue: false }),
         seo,
