@@ -3,16 +3,16 @@ nombre: "Aglomerado Arauco"
 tipo: aglomerado
 grupo: ""
 marca: arauco
-resumen: "Espesores 12mm/16mm/19mm/28mm"
+resumen: "Tablero aglomerado Arauco en 4 espesores, de 12 a 28 mm."
 imagen: ../../assets/imagenes/lineas/aglomerado-arauco/imagen.jpg
 ficha:
   - dato: "Espesores"
-    valor: "12mm/16mm/19mm/28mm"
-orden: 1
+    valor: "12 / 16 / 19 / 28 mm"
+orden: 2
 urlAnterior: "/producto/aglomerado-arauco/"
 seo:
   titulo: ''
   descripcion: ''
 ---
 
-Espesores 12mm/16mm/19mm/28mm
+Espesores en mm: 12 / 16 / 19 / 28

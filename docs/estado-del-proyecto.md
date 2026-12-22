@@ -37,7 +37,7 @@ Primer mensaje sugerido a Claude en una sesión nueva:
 - Una fila con el logo, las 11 entradas del menú autorizado, la lupa y el botón **Cotizar** (pastilla marina, centrada en la barra junto con la lupa).
 - Mide 96 px y al bajar pasa a 76 px. En la portada del inicio va transparente sobre la foto.
 - **Melaminas** despliega las marcas y «Todas» (`marcasDelMenu` en `catalogo.ts`).
-- El texto del menú y la base del logo están **alineados al pixel**: arriba y al bajar, de 1280 a 1920 px. No cambies tamaños ni márgenes sin volver a medir (§7).
+- Logo, menú, lupa y Cotizar van **centrados en el mismo eje** de la barra, arriba y al bajar. No cambies tamaños ni márgenes sin volver a medir (§7).
 - El tamaño del menú depende del ancho de la pantalla: 13 / 14 / 15 / 16 px.
 
 **Inicio** (`src/pages/index.astro`), en orden:
@@ -112,7 +112,7 @@ Detalle y medidas en `0002-direccion-visual.md`. Resumen:
 - WhatsApp, horarios y paleta oficial.
 
 **Técnicos y de proyecto**
-- **Decisión 0005**: dónde viven las imágenes del catálogo completo (Cloudflare R2 o Images). Hasta entonces, **no se importa el catálogo completo** (`--todo`); solo existe el de prueba (37 líneas, hasta 6 diseños por línea).
+- **Decisión 0005**: dónde viven las imágenes del catálogo completo (Cloudflare R2 o Images). Hasta entonces, **no se importa el catálogo completo** (`--todo`); solo existe el de prueba (38 líneas, hasta 6 diseños por línea).
 - **Producción**: dominio, `CRM_API_KEY` y `CRM_INTAKE_URL` en Cloudflare (nunca en el repo ni en el chat), IDs de GTM, GA4 y Meta Pixel.
 - **Issues abiertos al 2026-12-22**:
   - Dependabot: #1, #2, #3 (acciones de GitHub) y #34 (dependencias). Al subir Astro, revisar el `overrides` de `@astrojs/vite-plugin-astro` en `package.json`.
@@ -127,7 +127,7 @@ Detalle y medidas en `0002-direccion-visual.md`. Resumen:
 - **GitHub desde claude.ai/code**: solo funciona `gh api` (REST). GraphQL, `gh pr` y `gh issue` se rechazan.
   - Crear un PR: `gh api repos/Enzo-Marketing-LLC/grupo-madeira/pulls -f title=… -f head=<rama> -f base=main -F body=@archivo.md`.
   - Hacer merge: `gh api -X PUT repos/…/pulls/<n>/merge -f sha=<head> -f merge_method=merge`.
-- **Alineación del encabezado**: no confíes en las cajas del DOM. Se mide la **tinta en píxeles** con capturas a `deviceScaleFactor: 4`: la base de las letras del menú y la de «Madeira» del logo deben coincidir (±0.5 px), arriba y al bajar. La variable es `--descenso`; un valor mayor baja el texto. Cotizar y la lupa van centrados aparte.
+- **Alineación del encabezado**: no confíes en las cajas del DOM. Mide la **tinta en píxeles** con capturas a `deviceScaleFactor: 4`: la base de las letras del menú y la de «Cotizar» deben coincidir (±1 px), arriba y al bajar.
 - **Que el menú quepa en una fila**: medir con Playwright que `ul.scrollWidth <= nav.clientWidth` de 1280 a 2560 px.
 - **Medir cosentino.com con Playwright**: antes hay que quitar el aviso de Cookiebot (`#CybotCookiebotDialog…`), si no tapa la página.
 - **Capturas de página completa**: las imágenes con `loading="lazy"` salen en gris si no se recorre la página antes. No es un error del sitio.
@@ -153,7 +153,8 @@ Detalle y medidas en `0002-direccion-visual.md`. Resumen:
 
 | PR | Fecha | Qué cambió |
 |---|---|---|
-| (rama `claude/project-thread-o97dau`) | 2026-12-22 | 11 cambios de Josué: Cotizar y lupa con color, submenú de marcas en Melaminas, Mademel y Madelam primero, todas las marcas con logo, MDF con sus 4 productos, banda Cotizar clara, pie compacto, sin conteos |
+| (rama `claude/project-thread-o97dau`) | 2026-12-22 | Menú centrado a la altura de la lupa y Cotizar; Aglomerado con sus 2 productos (Duraplay y Arauco) |
+| #41 | 2026-12-22 | 11 cambios de Josué: Cotizar y lupa con color, submenú de marcas en Melaminas, Mademel y Madelam primero, todas las marcas con logo, MDF con sus 4 productos, banda Cotizar clara, pie compacto, sin conteos |
 | #40 | 2026-12-22 | Este documento de contexto para el equipo; «Closes #N» en `CLAUDE.md` y en la plantilla de PR |
 | #38 | 2026-12-21 | Menú del encabezado un poco más grande según el ancho, con la misma alineación |
 | #36 | 2026-12-21 | Cuerpo a casi todo el ancho (margen 20/38 px); «Lo más nuevo» en el inicio |

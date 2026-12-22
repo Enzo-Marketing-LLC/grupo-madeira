@@ -436,7 +436,7 @@
             {
               "tipo": "fijo",
               "etiqueta": "Texto (los demás tipos)",
-              "valor": "Elige una línea para ver sus medidas, espesores y diseños. Si no encuentras lo que buscas, pregúntanos.",
+              "valor": "Elige una línea para ver sus medidas y espesores (o «medidas, espesores y diseños» si el tipo tiene diseños). Si no encuentras lo que buscas, pregúntanos.",
               "archivo": "src/pages/[tipo]/index.astro"
             },
             {

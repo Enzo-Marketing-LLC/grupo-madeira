@@ -73,7 +73,7 @@ const whatsapp = enlaceWhatsApp(sitio.whatsapp, sitio.mensajeWhatsapp);
                 <>
                   <button
                     type="button"
-                    class="flecha-submenu enlace-menu flex"
+                    class="flecha-submenu enlace-menu flex items-center"
                     aria-label="Ver las marcas de melaminas"
                     aria-expanded="false"
                     aria-controls="submenu-melaminas"
@@ -259,15 +259,8 @@ const whatsapp = enlaceWhatsApp(sitio.whatsapp, sitio.mensajeWhatsapp);
     .fila-1 {
       height: var(--fila);
     }
-    /* El texto del menú se apoya en la misma línea que la base del logo (pedido de Luis Alan en el PR del issue #23):
-       el logo va centrado, así que su base queda a (fila − logo) / 2 del borde de abajo. */
-    .enlace-menu {
-      align-items: flex-end;
-      line-height: 1;
-      padding-bottom: calc((var(--fila) - var(--logo)) / 2 - var(--descenso));
-      transition: padding-bottom 0.2s;
-    }
-    /* Lupa y Cotizar centrados en la barra (pedido del 2026-12-22): antes se apoyaban en la base del menú. */
+    /* Logo, menú, lupa y Cotizar comparten el mismo eje: el centro de la barra (pedido de Josué, 2026-12-22).
+       Antes el menú se apoyaba en la base del logo. */
     .acciones {
       align-self: stretch;
     }
@@ -285,9 +278,9 @@ const whatsapp = enlaceWhatsApp(sitio.whatsapp, sitio.mensajeWhatsapp);
     gap: 11px;
   }
   .enlace-menu {
-    /* Cuánto baja el texto para que la base de las letras (no su caja) coincida con la base de «Madeira»
-       del logo. Es proporcional al tamaño (4 px a 13 px); medido en píxeles arriba y al bajar. */
-    --descenso: calc(var(--tam-menu) * 4 / 13);
+    /* El borde de abajo (2 px, página actual) se compensa arriba para que el texto quede en el centro exacto. */
+    padding-top: 2px;
+    line-height: 1;
     font-size: var(--tam-menu);
     font-weight: 400;
   }
@@ -365,6 +358,7 @@ const whatsapp = enlaceWhatsApp(sitio.whatsapp, sitio.mensajeWhatsapp);
   }
   /* Submenú de Melaminas: se abre al pasar el cursor, con la flecha o con el teclado. */
   .flecha-submenu {
+    padding-top: 0;
     padding-left: 4px;
     cursor: pointer;
   }

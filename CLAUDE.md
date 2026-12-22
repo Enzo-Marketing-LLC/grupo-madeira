@@ -181,7 +181,7 @@ docs/                   brief, guía de diseño, pendientes del cliente, mapa de
 - [ ] Brief del negocio en `docs/brief.md`: primera versión lista (2026-12-10), referencias El Sabino y Cosentino (2026-12-11); faltan los [POR CONFIRMAR]
 - [x] Dirección visual aceptada (2026-12-11) y aplicada a menú, inicio, catálogo, servicios y contacto
 - [ ] Pendientes del cliente al día (`docs/pendientes-cliente.md`)
-- [x] Modelo del catálogo aceptado; **catálogo de prueba** importado (37 líneas, 64 diseños)
+- [x] Modelo del catálogo aceptado; **catálogo de prueba** importado (38 líneas, 64 diseños)
 - [ ] Decisión 0005: dónde viven las imágenes del catálogo completo (Cloudflare R2 o Images) antes de importarlo con `--todo`
 - [ ] Datos de contacto en `src/content/ajustes/sitio.json`: matriz y redes cargadas del sitio anterior; faltan WhatsApp, horario y sucursales
 - [ ] Logo real (ver `src/components/Logo.astro`) y fotos reales (reemplazar marcadores grises)
