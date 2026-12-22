@@ -2,6 +2,8 @@
 
 > Este archivo es el contexto que lee Claude Code al iniciar cada sesión en este repositorio.
 > Mantenlo al día: si una decisión cambia, actualízalo en el mismo PR.
+>
+> **Al iniciar una sesión, lee también `docs/estado-del-proyecto.md`**: estado actual, flujo de trabajo real, pendientes, trampas aprendidas y bitácora de PRs. Actualiza su bitácora en cada PR.
 
 ## Cliente
 
@@ -26,6 +28,7 @@ Antes de redactar o cambiar textos, consulta estos archivos. Son la **única** f
 
 | Archivo | Úsalo para |
 |---|---|
+| `docs/estado-del-proyecto.md` | **Estado actual**, cómo se trabaja, pendientes y bitácora de PRs (léelo primero) |
 | `docs/brief.md` | Negocio, objetivos, menú autorizado, catálogo y lo que está **[POR CONFIRMAR]** |
 | `docs/marca/estructura-menu-autorizada.png` | Estructura del menú **autorizada por el cliente**: **solo la barra superior**; lo tachado en amarillo (submenús, pie, logo de ENZO) no aplica |
 | `docs/referencia-sitio-actual.md` | Textos del sitio anterior, sucursales y teléfonos, servicios con sus datos técnicos |
@@ -77,7 +80,7 @@ Todo entra por uno de tres formularios (`.github/ISSUE_TEMPLATE/`): **Informaci�
 - `type: client-info` marcado "Provisional, hay que confirmarlo": cárgalo con el marcador **[POR CONFIRMAR]** y agrégalo a `docs/pendientes-cliente.md`; no se publica como dato firme.
 - Archivos en Drive: descárgalos con el conector de Google Drive, optimízalos y guarda en el repo solo lo que el sitio usa. Nunca subas originales pesados ni carpetas completas.
 - Los issues también llegan desde la página «Site Updates» de claude.ai (conector GitHub MCP Server): traen el mismo formato y etiquetas que los formularios.
-- El PR dice `Cierra #N` para que el issue se cierre con el merge. **Issue cerrado = publicado en pre-producción.**
+- El PR dice `Closes #N` (en inglés: «Cierra #N» no cierra el issue) para que el issue se cierre con el merge. **Issue cerrado = publicado en pre-producción.**
 
 ## Stack
 
