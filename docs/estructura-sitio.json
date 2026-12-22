@@ -11,7 +11,7 @@
         {
           "id": "menu",
           "nombre": "Menú principal",
-          "descripcion": "Las 11 entradas, en la misma fila que el logo y sin submenús. En celular salen en el panel a pantalla completa.",
+          "descripcion": "Las 11 entradas, en la misma fila que el logo. Melaminas despliega sus marcas con logo y «Todas» (lleva al buscador completo); las demás no tienen submenú. En celular salen en el panel a pantalla completa.",
           "codigo": "src/components/Encabezado.astro",
           "aviso": "cliente",
           "nota": "Es el menú autorizado por el cliente: agregar, quitar o renombrar entradas necesita su visto bueno.",
@@ -183,7 +183,7 @@
             {
               "tipo": "fijo",
               "etiqueta": "Texto",
-              "valor": "<n> diseños de <n> marcas, entre ellas Mademel, nuestra marca propia.",
+              "valor": "Elige una marca y desliza para ver sus tonos, empezando por Mademel, nuestra marca propia.",
               "archivo": "src/pages/index.astro"
             }
           ]
@@ -194,7 +194,7 @@
           "descripcion": "Como «Novedades» de Cosentino: título con flecha, contador 01/05 con barra de avance y flechas, y tarjetas con la foto de la línea a sangre, la marca (o el tipo de material si no tiene marca), el nombre en mayúsculas, un botón «+» y la etiqueta «Nuevo». Cada tarjeta lleva a su línea.",
           "codigo": "src/components/Novedades.astro",
           "aviso": "cliente",
-          "nota": "Las 5 líneas son provisionales (se eligieron por tener foto de ambiente): falta que el cliente diga cuáles son realmente sus novedades.",
+          "nota": "Las 6 líneas son provisionales (se eligieron por tener foto de ambiente): falta que el cliente diga cuáles son realmente sus novedades.",
           "valores": [
             {
               "tipo": "fijo",
@@ -217,7 +217,7 @@
         {
           "id": "galeria",
           "nombre": "Galerías de inspiración",
-          "descripcion": "Como la de Cosentino: pestañas por espacio (Todos los espacios, Cocinas, Clósets y vestidores, Recámaras, Baños, Otros interiores; solo salen las que tienen fotos), selector de vista de 4, 2 o 1 columna y una fila que se desliza con flechas y barra de avance. Al tocar una foto se abre el visor a pantalla completa con contador, zoom, flechas, descripción y miniaturas.",
+          "descripcion": "Como la de Cosentino: pestañas por espacio (Todos los espacios, Cocinas, Clósets y vestidores, Recámaras, Baños, Otros interiores; solo salen las que tienen fotos), 4 columnas en computadora, 2 en tableta o 1 en celular, y una fila que se desliza con flechas y barra de avance. Al tocar una foto se abre el visor a pantalla completa con contador, zoom, flechas, descripción y miniaturas.",
           "codigo": "src/components/GaleriaInspiracion.astro",
           "aviso": "cliente",
           "nota": "Las 12 fotos vienen de «La inspiración que necesitas» del sitio anterior (fotos de banco de imágenes); falta que el cliente confirme que su licencia cubre el sitio nuevo.",
@@ -250,7 +250,7 @@
         {
           "id": "marcas",
           "nombre": "Marcas",
-          "descripcion": "Logos de las marcas con productos publicados; cada uno entra a la tienda de la marca.",
+          "descripcion": "Logos de todas las marcas en recuadros blancos, Mademel y Madelam primero; cada uno entra a la tienda de la marca o, si aún no tiene productos, a cotizarla.",
           "codigo": "src/components/MuroMarcas.astro",
           "valores": [
             {
@@ -270,7 +270,7 @@
         {
           "id": "cotizar",
           "nombre": "Cotizar",
-          "descripcion": "Banda azul marino con el botón Cotizar (lleva al formulario de /contacto) y WhatsApp si hay número.",
+          "descripcion": "Banda azul claro con el botón Cotizar (lleva al formulario de /contacto) y WhatsApp si hay número.",
           "codigo": "src/components/CtaCotizar.astro",
           "valores": [
             {
@@ -309,7 +309,7 @@
         {
           "id": "banda",
           "nombre": "Banda de la marca",
-          "descripcion": "Franja a todo lo ancho con el color de la marca: logo en un recuadro blanco, si es marca propia o que se maneja, nombre, descripción, tipos y número de líneas y diseños, y los botones Cotizar y Por WhatsApp. El color del texto se elige solo para que se lea.",
+          "descripcion": "Franja a todo lo ancho con el color de la marca: logo en un recuadro blanco, si es marca propia o que se maneja, nombre, descripción, tipos de material y los botones Cotizar y Por WhatsApp. El color del texto se elige solo para que se lea.",
           "codigo": "src/pages/marcas/[marca].astro",
           "valores": [
             {
@@ -381,7 +381,7 @@
         {
           "id": "cotizar",
           "nombre": "Cotizar",
-          "descripcion": "Banda azul marino con el botón Cotizar: lleva al formulario de /contacto con la marca ya escrita y llega al CRM como «marca-<marca>».",
+          "descripcion": "Banda azul claro con el botón Cotizar: lleva al formulario de /contacto con la marca ya escrita y llega al CRM como «marca-<marca>».",
           "codigo": "src/components/CtaCotizar.astro",
           "valores": [
             {
@@ -423,7 +423,7 @@
         {
           "id": "cabecera",
           "nombre": "Portada del tipo",
-          "descripcion": "Portada partida: a la izquierda el nombre, una introducción, cuántas líneas, diseños y marcas hay y los botones Cotizar y Ver; a la derecha la foto del tipo (la de la portada del inicio o la de su primera línea).",
+          "descripcion": "Portada partida: a la izquierda el nombre, una introducción y los botones Cotizar y Ver; a la derecha la foto del tipo (la de la portada del inicio o la de su primera línea).",
           "codigo": "src/pages/[tipo]/index.astro",
           "nota": "Los tipos son las entradas del menú: agregar o quitar uno también cambia el menú autorizado.",
           "valores": [
@@ -464,7 +464,7 @@
         {
           "id": "lineas",
           "nombre": "Líneas",
-          "descripcion": "Las líneas del tipo como muestras grandes con foto, datos técnicos, resumen y «Ver línea». Si los grupos tienen varias líneas se separan por grupo; si casi todos tienen una sola, van juntas con el grupo en el renglón técnico.",
+          "descripcion": "Las líneas del tipo como muestras grandes con foto, logo de la marca, datos técnicos, resumen y «Ver línea». Si los grupos tienen varias líneas se separan por grupo; si casi todos tienen una sola, van juntas con el grupo en el renglón técnico.",
           "codigo": "src/pages/[tipo]/index.astro",
           "valores": [
             {
@@ -498,7 +498,7 @@
         {
           "id": "cotizar",
           "nombre": "Cotizar",
-          "descripcion": "Banda azul marino con el botón Cotizar: lleva al formulario de /contacto con el tipo ya escrito y llega al CRM como «tipo-<tipo>».",
+          "descripcion": "Banda azul claro con el botón Cotizar: lleva al formulario de /contacto con el tipo ya escrito y llega al CRM como «tipo-<tipo>».",
           "codigo": "src/components/CtaCotizar.astro",
           "valores": [
             {
@@ -559,7 +559,7 @@
             {
               "tipo": "fijo",
               "etiqueta": "Texto",
-              "valor": "<n> diseños · toca uno para ampliarlo",
+              "valor": "Toca uno para ampliarlo",
               "archivo": "src/pages/[tipo]/[linea].astro"
             }
           ]
@@ -567,7 +567,7 @@
         {
           "id": "cotizar",
           "nombre": "Cotizar",
-          "descripcion": "Banda azul marino con el botón Cotizar: lleva al formulario de /contacto con la línea ya escrita y llega al CRM como «cotizar-<línea>».",
+          "descripcion": "Banda azul claro con el botón Cotizar: lleva al formulario de /contacto con la línea ya escrita y llega al CRM como «cotizar-<línea>».",
           "codigo": "src/components/CtaCotizar.astro",
           "valores": [
             {
@@ -615,7 +615,7 @@
         {
           "id": "muro",
           "nombre": "Muro de marcas",
-          "descripcion": "Un recuadro por marca con logo, nombre, tipos y número de líneas y diseños. La marca propia va primero y solo salen las que tienen líneas publicadas. Sale solo del catálogo.",
+          "descripcion": "Un recuadro por marca con logo, nombre y tipos. Mademel y Madelam van primero; las que no tienen líneas publicadas llevan a cotizar. Sale solo del catálogo.",
           "codigo": "src/pages/marcas/index.astro",
           "valores": []
         },
@@ -691,7 +691,7 @@
         {
           "id": "llamado",
           "nombre": "Cotiza un servicio",
-          "descripcion": "Banda azul marino al final del listado con el botón Cotizar (lleva al formulario de /contacto; llega al CRM como «servicios»).",
+          "descripcion": "Banda azul claro al final del listado con el botón Cotizar (lleva al formulario de /contacto; llega al CRM como «servicios»).",
           "codigo": "src/components/CtaCotizar.astro",
           "valores": [
             {
@@ -963,7 +963,7 @@
         {
           "id": "marca",
           "nombre": "Logo y redes",
-          "descripcion": "Arriba: el logo en blanco y, a la derecha, «Síguenos» con los íconos de las redes que tienen dirección.",
+          "descripcion": "A la izquierda: el logo en blanco, los íconos de las redes que tienen dirección y el correo.",
           "codigo": "src/components/PiePagina.astro",
           "aviso": "dato",
           "valores": [
@@ -1001,14 +1001,14 @@
         },
         {
           "id": "enlaces",
-          "nombre": "Catálogo, Empresa y Atención al cliente",
-          "descripcion": "Tres columnas: Catálogo (los tipos del menú y Marcas), Empresa (Empresa, Servicios, Ambientes) y Atención al cliente (Cotizar, Contacto, Cómo llegar y WhatsApp si hay número).",
+          "nombre": "Catálogo y Empresa",
+          "descripcion": "Catálogo en dos columnas (los tipos del menú y Marcas) y Empresa (Nosotros, Servicios, Ambientes, Contacto y WhatsApp si hay número).",
           "codigo": "src/components/PiePagina.astro",
           "valores": [
             {
               "tipo": "fijo",
               "etiqueta": "Títulos",
-              "valor": "Catálogo · Empresa · Atención al cliente",
+              "valor": "Catálogo · Empresa",
               "archivo": "src/components/PiePagina.astro"
             }
           ]
@@ -1016,7 +1016,7 @@
         {
           "id": "sucursales",
           "nombre": "Sucursales y correo",
-          "descripcion": "Cuarta columna: cada sucursal con su primer teléfono y el correo general.",
+          "descripcion": "A la derecha: cada sucursal con su primer teléfono.",
           "codigo": "src/components/PiePagina.astro",
           "aviso": "dato",
           "valores": [

@@ -17,7 +17,7 @@
 | Repositorio | Enzo-Marketing-LLC/grupo-madeira |
 | Agencia | ENZO Marketing |
 | Responsable de la cuenta | Luis Alan |
-| Responsable de desarrollo | Luis Alan revisa y aprueba los PR por ahora (Josué se incorporará después) |
+| Responsable de desarrollo | Josué. Los PR los aprueban Josué o Luis Alan |
 | Tipo de proyecto | astro-cms (creado con enzo-start el 2026-12-10) |
 
 Más contexto del negocio: `docs/brief.md`. Contactos y accesos: `docs/responsables.md` y `docs/accesos.md`.
@@ -43,6 +43,7 @@ Antes de redactar o cambiar textos, consulta estos archivos. Son la **única** f
 Reglas:
 
 - **Fidelidad:** no inventes cifras, marcas, medidas, sucursales ni datos legales. Lo marcado [POR CONFIRMAR] no se publica como dato firme; si falta algo, deja el marcador y agrégalo a `docs/pendientes-cliente.md`.
+- **Mademel va siempre primero y Madelam después** (menús, listas, filtros, carruseles): lo da el campo `orden` de la marca. No muestres conteos de diseños o líneas: lo publicado es una parte.
 - No se publican precios (como en el sitio anterior) salvo que el cliente lo pida.
 - Catálogo (decisión 0004, aceptada con ajuste): en el repo **solo hay un catálogo de prueba**; no importes el completo (`--todo`) ni subas imágenes masivas al repo hasta la decisión 0005. `scripts/importar-catalogo.mjs` crea tipos, marcas, líneas y diseños desde `docs/sitio-anterior/*.json` (no sobrescribe lo editado salvo con `--forzar`). La familia de color la propone el script; una persona la confirma en el panel. Las 301 del catálogo las genera `scripts/generar-redirecciones.mjs` dentro de un bloque marcado de `public/_redirects`.
 - Tiendas de marca: `/marcas/<marca>` (`src/pages/marcas/[marca].astro`) junta lo de una marca en todos los tipos; el `color` de la marca solo pinta la banda y los subrayados, y el texto encima se elige por contraste (decisión 0004, ajuste del 2026-12-14).
@@ -64,7 +65,7 @@ Reglas:
 ## Reglas de trabajo (metodología IA first de ENZO)
 
 1. Todo cambio empieza en un **issue** y se hace en una **rama** (`claude/…`, `feat/…`, `fix/…`), nunca directo en `main`.
-2. Cada rama termina en un **pull request** con vista previa. **Luis Alan revisa y aprueba** (por ahora; después Josué): no se hace merge sin revisión humana.
+2. Cada rama termina en un **pull request** con vista previa. **Josué o Luis Alan revisan y aprueban**: no se hace merge sin revisión humana.
 3. **Secretos**: nunca en el repo ni en el chat. Van en Cloudflare (Variables and secrets) o en GitHub (Secrets). Si necesitas uno, pídelo y explica dónde cargarlo.
 4. **Nunca** uses credenciales ni bases de datos de producción en una sesión de IA. Para probar, usa claves de prueba o el modo prueba.
 5. Antes de abrir el PR corre los comandos de verificación (abajo) y explica en la descripción qué cambió y cómo probarlo.
@@ -180,7 +181,7 @@ docs/                   brief, guía de diseño, pendientes del cliente, mapa de
 - [ ] Brief del negocio en `docs/brief.md`: primera versión lista (2026-12-10), referencias El Sabino y Cosentino (2026-12-11); faltan los [POR CONFIRMAR]
 - [x] Dirección visual aceptada (2026-12-11) y aplicada a menú, inicio, catálogo, servicios y contacto
 - [ ] Pendientes del cliente al día (`docs/pendientes-cliente.md`)
-- [x] Modelo del catálogo aceptado; **catálogo de prueba** importado (19 líneas, 41 diseños)
+- [x] Modelo del catálogo aceptado; **catálogo de prueba** importado (37 líneas, 64 diseños)
 - [ ] Decisión 0005: dónde viven las imágenes del catálogo completo (Cloudflare R2 o Images) antes de importarlo con `--todo`
 - [ ] Datos de contacto en `src/content/ajustes/sitio.json`: matriz y redes cargadas del sitio anterior; faltan WhatsApp, horario y sucursales
 - [ ] Logo real (ver `src/components/Logo.astro`) y fotos reales (reemplazar marcadores grises)

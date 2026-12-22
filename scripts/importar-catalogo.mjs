@@ -26,7 +26,14 @@ const PRUEBA = new Set([
   'arauco',
   'mademel',
   'vesto',
+  'mdf-duraplay',
   'mdf-arauco',
+  'mdf-trupan',
+  'mdf-guararapes',
+  'madelam-uv-2',
+  'madelam-uv-soft-touch-mate',
+  'kronospan',
+  'swiss-krono',
   'gizir-technomatt',
   'make-mirror',
   'mdf-nogal',
@@ -42,6 +49,18 @@ const PRUEBA = new Set([
   'blum',
   'hafele',
   'resistol',
+  // Las demás marcas de complementos: el cliente pidió mostrar todas (2026-12-22)
+  'handyhome',
+  'herrasa',
+  'ducasse',
+  'rish',
+  'formica',
+  'mlm',
+  'ralph-wilson',
+  'rehau',
+  'presto',
+  'siler',
+  'trupper',
 ]);
 const DISENOS_POR_LINEA = todo ? Infinity : 6;
 const leer = async (r) => JSON.parse(await readFile(path.join(raiz, r), 'utf8'));

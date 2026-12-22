@@ -2,7 +2,7 @@
 // Muro de logos de marcas (issues #25, #26 y #27): cada logo entra a la tienda de la marca (/marcas/<marca>).
 // Al pasar el cursor aparece una línea inferior del color de la marca (decisión 0004).
 import LogoMarca from './LogoMarca.astro';
-import { urlMarca, type Marca } from '@/lib/catalogo';
+import { destinosDeMarcas, type Marca } from '@/lib/catalogo';
 
 interface Props {
   marcas: Marca[];
@@ -13,20 +13,19 @@ interface Props {
   enlaceTodos?: boolean;
 }
 const { marcas, titulo, texto, id = 'titulo-marcas', enlaceTodos = true } = Astro.props;
-// La marca propia va primero.
-// En escritorio todas caben en una fila (hasta 7); con más, filas de 7.
+const destino = await destinosDeMarcas();
+// Las marcas llegan en su orden (Mademel y Madelam primero): ver obtenerMarcas.
+// Recuadros blancos sueltos, sin marco (pedido del 2026-12-22). Pocas marcas: una sola fila; muchas: filas de 6.
 const columnasLg: Record<number, string> = {
   3: 'lg:grid-cols-3',
   4: 'lg:grid-cols-4',
   5: 'lg:grid-cols-5',
   6: 'lg:grid-cols-6',
-  7: 'lg:grid-cols-7',
 };
-const ordenadas = [...marcas].sort((a, b) => Number(b.data.propia) - Number(a.data.propia));
 ---
 
-{ordenadas.length > 0 && (
-  <section class="py-20" aria-labelledby={id}>
+{marcas.length > 0 && (
+  <section class="py-16" aria-labelledby={id}>
     <div class="contenedor">
       <div class="flex flex-wrap items-end justify-between gap-4">
         <div class="max-w-2xl">
@@ -43,14 +42,14 @@ const ordenadas = [...marcas].sort((a, b) => Number(b.data.propia) - Number(a.da
       </div>
       <ul
         class:list={[
-          'mt-10 grid grid-cols-2 border-t border-l border-borde sm:grid-cols-3',
-          columnasLg[Math.min(Math.max(ordenadas.length, 3), 7)],
+          'mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3',
+          columnasLg[Math.min(Math.max(marcas.length, 3), 6)],
         ]}
       >
-        {ordenadas.map((m) => (
-          <li class="border-r border-b border-borde">
+        {marcas.map((m) => (
+          <li>
             <a
-              href={urlMarca(m.id)}
+              href={destino(m)}
               class="celda-marca flex h-32 items-center justify-center bg-fondo-alt px-6"
               style={`--color-celda: ${m.data.color || 'var(--color-acento)'}`}
             >

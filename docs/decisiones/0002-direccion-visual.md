@@ -126,6 +126,16 @@ En este orden; cada sección con una estructura distinta a la anterior:
 >
 > **Ajuste del 2026-12-21 (Luis Alan): menú un poco más grande.** El texto del menú (no el logo) pasa de 13 px fijos a un tamaño según el ancho, el mayor que deja las 11 entradas en una fila sin empalmarse: **13.5 px** desde 1280 px (12 px entre entradas), **14 px** desde 1366 (16 px; 22 px desde 1440), **15 px** desde 1536 (24 px) y **16 px** desde 1920 (32 px). El descenso que alinea las letras con la base del logo es proporcional al tamaño (`--descenso: tamaño × 4/13`); medido en píxeles de 1280 a 1920 px, arriba y al bajar: la base del menú, la de «Cotizar» y la del logo coinciden con 0.25 px de diferencia.
 
+> **Ajuste del 2026-12-22 (Josué, 11 cambios al rediseño).** Donde contradiga lo anterior, manda esto:
+> - **Encabezado:** Cotizar y la lupa van **centrados en la barra** (ya no en la base del menú) y con color: Cotizar marino con texto blanco (blanco con texto marino sobre la foto), 40 px de alto; la lupa, en un círculo con borde.
+> - **Submenú solo en Melaminas:** lista de marcas con su logo y «Todas», que lleva al buscador completo. Es la única excepción a «sin desplegables». Se abre con el cursor, con la flecha o con el teclado; en celular se despliega dentro del panel. Por la flecha, el menú mide 13 px de 1280 a 1365 px.
+> - **Mademel y Madelam primero en todo**, con el campo `orden` de la marca (1 y 2; las demás 99, alfabético).
+> - **Logos en las muestras de línea:** el logo sustituye al nombre si la línea se llama como la marca; si no, va a la derecha del nombre.
+> - **Muro de marcas:** recuadros blancos sueltos, sin marco gris, con todas las marcas. Las que no tienen líneas llevan a cotizar.
+> - **Sin conteos de diseños, líneas ni marcas:** el catálogo publicado es una muestra y el número confundía.
+> - **Galería:** sin selector de vista; 4 columnas en computadora, 2 en tableta y 1 en celular.
+> - **Banda Cotizar** en azul claro (`marca-claro`) y **pie** marino compacto (≈ 320 px), para que no se confundan.
+
 ### Firmas visuales propias
 
 1. **La muestra como unidad.** Cada diseño se muestra como una pieza de muestrario: imagen a sangre sin marco, y debajo una **etiqueta de muestrario** en letra condensada (nombre · línea · formato · espesores), separada por una línea de 1 px. Se usa igual en el explorador, en las páginas de tipo y en la ampliación del diseño. No hay otra forma de tarjeta en el sitio.

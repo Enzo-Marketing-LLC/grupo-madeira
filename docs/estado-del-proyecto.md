@@ -14,7 +14,7 @@ Sitio nuevo de Grupo Madeira (tableros, maderas y herrajes; Torreón, Gómez Pal
 | Repositorio | `Enzo-Marketing-LLC/grupo-madeira` |
 | Pre-producción | https://enzo-marketing-llc.github.io/grupo-madeira/. Se publica sola al hacer merge a `main` (`.github/workflows/preprod.yml`); es estática, sin formularios y con `noindex` |
 | Producción | Cloudflare Workers: pendiente (faltan dominio, secretos del CRM e IDs de analítica) |
-| Quién aprueba | Luis Alan revisa y hace merge por ahora; Josué toma el desarrollo y el mantenimiento (`docs/responsables.md`) |
+| Quién aprueba | Josué o Luis Alan; Josué lleva el desarrollo y el mantenimiento (`docs/responsables.md`) |
 | Referencias de diseño | **Cosentino** (inicio, tipografía, encabezado, galerías, novedades, pie) y **El Sabino** (idea del menú). Capturas en `docs/referencias/` |
 
 ## 2. Cómo ponerte al día (orden de lectura)
@@ -34,17 +34,18 @@ Primer mensaje sugerido a Claude en una sesión nueva:
 ## 3. Qué hay construido (al 2026-12-22)
 
 **Encabezado** (`src/components/Encabezado.astro`)
-- Una fila con el logo, las 11 entradas del menú autorizado, la lupa y el botón **Cotizar** (pastilla gris, como el «Dónde Comprar» de Cosentino).
+- Una fila con el logo, las 11 entradas del menú autorizado, la lupa y el botón **Cotizar** (pastilla marina, centrada en la barra junto con la lupa).
 - Mide 96 px y al bajar pasa a 76 px. En la portada del inicio va transparente sobre la foto.
-- El texto del menú, «Cotizar» y la base del logo están **alineados al pixel**: arriba y al bajar, de 1280 a 1920 px. No cambies tamaños ni márgenes sin volver a medir (§7).
-- El tamaño del menú depende del ancho de la pantalla: 13.5 / 14 / 15 / 16 px.
+- **Melaminas** despliega las marcas y «Todas» (`marcasDelMenu` en `catalogo.ts`).
+- El texto del menú y la base del logo están **alineados al pixel**: arriba y al bajar, de 1280 a 1920 px. No cambies tamaños ni márgenes sin volver a medir (§7).
+- El tamaño del menú depende del ancho de la pantalla: 13 / 14 / 15 / 16 px.
 
 **Inicio** (`src/pages/index.astro`), en orden:
 1. Portada a sangre sin texto visible, con el botón Cotizar y los 4 materiales con barra de avance.
 2. Quiénes somos, con el recuadro «Aquí va un video» (el video está pendiente).
 3. Explorador de melaminas (`ExploradorDisenos.astro`, variante carril).
 4. **Lo más nuevo** (`Novedades.astro`). Las líneas son **provisionales**.
-5. **Galerías de inspiración** (`GaleriaInspiracion.astro`): pestañas por espacio, vistas de 4, 2 o 1 columna y visor a pantalla completa. Usa las 12 fotos de banco del sitio actual (licencia pendiente).
+5. **Galerías de inspiración** (`GaleriaInspiracion.astro`): pestañas por espacio, 4, 2 o 1 columna según la pantalla y visor a pantalla completa. Usa las 12 fotos de banco del sitio actual (licencia pendiente).
 6. Muro de marcas (`MuroMarcas.astro`).
 7. Banda Cotizar (`CtaCotizar.astro`).
 
@@ -64,7 +65,7 @@ Primer mensaje sugerido a Claude en una sesión nueva:
 - Las demás páginas mandan ahí con `?origen=…&producto=…`, así el CRM sabe de dónde vino cada prospecto (`src/lib/cotizar.ts`).
 - Debajo, una tarjeta por sucursal.
 
-**Pie**: como el de Cosentino. Logo y redes, cuatro columnas (Catálogo, Empresa, Atención al cliente, Sucursales) y la línea legal.
+**Pie**: compacto (≈ 320 px): logo, redes y correo; Catálogo en dos columnas; Empresa; Sucursales; línea legal.
 
 **Ancho del cuerpo**: como Cosentino, sin ancho máximo y con margen de 20 px en celular y 38 px desde 768 px (`--margen-pagina` en `global.css`). El encabezado tiene su propio ancho.
 
@@ -111,13 +112,13 @@ Detalle y medidas en `0002-direccion-visual.md`. Resumen:
 - WhatsApp, horarios y paleta oficial.
 
 **Técnicos y de proyecto**
-- **Decisión 0005**: dónde viven las imágenes del catálogo completo (Cloudflare R2 o Images). Hasta entonces, **no se importa el catálogo completo** (`--todo`); solo existe el de prueba (19 líneas).
+- **Decisión 0005**: dónde viven las imágenes del catálogo completo (Cloudflare R2 o Images). Hasta entonces, **no se importa el catálogo completo** (`--todo`); solo existe el de prueba (37 líneas, hasta 6 diseños por línea).
 - **Producción**: dominio, `CRM_API_KEY` y `CRM_INTAKE_URL` en Cloudflare (nunca en el repo ni en el chat), IDs de GTM, GA4 y Meta Pixel.
 - **Issues abiertos al 2026-12-22**:
   - Dependabot: #1, #2, #3 (acciones de GitHub) y #34 (dependencias). Al subir Astro, revisar el `overrides` de `@astrojs/vite-plugin-astro` en `package.json`.
   - Feedback de prueba: #12 y #13 (status `new`).
   - #6 catálogo completo, que depende de la decisión 0005.
-- **Menú a 1280 px**: queda justo (sobran ~4 px). Si se agrega una entrada o se ve amontonado, bajar 1280 a 13 px (ver la tabla en 0002).
+- **Menú a 1280 px**: queda justo a 13 px con la flecha de Melaminas; no cabe otra entrada.
 - **`CtaCotizar` variante «tarjeta»**: ya no se usa desde que se quitaron las páginas por servicio. Se puede borrar.
 
 ## 7. Trucos y trampas aprendidas
@@ -126,7 +127,7 @@ Detalle y medidas en `0002-direccion-visual.md`. Resumen:
 - **GitHub desde claude.ai/code**: solo funciona `gh api` (REST). GraphQL, `gh pr` y `gh issue` se rechazan.
   - Crear un PR: `gh api repos/Enzo-Marketing-LLC/grupo-madeira/pulls -f title=… -f head=<rama> -f base=main -F body=@archivo.md`.
   - Hacer merge: `gh api -X PUT repos/…/pulls/<n>/merge -f sha=<head> -f merge_method=merge`.
-- **Alineación del encabezado**: no confíes en las cajas del DOM. Se mide la **tinta en píxeles** con capturas a `deviceScaleFactor: 4`: la base de las letras del menú, la de «Cotizar» y la de «Madeira» del logo deben coincidir (±0.5 px), arriba y al bajar. Las variables son `--descenso` del menú y `--ajuste-acciones`; un valor mayor baja el elemento.
+- **Alineación del encabezado**: no confíes en las cajas del DOM. Se mide la **tinta en píxeles** con capturas a `deviceScaleFactor: 4`: la base de las letras del menú y la de «Madeira» del logo deben coincidir (±0.5 px), arriba y al bajar. La variable es `--descenso`; un valor mayor baja el texto. Cotizar y la lupa van centrados aparte.
 - **Que el menú quepa en una fila**: medir con Playwright que `ul.scrollWidth <= nav.clientWidth` de 1280 a 2560 px.
 - **Medir cosentino.com con Playwright**: antes hay que quitar el aviso de Cookiebot (`#CybotCookiebotDialog…`), si no tapa la página.
 - **Capturas de página completa**: las imágenes con `loading="lazy"` salen en gris si no se recorre la página antes. No es un error del sitio.
@@ -152,6 +153,7 @@ Detalle y medidas en `0002-direccion-visual.md`. Resumen:
 
 | PR | Fecha | Qué cambió |
 |---|---|---|
+| (rama `claude/project-thread-o97dau`) | 2026-12-22 | 11 cambios de Josué: Cotizar y lupa con color, submenú de marcas en Melaminas, Mademel y Madelam primero, todas las marcas con logo, MDF con sus 4 productos, banda Cotizar clara, pie compacto, sin conteos |
 | #40 | 2026-12-22 | Este documento de contexto para el equipo; «Closes #N» en `CLAUDE.md` y en la plantilla de PR |
 | #38 | 2026-12-21 | Menú del encabezado un poco más grande según el ancho, con la misma alineación |
 | #36 | 2026-12-21 | Cuerpo a casi todo el ancho (margen 20/38 px); «Lo más nuevo» en el inicio |

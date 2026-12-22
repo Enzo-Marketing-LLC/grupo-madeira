@@ -1,0 +1,9 @@
+{
+  "nombre": "Plata Metálico",
+  "linea": "madelam-uv",
+  "familiaColor": "grises-y-negros",
+  "revisado": false,
+  "acabado": "",
+  "imagen": "../../assets/imagenes/disenos/madelam-uv-plata-metalico/imagen.jpg",
+  "orden": 6
+}

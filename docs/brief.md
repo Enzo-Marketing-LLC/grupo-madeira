@@ -29,7 +29,7 @@
 
 - **Menú autorizado por el cliente** (imagen en `docs/marca/estructura-menu-autorizada.png`). **Solo la barra superior, sin submenús** (indicación de Luis Alan, 2026-12-11: lo tachado en amarillo de la imagen no aplica):
   - Melaminas · MDF · Aglomerado · Triplay · Maderas · Piedras y Cuarzo · Herrajes y complementos · Más productos · Servicios · Ambientes · Contacto
-  - Cada elemento lleva a su página; las subdivisiones (líneas, marcas, colores) se resuelven **dentro** de esa página con filtros, no en menús desplegables.
+  - Cada elemento lleva a su página; las subdivisiones (líneas, marcas, colores) se resuelven **dentro** de esa página con filtros, no en menús desplegables. **Excepción (Josué, 2026-12-22):** Melaminas despliega la lista de marcas y «Todas».
   - Lo que estaba en los submenús tachados (filtro por color y marca, Brucco, lambrín acústico, "Todas las marcas"…) no se descarta como contenido, pero tampoco se da por autorizado: queda en `docs/pendientes-cliente.md`.
   - Nota: la agrupación del menú no coincide del todo con las categorías actuales de WooCommerce (ver `docs/catalogo-actual.md`). Manda el menú autorizado.
 - **Precios:** no se publican (igual que hoy) [POR CONFIRMAR].

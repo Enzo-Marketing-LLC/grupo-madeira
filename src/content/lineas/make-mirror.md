@@ -1,6 +1,6 @@
 ---
 nombre: "Make Mirror"
-tipo: mdf
+tipo: mas-productos
 grupo: "Espejo"
 resumen: "Paneles con efecto espejo."
 imagen: ../../assets/imagenes/lineas/make-mirror/imagen.jpg

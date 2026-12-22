@@ -158,6 +158,8 @@ const marcas = defineCollection({
         .optional()
         .default(''),
       propia: z.boolean().default(false),
+      /** Lugar en listas y menús: Mademel 1, Madelam 2; las demás 99 (alfabético). */
+      orden: z.number().default(99),
       descripcion: z.string().optional().default(''),
     }),
 });

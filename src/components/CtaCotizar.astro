@@ -1,6 +1,6 @@
 ---
 // Llamado a cotizar (issue #28): cada landing termina con esta banda y el formulario vive solo en /contacto.
-// - variante "banda": bloque marino a todo lo ancho, al final de la página.
+// - variante "banda": bloque azul claro a todo lo ancho, para que no se confunda con el pie marino.
 // - variante "tarjeta": recuadro para una columna lateral (ej. servicio).
 import { urlCotizar } from '@/lib/cotizar';
 import { obtenerSitio, enlaceWhatsApp } from '@/lib/sitio';
@@ -23,14 +23,14 @@ const href = urlCotizar(origen, producto);
 ---
 
 {variante === 'banda' ? (
-  <section class="bg-marca text-white" aria-label={titulo}>
-    <div class="contenedor flex flex-col gap-8 py-16 lg:flex-row lg:items-end lg:justify-between lg:py-20">
+  <section class="bg-marca-claro" aria-label={titulo}>
+    <div class="contenedor flex flex-col gap-6 py-10 lg:flex-row lg:items-center lg:justify-between lg:py-12">
       <div class="max-w-2xl">
-        <p class="text-3xl font-light uppercase sm:text-4xl">{titulo}</p>
-        {texto && <p class="mt-4 text-lg text-white/85">{texto}</p>}
+        <p class="text-3xl font-light text-marca uppercase">{titulo}</p>
+        {texto && <p class="mt-2 text-lg">{texto}</p>}
       </div>
       <div class="flex flex-wrap items-center gap-x-8 gap-y-3">
-        <a href={href} class="boton-claro">
+        <a href={href} class="boton">
           {boton} <span aria-hidden="true">→</span>
         </a>
         {whatsapp && (
@@ -39,7 +39,7 @@ const href = urlCotizar(origen, producto);
             target="_blank"
             rel="noopener"
             data-evento="whatsapp"
-            class="inline-flex min-h-12 items-center gap-2 font-medium underline decoration-white/40 underline-offset-4 hover:decoration-white"
+            class="inline-flex min-h-12 items-center gap-2 font-medium underline decoration-1 underline-offset-4 hover:decoration-2"
           >
             <IconoWhatsApp clase="size-5" /> WhatsApp
           </a>

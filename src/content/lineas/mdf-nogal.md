@@ -1,6 +1,6 @@
 ---
 nombre: "MDF Nogal"
-tipo: mdf
+tipo: mas-productos
 grupo: "Enchapados"
 resumen: "Espesores en mm: 5mm / 12 mm / 15 mm / 18 mm Formato en metros: 1.22 x 2.44 Usos y Aplicaciones: Fabricación de muebles Carpintería Residencial Carpintería en general Fabricación de gabinetes Otra"
 imagen: ../../assets/imagenes/lineas/mdf-nogal/imagen.jpg

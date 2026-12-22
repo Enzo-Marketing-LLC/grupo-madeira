@@ -33,9 +33,8 @@ interface Props {
 }
 const { disenos, variante, porMarca = 12, enlaceTodos, tiendas = [] } = Astro.props;
 
-const marcas = [...new Map(disenos.map((d) => [d.marca, d.marcaNombre])).entries()].sort((a, b) =>
-  a[1].localeCompare(b[1], 'es'),
-);
+// Los diseños ya llegan con las marcas en su orden (Mademel primero): ver disenosParaExplorador.
+const marcas = [...new Map(disenos.map((d) => [d.marca, d.marcaNombre])).entries()];
 const sitioTipos = (t: string[]) =>
   t.length > 1 ? `${t.slice(0, -1).join(', ')} y ${t.at(-1)}`.toLowerCase() : t.join('').toLowerCase();
 const colores = Object.entries(FAMILIAS_COLOR).filter(([c]) => disenos.some((d) => d.color === c));
@@ -108,7 +107,7 @@ if (variante === 'carril') {
       </ul>
       {enlaceTodos && (
         <a href={enlaceTodos} class="boton mt-8 hidden self-start lg:inline-flex" data-enlace-todos>
-          Ver las {disenos.length} melaminas
+          Ver todas las melaminas
         </a>
       )}
     </div>
@@ -168,7 +167,7 @@ if (variante === 'carril') {
     </div>
     {enlaceTodos && (
       <a href={enlaceTodos} class="boton lg:hidden" data-enlace-todos>
-        Ver las {disenos.length} melaminas
+        Ver todas las melaminas
       </a>
     )}
   </div>
@@ -247,9 +246,15 @@ if (variante === 'carril') {
         </span>
       </a>
     ))}
-    <p class="dato-tecnico mt-8 border-t border-borde pt-5 text-suave" aria-live="polite" data-cuenta>
-      {disenos.length} diseños
+    <!-- Sin conteo a la vista: lo publicado es una parte de lo que se maneja y el número confundía. -->
+    <p class="mt-8 border-t border-borde pt-5 text-suave">
+      Una selección de lo que manejamos. Si no ves tu diseño,{' '}
+      <a href="/contacto" class="underline">
+        pregúntanos
+      </a>
+      .
     </p>
+    <p class="sr-only" aria-live="polite" data-cuenta></p>
     <ul class="mt-4 grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
       {disenos.map((d) => (
         <li data-marca={d.marca} data-color={d.color}>
