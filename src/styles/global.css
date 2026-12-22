@@ -6,9 +6,7 @@
 
 /* Helvetica es de pago y Windows y Android no la traen. TeX Gyre Heros es su equivalente libre (mismas formas y
    medidas; licencia GUST, junto al archivo): así todos los visitantes ven lo mismo. Helvetica no tiene un 800
-   propio: el navegador usa la negrita, y por eso este archivo cubre de 700 a 900.
-   Para usar la Helvetica comprada basta con cambiar el `src`. Antes: confirmar que la licencia cubre uso web y no
-   subir el archivo mientras el repositorio sea público (docs/pendientes-cliente.md). */
+   propio: el navegador usa la negrita, y por eso este archivo cubre de 700 a 900. */
 @font-face {
   font-family: 'Titulos de marca';
   src: url('../assets/fuentes/texgyreheros-bold.woff2') format('woff2');
