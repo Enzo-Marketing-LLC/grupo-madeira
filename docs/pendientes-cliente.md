@@ -33,6 +33,7 @@
 
 | Pendiente | Dónde se carga | Estado |
 |---|---|---|
+| **Helvetica** comprada (la pasa Josué): archivo de la negrita y licencia que cubra uso web. El repositorio es público: decidir antes si pasa a privado o de dónde se sirve la fuente. Mientras, TeX Gyre Heros | `@font-face` de `src/styles/global.css` | ⏳ |
 | Competidores y cliente ideal (carpintero, fabricante, despacho, público general) | `docs/brief.md` | ⏳ |
 | Si **Madelam** también es marca propia (como Mademel) | `docs/brief.md` | ⏳ |
 | Vigencia y condiciones de "Envíos a todo México" | `docs/brief.md` | ⏳ |

@@ -83,7 +83,7 @@ const miniaturas = await Promise.all(
 
     <div class="contenedor mt-8 flex items-center gap-6">
       <div class="h-0.5 flex-1 bg-borde" aria-hidden="true">
-        <div class="h-full w-1/4 bg-tinta transition-[margin,width] duration-200" data-progreso></div>
+        <div class="h-full w-1/4 bg-verde transition-[margin,width] duration-200" data-progreso></div>
       </div>
       <div class="flex gap-2">
         <button type="button" class="flecha-galeria" aria-label="Fotos anteriores" data-mover="-1" disabled>
@@ -230,7 +230,7 @@ const miniaturas = await Promise.all(
     padding-bottom: 2px;
     border-bottom: 1px solid transparent;
     font-size: 15px;
-    font-weight: 300;
+    font-weight: 400;
     color: var(--color-tinta);
     transition: border-color 0.2s;
   }
@@ -238,8 +238,8 @@ const miniaturas = await Promise.all(
     border-bottom-color: var(--color-borde);
   }
   .pestana[aria-pressed='true'] {
-    font-weight: 400;
-    border-bottom-color: var(--color-tinta);
+    font-weight: 700;
+    border-bottom-color: var(--color-verde);
   }
   .pestanas {
     scrollbar-width: none;

@@ -56,5 +56,5 @@ Todas terminan en "Solicita una cotización".
 ## Diseño actual (para no repetirlo)
 
 - Hero con foto aérea de la planta y título centrado; logos de marcas en cuadrícula; 3 tarjetas de categorías con foto; secciones con fondo gris y texto centrado sobre imagen difícil de leer (contraste bajo en "Descubre nuestro catálogo" y "Amplio catálogo de productos").
-- Paleta de Elementor: `#00325F`, `#00A2E3`, `#3BBD00`, `#54595F`, texto `#7A7A7A` (contraste insuficiente en párrafos). Tipografías: Roboto y Roboto Slab.
+- Paleta de Elementor: `#00325F`, `#00A2E3`, `#3BBD00`, `#54595F`, texto `#7A7A7A` (contraste insuficiente en párrafos). Tipografías que se ven en el sitio: Helvetica (títulos, 800) y Lato (textos, 400); Roboto solo está en los ajustes de Elementor.
 - Lo valioso: fotografía real de la planta y del producto, y las muestras de cada diseño.

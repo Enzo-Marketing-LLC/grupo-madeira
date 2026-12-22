@@ -15,7 +15,7 @@ Sitio nuevo de Grupo Madeira (tableros, maderas y herrajes; Torreón, Gómez Pal
 | Pre-producción | https://enzo-marketing-llc.github.io/grupo-madeira/. Se publica sola al hacer merge a `main` (`.github/workflows/preprod.yml`); es estática, sin formularios y con `noindex` |
 | Producción | Cloudflare Workers: pendiente (faltan dominio, secretos del CRM e IDs de analítica) |
 | Quién aprueba | Josué o Luis Alan; Josué lleva el desarrollo y el mantenimiento (`docs/responsables.md`) |
-| Referencias de diseño | **Cosentino** (inicio, tipografía, encabezado, galerías, novedades, pie) y **El Sabino** (idea del menú). Capturas en `docs/referencias/` |
+| Referencias de diseño | **Cosentino** (inicio, encabezado, galerías, novedades, pie) y **El Sabino** (idea del menú). Capturas en `docs/referencias/` |
 
 ## 2. Cómo ponerte al día (orden de lectura)
 
@@ -89,12 +89,12 @@ Primer mensaje sugerido a Claude en una sesión nueva:
 
 Detalle y medidas en `0002-direccion-visual.md`. Resumen:
 
-- **Tipografía**: Hanken Grotesk (variable, autoalojada).
-  - `h1` y `h2` en MAYÚSCULAS, peso 300. `h3` y `h4` en frase normal, peso 400. Botones en 500.
-  - Nada en 600 o más, salvo el aviso de cookies, que no se toca.
+- **Tipografía** (de marca, desde el 2026-12-22): títulos en **Helvetica 800**, marino y frase normal; textos en **Lato 400**.
+  - Helvetica es de pago: se sirve TeX Gyre Heros, su equivalente libre (`src/assets/fuentes/`).
+  - Lato 700 solo para botones y énfasis (`font-medium` equivale a 700).
 - **Colores**: solo en `src/styles/global.css` (`@theme`). Nada de hex en los componentes.
   - Marino `#00325f`, tinta `#1a1d21` y fondos hueso y blanco.
-  - El acento `#00a2e3` y el verde `#3bbd00` son **solo decoración**, por contraste.
+  - El acento `#00a2e3` y el verde `#3bbd00` son **solo decoración**, por contraste. El verde va en íconos de contacto y redes, rayitas de títulos y del pie, menú activo y barras de avance.
 - **Formas**: esquinas rectas y sin sombras. **Única excepción**: el botón Cotizar del encabezado (pastilla).
 - **Texto sobre fotos**: capa plana `bg-tinta/NN` (sin degradados) con contraste medido ≥ 4.5 para texto normal.
 - **Imágenes**: siempre con `<Image>` de `astro:assets`, en `src/assets/imagenes/<sección>/`, con nombre descriptivo y `alt` real.
@@ -153,12 +153,13 @@ Detalle y medidas en `0002-direccion-visual.md`. Resumen:
 
 | PR | Fecha | Qué cambió |
 |---|---|---|
-| (rama `claude/project-thread-o97dau`) | 2026-12-22 | Menú centrado a la altura de la lupa y Cotizar; Aglomerado con sus 2 productos (Duraplay y Arauco) |
+| (rama `claude/project-thread-3rxq7l`) | 2026-12-22 | Tipografías de marca (Helvetica 800 y Lato 400) y verde `#3BBD00` en detalles; favicon con el isotipo |
+| #42 | 2026-12-22 | Menú centrado a la altura de la lupa y Cotizar; Aglomerado con sus 2 productos (Duraplay y Arauco) |
 | #41 | 2026-12-22 | 11 cambios de Josué: Cotizar y lupa con color, submenú de marcas en Melaminas, Mademel y Madelam primero, todas las marcas con logo, MDF con sus 4 productos, banda Cotizar clara, pie compacto, sin conteos |
 | #40 | 2026-12-22 | Este documento de contexto para el equipo; «Closes #N» en `CLAUDE.md` y en la plantilla de PR |
 | #38 | 2026-12-21 | Menú del encabezado un poco más grande según el ancho, con la misma alineación |
 | #36 | 2026-12-21 | Cuerpo a casi todo el ancho (margen 20/38 px); «Lo más nuevo» en el inicio |
-| #33 | 2026-12-21 | Encabezado compacto de 76 px, Cotizar en pastilla, lupa alineada, Hanken Grotesk, galería de inspiración, Servicios en una sola página |
+| #33 | 2026-12-21 | Encabezado compacto de 76 px, Cotizar en pastilla, lupa alineada, Hanken Grotesk (ya reemplazada), galería de inspiración, Servicios en una sola página |
 | #31 | 2026-12-18 | Rediseño estilo Cosentino (issues #25 a #30): inicio, tipos, formulario único, contacto y pie |
 | #24, #22, #20 | 2026-12-15 | Encabezado en una fila, a todo lo ancho y con las medidas de Cosentino |
 | #17, #15 | 2026-12-14 | Mapa del sitio y prioridades para Site Updates |

@@ -70,7 +70,7 @@ const iconosRedes: Record<string, string> = {
                     stroke="currentColor"
                     stroke-linecap="round"
                     stroke-linejoin="round"
-                    class="size-5"
+                    class="size-5 text-verde"
                     aria-hidden="true"
                   >
                     <path d={iconosRedes[red]} />
@@ -92,7 +92,7 @@ const iconosRedes: Record<string, string> = {
 
     {columnas.map((c) => (
       <nav aria-label={c.titulo} class:list={[c.doble && 'col-span-2 lg:col-span-1']}>
-        <h2 class="text-[15px] font-medium normal-case">{c.titulo}</h2>
+        <h2 class="rayita text-[15px]">{c.titulo}</h2>
         <ul class:list={['mt-3 text-white/80', c.doble && 'columns-2 gap-x-8']}>
           {c.enlaces.map((e) => (
             <li class="break-inside-avoid">
@@ -112,7 +112,7 @@ const iconosRedes: Record<string, string> = {
     ))}
 
     <div class="col-span-2 lg:col-span-1">
-      <h2 class="text-[15px] font-medium normal-case">Sucursales</h2>
+      <h2 class="rayita text-[15px]">Sucursales</h2>
       <ul class="mt-4 grid grid-cols-2 gap-x-8 gap-y-4">
         {sitio.sucursales.map((s) => (
           <li class="leading-snug">

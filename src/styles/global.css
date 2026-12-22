@@ -1,7 +1,21 @@
 @import 'tailwindcss';
-/* Hanken Grotesk (variable, peso 100 a 900, licencia OFL): la más parecida a Diagramm, la de Cosentino.
-   Decisión 0002, ajuste del 2026-12-21. */
-@import '@fontsource-variable/hanken-grotesk/wght.css';
+/* Tipografía de marca (decisión 0002, ajuste del 2026-12-22): Helvetica 800 en títulos y Lato 400 en textos.
+   Lato (OFL) lleva también 700, solo para botones y énfasis. */
+@import '@fontsource/lato/latin-400.css';
+@import '@fontsource/lato/latin-700.css';
+
+/* Helvetica es de pago y Windows y Android no la traen. TeX Gyre Heros es su equivalente libre (mismas formas y
+   medidas; licencia GUST, junto al archivo): así todos los visitantes ven lo mismo. Helvetica no tiene un 800
+   propio: el navegador usa la negrita, y por eso este archivo cubre de 700 a 900.
+   Para usar la Helvetica comprada basta con cambiar el `src`. Antes: confirmar que la licencia cubre uso web y no
+   subir el archivo mientras el repositorio sea público (docs/pendientes-cliente.md). */
+@font-face {
+  font-family: 'Titulos de marca';
+  src: url('../assets/fuentes/texgyreheros-bold.woff2') format('woff2');
+  font-weight: 700 900;
+  font-style: normal;
+  font-display: swap;
+}
 
 /* Marca de Grupo Madeira (docs/decisiones/0002-direccion-visual.md).
    Colores y tipografía SOLO aquí. Contrastes verificados contra `fondo` (#f4f2ee) y blanco. */
@@ -15,11 +29,12 @@
   --color-fondo-alt: #ffffff; /* bandas de catálogo: las muestras se ven fieles sobre blanco */
   --color-borde: #d9d5cc;
   --color-gris-boton: #ecece8; /* botón Cotizar del encabezado, como el de Cosentino. Tinta encima: 14.4 */
-  --color-acento: #00a2e3; /* SOLO decoración (2.89 sobre blanco): línea activa, canto, foco */
-  --color-verde: #3bbd00; /* SOLO logo y estado activo sobre marino (5.22) */
+  --color-acento: #00a2e3; /* SOLO decoración (2.89 sobre blanco): foco y marcas sin color */
+  --color-verde: #3bbd00; /* verde del logo, SOLO detalles: íconos, rayitas y estado activo. Sobre blanco 2.48: nunca texto */
 
-  --font-sans: 'Hanken Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-titulos: var(--font-sans);
+  --font-sans: 'Lato', ui-sans-serif, system-ui, sans-serif;
+  --font-titulos: 'Titulos de marca', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-weight-medium: 700; /* Lato no tiene 500: el énfasis (font-medium) va en 700 */
 
   /* Esquinas rectas y cero sombras en todo el sitio (decisión 0002). */
   --radius-xs: 0;
@@ -57,22 +72,25 @@
     font-size: 1.0625rem; /* 17 px */
     line-height: 1.55;
   }
-  /* Títulos como Cosentino: h1 y h2 en mayúsculas y peso 300 (delgados); h3 y h4 en frase normal, peso 400. */
+  /* Títulos de marca: Helvetica 800 en frase normal; h1 y h2 en marino, salvo sobre fondos de color. */
   h1,
   h2,
   h3,
   h4 {
     font-family: var(--font-titulos);
-    font-weight: 400;
-    line-height: 1.15;
-    letter-spacing: 0;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
     text-wrap: balance;
   }
   h1,
   h2 {
-    font-weight: 300;
-    line-height: 1.05;
-    text-transform: uppercase;
+    color: var(--color-marca);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+  }
+  .text-white :is(h1, h2) {
+    color: inherit;
   }
   :focus-visible {
     outline: 2px solid var(--color-acento);
@@ -113,7 +131,7 @@
     @apply inline-flex min-h-12 items-center gap-2 font-medium underline decoration-1 underline-offset-4 hover:decoration-2;
   }
 
-  /* Mayúsculas: solo h1 y h2 (base) y esta utilidad para etiquetas cortas. */
+  /* Mayúsculas: solo esta utilidad, para etiquetas cortas. */
   .texto-menu {
     @apply text-[12px] font-medium uppercase 2xl:text-[13px];
     letter-spacing: 0.05em;
@@ -129,11 +147,22 @@
   /* Firma 2 · el canto: línea de 3 px bajo el título de cada página interior, del ancho del título. */
   .canto {
     @apply inline-block pb-3;
-    border-bottom: 3px solid var(--color-acento);
+    border-bottom: 3px solid var(--color-verde);
+  }
+
+  /* Rayita verde bajo los títulos del pie, como en el sitio anterior. */
+  .rayita::after {
+    content: '';
+    display: block;
+    width: 1.75rem;
+    height: 2px;
+    margin-top: 0.625rem;
+    background: var(--color-verde);
   }
 
   .prosa {
     @apply max-w-[68ch] text-tinta;
+    overflow-wrap: anywhere; /* listas de espesores sin espacios: no desbordan en celular */
   }
   .prosa :where(p, ul, ol, blockquote) {
     @apply my-4;

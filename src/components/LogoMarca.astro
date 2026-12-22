@@ -26,7 +26,7 @@ const { marca, alto = 'max-h-12', ancho = 'max-w-full', clase = '', alt = marca.
   />
 ) : (
   <span
-    class:list={['nombre-marca text-2xl font-light whitespace-nowrap', clase]}
+    class:list={['nombre-marca text-2xl whitespace-nowrap', clase]}
     aria-hidden={alt === '' ? 'true' : undefined}
   >
     {marca.data.nombre}
@@ -35,7 +35,7 @@ const { marca, alto = 'max-h-12', ancho = 'max-w-full', clase = '', alt = marca.
 
 <style>
   .nombre-marca {
-    font-weight: 300;
-    text-transform: uppercase;
+    font-family: var(--font-titulos);
+    font-weight: 800;
   }
 </style>
