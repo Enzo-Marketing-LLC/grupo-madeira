@@ -128,9 +128,7 @@ const producto = {
           <h2 id="titulo-disenos" class="text-2xl sm:text-3xl">
             Diseños de {linea.data.nombre}
           </h2>
-          <p class="dato-tecnico text-suave">
-            {disenos.length} {disenos.length === 1 ? 'diseño' : 'diseños'} · toca uno para ampliarlo
-          </p>
+          <p class="dato-tecnico text-suave">Toca uno para ampliarlo</p>
         </div>
         {colores.length > 1 && (
           <p class="dato-tecnico mt-2 text-suave">{colores.map(([, n]) => n).join(' · ')}</p>

@@ -7,11 +7,13 @@ interface Props {
   marca: Marca;
   /** Altura máxima del logo (clase de Tailwind). */
   alto?: string;
+  /** Ancho máximo del logo (clase de Tailwind). */
+  ancho?: string;
   clase?: string;
   /** Texto alternativo: vacío cuando el nombre ya está escrito al lado. */
   alt?: string;
 }
-const { marca, alto = 'max-h-12', clase = '', alt = marca.data.nombre } = Astro.props;
+const { marca, alto = 'max-h-12', ancho = 'max-w-full', clase = '', alt = marca.data.nombre } = Astro.props;
 ---
 
 {marca.data.logo ? (
@@ -20,11 +22,11 @@ const { marca, alto = 'max-h-12', clase = '', alt = marca.data.nombre } = Astro.
     alt={alt}
     widths={[200, 400, 600]}
     sizes="(min-width: 640px) 18rem, 60vw"
-    class:list={['h-auto w-auto max-w-full object-contain', alto, clase]}
+    class:list={['h-auto w-auto object-contain', ancho, alto, clase]}
   />
 ) : (
   <span
-    class:list={['nombre-marca text-2xl font-light', clase]}
+    class:list={['nombre-marca text-2xl font-light whitespace-nowrap', clase]}
     aria-hidden={alt === '' ? 'true' : undefined}
   >
     {marca.data.nombre}

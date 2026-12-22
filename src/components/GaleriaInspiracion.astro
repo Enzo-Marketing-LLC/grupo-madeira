@@ -1,6 +1,6 @@
 ---
 // Galería de inspiración del inicio, como la de Cosentino:
-// pestañas por espacio, selector de vista (4, 2 o 1 columna), fila que se desliza hasta el borde
+// pestañas por espacio, fila (4 columnas en computadora, 2 en tableta, 1 en celular) que se desliza hasta el borde
 // y visor a pantalla completa con contador, zoom, flechas, pie de foto y tira de miniaturas.
 // Las fotos y su espacio se editan en el panel: Página de inicio → Galería de inspiración.
 import { Image, getImage } from 'astro:assets';
@@ -23,20 +23,10 @@ const grandes = await Promise.all(fotos.map((f) => getImage({ src: f.imagen, wid
 const miniaturas = await Promise.all(
   fotos.map((f) => getImage({ src: f.imagen, width: 160, height: 160, fit: 'cover', format: 'webp' })),
 );
-const vistas = [
-  { valor: '4', nombre: 'Cuatro columnas' },
-  { valor: '2', nombre: 'Dos columnas' },
-  { valor: '1', nombre: 'Una columna' },
-];
 ---
 
 {fotos.length > 0 && (
-  <section
-    class="galeria bg-fondo-alt py-20 lg:py-28"
-    aria-labelledby="titulo-galeria"
-    data-galeria
-    data-vista="4"
-  >
+  <section class="galeria bg-fondo-alt py-20 lg:py-28" aria-labelledby="titulo-galeria" data-galeria>
     <div class="contenedor">
       <h2 id="titulo-galeria" class="text-3xl sm:text-5xl">
         {titulo}
@@ -63,20 +53,6 @@ const vistas = [
               </li>
             ))}
           </ul>
-        </div>
-        <div class="hidden shrink-0 gap-3 sm:flex" role="group" aria-label="Vista de la galería">
-          {vistas.map((v) => (
-            <button
-              type="button"
-              class="vista"
-              data-vista-boton={v.valor}
-              aria-pressed={v.valor === '4' ? 'true' : 'false'}
-              aria-label={v.nombre}
-              title={v.nombre}
-            >
-              <span class={`icono-vista icono-vista-${v.valor}`} aria-hidden="true"></span>
-            </button>
-          ))}
         </div>
       </div>
     </div>
@@ -199,7 +175,6 @@ const vistas = [
     --hueco: 12px;
     --columnas: 1;
     --filas: 1;
-    --proporcion: 1 / 1;
   }
   @media (min-width: 64rem) {
     .galeria {
@@ -207,17 +182,14 @@ const vistas = [
     }
   }
   @media (min-width: 40rem) {
-    .galeria[data-vista='4'] {
-      --columnas: 4;
+    .galeria {
+      --columnas: 2;
       --filas: 2;
     }
-    .galeria[data-vista='2'] {
-      --columnas: 2;
-      --proporcion: 4 / 3;
-    }
-    .galeria[data-vista='1'] {
-      --columnas: 1;
-      --proporcion: 16 / 9;
+  }
+  @media (min-width: 64rem) {
+    .galeria {
+      --columnas: 4;
     }
   }
   .pista {
@@ -247,7 +219,7 @@ const vistas = [
     }
   }
   .rejilla li {
-    aspect-ratio: var(--proporcion);
+    aspect-ratio: 1;
     scroll-snap-align: start;
   }
   .rejilla li[hidden] {
@@ -271,36 +243,6 @@ const vistas = [
   }
   .pestanas {
     scrollbar-width: none;
-  }
-
-  .vista {
-    display: grid;
-    place-items: center;
-    width: 2rem;
-    height: 2.5rem;
-    border-bottom: 1px solid transparent;
-    color: var(--color-suave);
-  }
-  .vista:hover,
-  .vista[aria-pressed='true'] {
-    color: var(--color-tinta);
-  }
-  .vista[aria-pressed='true'] {
-    border-bottom-color: var(--color-tinta);
-  }
-  .icono-vista {
-    display: block;
-    width: 30px;
-    height: 30px;
-    border: 1px solid currentColor;
-  }
-  .icono-vista-4 {
-    background:
-      linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat,
-      linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat;
-  }
-  .icono-vista-2 {
-    background: linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat;
   }
 
   .flecha-galeria {
@@ -397,7 +339,6 @@ const vistas = [
     const pestanas = [...galeria.querySelectorAll<HTMLButtonElement>('[data-espacio]')].filter(
       (b) => b.tagName === 'BUTTON',
     );
-    const vistas = [...galeria.querySelectorAll<HTMLButtonElement>('[data-vista-boton]')];
     const pista = galeria.querySelector<HTMLElement>('[data-pista]')!;
     const progreso = galeria.querySelector<HTMLElement>('[data-progreso]');
     const flechas = [...galeria.querySelectorAll<HTMLButtonElement>('[data-mover]')];
@@ -428,14 +369,6 @@ const vistas = [
         const espacio = p.dataset.espacio;
         pestanas.forEach((b) => b.setAttribute('aria-pressed', String(b === p)));
         fotos.forEach((f) => (f.hidden = espacio !== 'todos' && f.dataset.espacio !== espacio));
-        pista.scrollLeft = 0;
-        actualizar();
-      }),
-    );
-    vistas.forEach((v) =>
-      v.addEventListener('click', () => {
-        galeria.dataset.vista = v.dataset.vistaBoton;
-        vistas.forEach((b) => b.setAttribute('aria-pressed', String(b === v)));
         pista.scrollLeft = 0;
         actualizar();
       }),

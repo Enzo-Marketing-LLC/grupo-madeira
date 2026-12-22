@@ -134,9 +134,14 @@ export default config({
         ),
         novedades: fields.array(
           fields.object({
-            linea: fields.relationship({ label: 'Línea', collection: 'lineas', validation: { isRequired: true } }),
+            linea: fields.relationship({
+              label: 'Línea',
+              collection: 'lineas',
+              validation: { isRequired: true },
+            }),
             titulo: texto('Título de la tarjeta', {
-              description: 'Opcional. Vacío = nombre de la línea. Ej. «Gizir Technomatt: alto brillo sin huellas».',
+              description:
+                'Opcional. Vacío = nombre de la línea. Ej. «Gizir Technomatt: alto brillo sin huellas».',
             }),
           }),
           {
@@ -388,6 +393,11 @@ export default config({
           validation: { pattern: { regex: /^(#[0-9a-fA-F]{6})?$/, message: 'Usa el formato #rrggbb' } },
         }),
         propia: fields.checkbox({ label: 'Marca propia de Grupo Madeira', defaultValue: false }),
+        orden: fields.integer({
+          label: 'Orden',
+          description: 'Mademel 1 y Madelam 2: van primero en todo el sitio. Las demás, 99 (alfabético).',
+          defaultValue: 99,
+        }),
         descripcion: texto('Descripción', { multiline: true }),
       },
     }),

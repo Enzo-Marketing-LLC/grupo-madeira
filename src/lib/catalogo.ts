@@ -1,6 +1,7 @@
 // Catálogo (decisión 0004): tipos → líneas → diseños, y marcas.
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { FAMILIAS_COLOR, ACABADOS } from './familias';
+import { urlCotizar } from './cotizar';
 
 export type Tipo = CollectionEntry<'tipos'>;
 export type Linea = CollectionEntry<'lineas'>;
@@ -17,11 +18,17 @@ export async function obtenerTipos() {
 }
 
 export async function obtenerMarcas() {
-  return (await getCollection('marcas')).sort((a, b) => a.data.nombre.localeCompare(b.data.nombre, 'es'));
+  return (await getCollection('marcas')).sort(porOrden);
 }
 
 export async function obtenerLineas(tipo?: string) {
-  return (await getCollection('lineas', (l) => !tipo || l.data.tipo.id === tipo)).sort(porOrden);
+  // Mademel y Madelam van primero en todo el sitio (pedido del 2026-12-22): manda el orden de la marca
+  // y después el de la línea.
+  const lugar = new Map((await getCollection('marcas')).map((m) => [m.id, m.data.orden]));
+  const deMarca = (l: Linea) => lugar.get(l.data.marca?.id ?? '') ?? 99;
+  return (await getCollection('lineas', (l) => !tipo || l.data.tipo.id === tipo)).sort(
+    (a, b) => deMarca(a) - deMarca(b) || porOrden(a, b),
+  );
 }
 
 export async function obtenerDisenos(filtro?: { linea?: string; lineas?: string[] }) {
@@ -54,6 +61,8 @@ export async function disenosParaExplorador(tipo: string) {
   const porId = new Map(lineas.map((l) => [l.id, l]));
   const marcas = new Map((await obtenerMarcas()).map((m) => [m.id, m.data.nombre]));
   const disenos = await obtenerDisenos({ lineas: lineas.map((l) => l.id) });
+  const lugar = new Map(lineas.map((l, i) => [l.id, i]));
+  disenos.sort((a, b) => lugar.get(a.data.linea.id)! - lugar.get(b.data.linea.id)! || porOrden(a, b));
   return disenos.map((d) => {
     const linea = porId.get(d.data.linea.id)!;
     const marca = linea.data.marca?.id ?? linea.id;
@@ -71,6 +80,21 @@ export async function disenosParaExplorador(tipo: string) {
 }
 
 export const urlMarca = (marca: string) => `/marcas/${marca}`;
+
+/**
+ * Marcas del submenú de Melaminas: cada una lleva a su línea de melamina. Mademel y Madelam (las que tienen
+ * `orden` propio) salen siempre; si no tienen melamina, llevan a su tienda.
+ */
+export async function marcasDelMenu() {
+  const melaminas = await obtenerLineas('melaminas');
+  const todas = await obtenerLineas();
+  return (await obtenerMarcas()).flatMap((marca) => {
+    const suya = (l: Linea) => l.data.marca?.id === marca.id;
+    const linea = melaminas.find(suya);
+    if (linea) return [{ marca, href: urlLinea(linea) }];
+    return marca.data.orden < 99 && todas.some(suya) ? [{ marca, href: urlMarca(marca.id) }] : [];
+  });
+}
 
 /**
  * Todo lo de una marca, agrupado por tipo en el orden del menú: sus líneas y los diseños de cada una.
@@ -93,6 +117,15 @@ export async function tiendaDeMarca(marca: string) {
     })
     .filter((g) => g.lineas.length > 0);
   return { lineas, disenos, porTipo };
+}
+
+/**
+ * A dónde lleva el logo de una marca: a su tienda o, si aún no tiene líneas publicadas, a cotizarla.
+ */
+export async function destinosDeMarcas() {
+  const conTienda = new Set((await obtenerLineas()).map((l) => l.data.marca?.id));
+  return (marca: Marca) =>
+    conTienda.has(marca.id) ? urlMarca(marca.id) : urlCotizar(`marca-${marca.id}`, marca.data.nombre);
 }
 
 /** ¿El texto blanco se lee sobre este color (contraste WCAG ≥ 4.5)? Si no, se usa el color de texto del sitio. */

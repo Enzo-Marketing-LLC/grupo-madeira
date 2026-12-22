@@ -1,28 +1,20 @@
 ---
 // Directorio de marcas (/marcas): el muro de logos del sitio anterior, ahora con entrada a la tienda de cada una.
-// La marca propia va primero. Solo aparecen marcas con líneas publicadas.
+// Mademel y Madelam van primero (campo `orden` de la marca). Las que aún no tienen líneas publicadas llevan a cotizar.
 import Base from '@/layouts/Base.astro';
 import Migas from '@/components/Migas.astro';
 import LogoMarca from '@/components/LogoMarca.astro';
-import { obtenerMarcas, tiendaDeMarca, urlMarca } from '@/lib/catalogo';
+import { obtenerMarcas, tiendaDeMarca, destinosDeMarcas } from '@/lib/catalogo';
 import { obtenerSitio } from '@/lib/sitio';
 
 const sitio = await obtenerSitio();
-const marcas = (
-  await Promise.all(
-    (await obtenerMarcas()).map(async (marca) => {
-      const { lineas, disenos, porTipo } = await tiendaDeMarca(marca.id);
-      return {
-        marca,
-        lineas: lineas.length,
-        disenos: disenos.length,
-        tipos: porTipo.map((g) => g.tipo.data.nombre),
-      };
-    }),
-  )
-)
-  .filter((m) => m.lineas > 0)
-  .sort((a, b) => Number(b.marca.data.propia) - Number(a.marca.data.propia));
+const marcas = await Promise.all(
+  (await obtenerMarcas()).map(async (marca) => ({
+    marca,
+    tipos: (await tiendaDeMarca(marca.id)).porTipo.map((g) => g.tipo.data.nombre),
+  })),
+);
+const destino = await destinosDeMarcas();
 ---
 
 <Base
@@ -38,11 +30,11 @@ const marcas = (
       </p>
     </header>
 
-    <ul class="mt-12 grid border-t border-l border-borde sm:grid-cols-2 lg:grid-cols-3">
-      {marcas.map(({ marca, lineas, disenos, tipos }) => (
-        <li class="border-r border-b border-borde">
+    <ul class="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      {marcas.map(({ marca, tipos }) => (
+        <li>
           <a
-            href={urlMarca(marca.id)}
+            href={destino(marca)}
             class="celda-marca group flex h-full flex-col bg-fondo-alt"
             style={`--color-celda: ${marca.data.color || 'var(--color-acento)'}`}
           >
@@ -55,8 +47,7 @@ const marcas = (
                 {marca.data.propia && <span class="dato-tecnico text-suave">Marca propia</span>}
               </span>
               <span class="dato-tecnico mt-1 block text-suave">
-                {tipos.join(' · ')} — {lineas} {lineas === 1 ? 'línea' : 'líneas'}
-                {disenos > 0 && `, ${disenos} diseños`}
+                {tipos.join(' · ') || 'Cotízala con nosotros'}
               </span>
             </span>
           </a>

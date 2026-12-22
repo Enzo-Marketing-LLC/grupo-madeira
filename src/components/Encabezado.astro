@@ -8,6 +8,8 @@ import Logo from './Logo.astro';
 import Icono from './Icono.astro';
 import IconoWhatsApp from './IconoWhatsApp.astro';
 import Buscador from './Buscador.astro';
+import LogoMarca from './LogoMarca.astro';
+import { marcasDelMenu } from '@/lib/catalogo';
 import { menuPrincipal } from '@/config/navegacion';
 import { type Sitio, formatoTelefono, enlaceWhatsApp } from '@/lib/sitio';
 
@@ -18,6 +20,9 @@ interface Props {
 const { sitio, sobreFoto = false } = Astro.props;
 const actual = Astro.url.pathname.replace(/\/$/, '') || '/';
 const activo = (href: string) => actual === href || actual.startsWith(`${href}/`);
+// Submenú de Melaminas (pedido del 2026-12-22): las marcas y «Todas», que lleva al buscador completo.
+const CON_SUBMENU = '/melaminas';
+const submenu = await marcasDelMenu();
 const whatsapp = enlaceWhatsApp(sitio.whatsapp, sitio.mensajeWhatsapp);
 ---
 
@@ -56,7 +61,7 @@ const whatsapp = enlaceWhatsApp(sitio.whatsapp, sitio.mensajeWhatsapp);
       <nav aria-label="Principal" class="hidden h-full min-w-0 flex-1 xl:block">
         <ul class="menu-fila flex h-full items-stretch justify-center">
           {menuPrincipal.map((item) => (
-            <li class="flex">
+            <li class="relative flex" data-con-submenu={item.href === CON_SUBMENU ? '' : undefined}>
               <a
                 href={item.href}
                 aria-current={activo(item.href) ? 'page' : undefined}
@@ -64,15 +69,62 @@ const whatsapp = enlaceWhatsApp(sitio.whatsapp, sitio.mensajeWhatsapp);
               >
                 {item.texto}
               </a>
+              {item.href === CON_SUBMENU && (
+                <>
+                  <button
+                    type="button"
+                    class="flecha-submenu enlace-menu flex"
+                    aria-label="Ver las marcas de melaminas"
+                    aria-expanded="false"
+                    aria-controls="submenu-melaminas"
+                    data-abrir-submenu
+                  >
+                    <svg
+                      viewBox="0 0 10 10"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.4"
+                      aria-hidden="true"
+                    >
+                      <path d="m1.5 3.5 3.5 3.5 3.5-3.5" />
+                    </svg>
+                  </button>
+                  <div id="submenu-melaminas" class="submenu">
+                    <ul>
+                      {submenu.map(({ marca, href }) => (
+                        <li>
+                          <a href={href}>
+                            <LogoMarca marca={marca} alto="max-h-9" ancho="max-w-36" />
+                            <span class="flecha" aria-hidden="true">
+                              →
+                            </span>
+                          </a>
+                        </li>
+                      ))}
+                      <li>
+                        <a href={item.href} class="todas">
+                          <span>
+                            <strong>Todas</strong>
+                            <small>Busca por marca y color</small>
+                          </span>
+                          <span class="flecha" aria-hidden="true">
+                            →
+                          </span>
+                        </a>
+                      </li>
+                    </ul>
+                  </div>
+                </>
+              )}
             </li>
           ))}
         </ul>
       </nav>
 
-      <div class="acciones flex shrink-0 items-center justify-end gap-3">
+      <div class="acciones flex shrink-0 items-center justify-end gap-2.5">
         <button
           type="button"
-          class="-mr-2 grid size-11 place-items-center xl:mr-0 xl:size-8"
+          class="boton-lupa -mr-2 grid size-11 place-items-center xl:mr-0 xl:size-10"
           aria-label="Buscar en el catálogo"
           data-abrir-buscador
         >
@@ -108,13 +160,36 @@ const whatsapp = enlaceWhatsApp(sitio.whatsapp, sitio.mensajeWhatsapp);
       <ul class="border-t border-white/20">
         {menuPrincipal.map((item) => (
           <li class="border-b border-white/20">
-            <a
-              href={item.href}
-              aria-current={activo(item.href) ? 'page' : undefined}
-              class="flex min-h-14 items-center text-2xl font-light aria-[current=page]:text-verde"
-            >
-              {item.texto}
-            </a>
+            {item.href === CON_SUBMENU ? (
+              <details class="marcas-movil">
+                <summary class="flex min-h-14 cursor-pointer items-center justify-between text-2xl font-light">
+                  {item.texto}
+                  <Icono nombre="chevron" clase="size-6" />
+                </summary>
+                <ul class="pb-3 pl-4">
+                  {submenu.map(({ marca, href }) => (
+                    <li>
+                      <a href={href} class="flex min-h-11 items-center text-lg">
+                        {marca.data.nombre}
+                      </a>
+                    </li>
+                  ))}
+                  <li>
+                    <a href={item.href} class="flex min-h-11 items-center text-lg font-medium">
+                      Todas las melaminas
+                    </a>
+                  </li>
+                </ul>
+              </details>
+            ) : (
+              <a
+                href={item.href}
+                aria-current={activo(item.href) ? 'page' : undefined}
+                class="flex min-h-14 items-center text-2xl font-light aria-[current=page]:text-verde"
+              >
+                {item.texto}
+              </a>
+            )}
           </li>
         ))}
       </ul>
@@ -192,16 +267,9 @@ const whatsapp = enlaceWhatsApp(sitio.whatsapp, sitio.mensajeWhatsapp);
       padding-bottom: calc((var(--fila) - var(--logo)) / 2 - var(--descenso));
       transition: padding-bottom 0.2s;
     }
-    /* Lupa y Cotizar en la misma línea que el menú y la base del logo (pedido de Luis Alan, 2026-12-21):
-       el texto de Cotizar se apoya en la misma base que el menú y la lupa queda centrada con el botón.
-       --ajuste-acciones = distancia de la base del texto de Cotizar al borde de abajo del botón, menos
-       el descenso del menú (12 px); medido en píxeles a 1280, 1440 y 1600 px, arriba y al bajar. */
+    /* Lupa y Cotizar centrados en la barra (pedido del 2026-12-22): antes se apoyaban en la base del menú. */
     .acciones {
-      --ajuste-acciones: 12px;
       align-self: stretch;
-      align-items: flex-end;
-      padding-bottom: calc((var(--fila) - var(--logo)) / 2 - var(--ajuste-acciones));
-      transition: padding-bottom 0.2s;
     }
   }
   @media (min-width: 96rem) {
@@ -211,10 +279,10 @@ const whatsapp = enlaceWhatsApp(sitio.whatsapp, sitio.mensajeWhatsapp);
   }
   /* Tamaño del menú según el ancho disponible (pedido de Luis Alan, 2026-12-21: «un poco más grande sin que se
      empalme»). Antes era 13 px fijo. Medido para que las 11 entradas quepan en una fila con aire:
-     1280 px → 13.5 px · 1366 → 14 · 1536 → 15 · 1920 → 16 (Cosentino usa 15–16 con menos entradas). */
+     1280 px → 13 px (13.5 hasta que se agregó la flecha de Melaminas) · 1366 → 14 · 1536 → 15 · 1920 → 16 (Cosentino usa 15–16 con menos entradas). */
   .menu-fila {
-    --tam-menu: 13.5px;
-    gap: 12px;
+    --tam-menu: 13px;
+    gap: 11px;
   }
   .enlace-menu {
     /* Cuánto baja el texto para que la base de las letras (no su caja) coincida con la base de «Madeira»
@@ -226,7 +294,7 @@ const whatsapp = enlaceWhatsApp(sitio.whatsapp, sitio.mensajeWhatsapp);
   @media (min-width: 85.375rem) {
     .menu-fila {
       --tam-menu: 14px;
-      gap: 16px;
+      gap: 15px;
     }
   }
   @media (min-width: 90rem) {
@@ -250,37 +318,131 @@ const whatsapp = enlaceWhatsApp(sitio.whatsapp, sitio.mensajeWhatsapp);
   .enlace-menu[aria-current='page'] {
     border-bottom-color: var(--color-acento);
   }
-  /* Cotizar como el «Dónde comprar» de Cosentino (pedido de Luis Alan, 2026-12-21, medido en su sitio):
-     pastilla de 32 px, 18 px a los lados, 13 px peso normal, sin borde. Gris claro con texto oscuro en la
-     barra sólida; blanco translúcido con texto blanco sobre la foto de la portada. */
+  /* Cotizar y la lupa con color para que no se pierdan (pedido del 2026-12-22): marino sobre la barra clara y
+     blanco sobre la foto de la portada. Se conserva la pastilla, única excepción a las esquinas rectas. */
   .boton-encabezado {
     align-items: center;
     justify-content: center;
-    height: 2rem;
-    padding-inline: 18px;
+    height: 2.5rem;
+    padding-inline: 20px;
     border-radius: 999px;
-    background: var(--color-gris-boton);
-    color: var(--color-tinta);
-    font-size: 13px;
-    font-weight: 400;
+    background: var(--color-marca);
+    color: white;
+    font-size: 14px;
+    font-weight: 500;
     white-space: nowrap;
     transition:
       background-color 0.2s,
       color 0.2s;
   }
   .boton-encabezado:hover {
-    background: var(--color-borde);
+    background: var(--color-tinta);
   }
-  /* Sobre la foto: vidrio esmerilado como Cosentino, pero oscureciendo lo que queda detrás para que el
-     texto blanco tenga contraste ≥ 4.5 aun sobre las fotos claras de la portada. */
   .encabezado[data-estado='transparente'] .boton-encabezado {
-    background: rgb(255 255 255 / 0.12);
-    -webkit-backdrop-filter: blur(12px) brightness(0.5);
-    backdrop-filter: blur(12px) brightness(0.5);
-    color: white;
+    background: white;
+    color: var(--color-marca);
   }
   .encabezado[data-estado='transparente'] .boton-encabezado:hover {
-    background: rgb(255 255 255 / 0.28);
+    background: var(--color-fondo);
+  }
+  @media (min-width: 80rem) {
+    .boton-lupa {
+      border: 1px solid currentColor;
+      border-radius: 999px;
+      transition:
+        background-color 0.2s,
+        color 0.2s;
+    }
+    .encabezado[data-estado='solido'] .boton-lupa:hover {
+      background: var(--color-marca);
+      color: white;
+    }
+    .encabezado[data-estado='transparente'] .boton-lupa {
+      background: rgb(255 255 255 / 0.12);
+      -webkit-backdrop-filter: blur(12px) brightness(0.5);
+      backdrop-filter: blur(12px) brightness(0.5);
+    }
+  }
+  /* Submenú de Melaminas: se abre al pasar el cursor, con la flecha o con el teclado. */
+  .flecha-submenu {
+    padding-left: 4px;
+    cursor: pointer;
+  }
+  .flecha-submenu svg {
+    width: 10px;
+    height: var(--tam-menu);
+  }
+  .submenu {
+    position: absolute;
+    top: 100%;
+    left: -1.25rem;
+    width: 17rem;
+    visibility: hidden;
+    opacity: 0;
+    background: var(--color-fondo-alt);
+    border: 1px solid var(--color-borde);
+    color: var(--color-tinta);
+    transition:
+      opacity 0.15s,
+      visibility 0.15s;
+  }
+  [data-con-submenu]:hover .submenu,
+  [data-con-submenu].abierto .submenu {
+    visibility: visible;
+    opacity: 1;
+  }
+  [data-con-submenu].cerrado .submenu {
+    visibility: hidden;
+    opacity: 0;
+  }
+  .submenu li + li {
+    border-top: 1px solid var(--color-borde);
+  }
+  .submenu a {
+    display: flex;
+    min-height: 3.75rem;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 1.25rem;
+  }
+  .submenu a:hover {
+    background: var(--color-fondo);
+  }
+  .submenu .flecha {
+    color: var(--color-marca);
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+  .submenu a:hover .flecha,
+  .submenu a:focus-visible .flecha,
+  .submenu .todas .flecha {
+    opacity: 1;
+  }
+  .submenu .todas {
+    background: var(--color-marca-claro);
+    color: var(--color-marca);
+  }
+  .submenu strong {
+    display: block;
+    font-weight: 500;
+  }
+  .submenu small {
+    display: block;
+    font-size: 13px;
+    color: var(--color-suave);
+  }
+  .marcas-movil summary {
+    list-style: none;
+  }
+  .marcas-movil summary::-webkit-details-marker {
+    display: none;
+  }
+  .marcas-movil summary :global(svg) {
+    transform: rotate(90deg);
+    transition: transform 0.2s;
+  }
+  .marcas-movil[open] summary :global(svg) {
+    transform: rotate(-90deg);
   }
 </style>
 
@@ -295,6 +457,28 @@ const whatsapp = enlaceWhatsApp(sitio.whatsapp, sitio.mensajeWhatsapp);
   };
   alBajar();
   window.addEventListener('scroll', alBajar, { passive: true });
+
+  // Submenú de Melaminas: la flecha lo abre y lo cierra (teclado y pantallas táctiles); Esc y salir lo cierran.
+  const conSubmenu = document.querySelector<HTMLElement>('[data-con-submenu]');
+  const flecha = conSubmenu?.querySelector<HTMLButtonElement>('[data-abrir-submenu]');
+  const abrirSubmenu = (si: boolean) => {
+    conSubmenu?.classList.toggle('abierto', si);
+    flecha?.setAttribute('aria-expanded', String(si));
+  };
+  flecha?.addEventListener('click', () => {
+    conSubmenu?.classList.remove('cerrado');
+    abrirSubmenu(flecha.getAttribute('aria-expanded') !== 'true');
+  });
+  conSubmenu?.addEventListener('focusout', (e) => {
+    if (!conSubmenu.contains(e.relatedTarget as Node | null)) abrirSubmenu(false);
+  });
+  conSubmenu?.addEventListener('mouseleave', () => conSubmenu.classList.remove('cerrado'));
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !conSubmenu) return;
+    if (conSubmenu.querySelector('.submenu')?.contains(document.activeElement)) flecha?.focus();
+    abrirSubmenu(false);
+    if (conSubmenu.matches(':hover')) conSubmenu.classList.add('cerrado');
+  });
 
   const panel = document.getElementById('panel-menu') as HTMLDialogElement | null;
   const botonMenu = document.querySelector<HTMLButtonElement>('[data-abrir-menu]');

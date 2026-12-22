@@ -1,7 +1,7 @@
 ---
 nombre: "Gizir Technomatt"
-tipo: mdf
-grupo: "Alto brillo y supermate"
+tipo: mas-productos
+grupo: "Alto brillo y mate"
 marca: rehau
 resumen: "Technomatt es la solución de superficie antihuellas, anti manchas y antihumedad de nueva generación de Gizir."
 imagen: ../../assets/imagenes/lineas/gizir-technomatt/imagen.jpg

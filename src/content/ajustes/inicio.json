@@ -45,6 +45,14 @@
   ],
   "novedades": [
     {
+      "linea": "mademel",
+      "titulo": ""
+    },
+    {
+      "linea": "madelam-uv",
+      "titulo": ""
+    },
+    {
       "linea": "gizir-technomatt",
       "titulo": ""
     },
@@ -58,10 +66,6 @@
     },
     {
       "linea": "make-mirror",
-      "titulo": ""
-    },
-    {
-      "linea": "mademel",
       "titulo": ""
     }
   ],

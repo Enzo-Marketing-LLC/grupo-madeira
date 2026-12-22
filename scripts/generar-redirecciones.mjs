@@ -17,29 +17,29 @@ const CATEGORIAS = {
   '/categoria-producto/arauco/': '/melaminas/arauco',
   '/categoria-producto/complementos/': '/herrajes-y-complementos',
   '/categoria-producto/tableros/kronospan/': '/melaminas/kronospan',
-  '/categoria-producto/madelam/': '/mdf',
+  '/categoria-producto/madelam/': '/marcas/madelam',
   '/categoria-producto/tableros/mademel/': '/melaminas/mademel',
   '/categoria-producto/tableros/mdf/': '/mdf',
-  '/categoria-producto/tableros/mdf-grabado/': '/mdf/mdf-grabado',
+  '/categoria-producto/tableros/mdf-grabado/': '/mas-productos/mdf-grabado',
   '/categoria-producto/tableros/melamina/': '/melaminas',
-  '/categoria-producto/tableros/osb/': '/mdf/osb',
-  '/categoria-producto/tableros/panel-ranurado/': '/mdf/panel-ranurado',
-  '/categoria-producto/rehau-2/': '/mdf',
+  '/categoria-producto/tableros/osb/': '/mas-productos/osb',
+  '/categoria-producto/tableros/panel-ranurado/': '/mas-productos/panel-ranurado',
+  '/categoria-producto/rehau-2/': '/marcas/rehau',
   '/categoria-producto/revestimiento-de-muros/': '/piedras-y-cuarzo',
   '/categoria-producto/swiss-krono/': '/melaminas/swiss-krono',
   '/categoria-producto/tableros/': '/mdf',
-  '/categoria-producto/tableros/tableros-alto-brillo-y-mate/': '/mdf',
-  '/categoria-producto/tableros/tableros-enchapados/': '/mdf',
+  '/categoria-producto/tableros/tableros-alto-brillo-y-mate/': '/mas-productos',
+  '/categoria-producto/tableros/tableros-enchapados/': '/mas-productos',
   '/categoria-producto/tableros/triplay/': '/triplay',
   '/categoria-producto/vesto/': '/melaminas/vesto',
   // Páginas sueltas del sitio anterior que apuntan al catálogo
   '/tienda/': '/melaminas',
   '/catalogo/': '/melaminas',
   '/proximamente-catalogo/': '/melaminas',
-  '/tableros-enchapados/': '/mdf',
-  '/tableros-enchapados-2/': '/mdf',
-  '/tableros-enchapados-naturales/': '/mdf',
-  '/tableros-enchapados-preacabados/': '/mdf',
+  '/tableros-enchapados/': '/mas-productos',
+  '/tableros-enchapados-2/': '/mas-productos',
+  '/tableros-enchapados-naturales/': '/mas-productos',
+  '/tableros-enchapados-preacabados/': '/mas-productos',
   '/complementos/': '/herrajes-y-complementos',
   '/blum-2/': '/herrajes-y-complementos/blum',
   '/sistemas-de-guias/': '/herrajes-y-complementos/blum',
@@ -57,6 +57,7 @@ const CATEGORIAS = {
 const existeLinea = (id) => existsSync(path.join(raiz, 'src/content/lineas', `${id}.md`));
 const destino = (url) => {
   const [, tipo, linea] = url.split('/');
+  if (tipo === 'marcas') return url;
   return linea && !existeLinea(linea) ? `/${tipo}` : url;
 };
 const productos = JSON.parse(

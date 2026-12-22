@@ -3,6 +3,8 @@
 // de muestrario en letra condensada, separada por una línea de 1 px. Es la única forma de tarjeta del sitio.
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
+import LogoMarca from './LogoMarca.astro';
+import type { Marca } from '@/lib/catalogo';
 
 interface Props {
   id?: string;
@@ -19,6 +21,8 @@ interface Props {
   resumen?: string;
   /** Texto del enlace al pie (ej. "Ver línea"). */
   accion?: string;
+  /** Marca de la línea: su logo va junto al nombre, o en su lugar si la línea se llama como la marca. */
+  marca?: Marca;
   sizes?: string;
   carga?: 'lazy' | 'eager';
   /** Atributos data-* para filtros y ampliación. */
@@ -39,7 +43,10 @@ const {
   titulo: Titulo = 'h3',
   resumen,
   accion,
+  marca,
 } = Astro.props;
+const conLogo = Boolean(marca?.data.logo);
+const logoEsNombre = conLogo && marca?.data.nombre === nombre;
 const proporcion = { cuadrada: 'aspect-square', vertical: 'aspect-[3/4]', horizontal: 'aspect-[4/3]' }[forma];
 const Contenedor = href ? 'a' : boton ? 'button' : 'div';
 const aData = (o: Record<string, string>) =>
@@ -69,7 +76,16 @@ const TituloFinal = boton ? 'span' : Titulo;
       )}
     </span>
     <span class="mt-2 block border-t border-borde pt-2">
-      <TituloFinal class="block leading-tight font-medium group-hover:underline">{nombre}</TituloFinal>
+      {logoEsNombre ? (
+        <TituloFinal class="flex h-14 items-center">
+          <LogoMarca marca={marca!} alto="max-h-11" ancho="max-w-40" />
+        </TituloFinal>
+      ) : (
+        <span class:list={[conLogo && 'flex h-14 items-center justify-between gap-4']}>
+          <TituloFinal class="block leading-tight font-medium group-hover:underline">{nombre}</TituloFinal>
+          {conLogo && <LogoMarca marca={marca!} alto="max-h-9" ancho="max-w-24" alt="" />}
+        </span>
+      )}
       {detalle && <span class="dato-tecnico mt-0.5 block text-suave">{detalle}</span>}
       {resumen && <span class="mt-2 line-clamp-3 block text-suave">{resumen}</span>}
       {accion && (

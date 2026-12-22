@@ -71,9 +71,7 @@ const tiposTexto = porTipo.map((g) => g.tipo.data.nombre);
 const whatsapp = enlaceWhatsApp(sitio.whatsapp, `Hola, me interesa cotizar productos ${nombre}.`);
 const descripcion =
   marca.data.descripcion ||
-  `${nombre} en ${sitio.nombre}: ${tiposTexto.join(', ').toLowerCase()}. ${lineas.length} ${
-    lineas.length === 1 ? 'línea' : 'líneas'
-  }${disenos.length ? ` y ${disenos.length} diseños` : ''}. Cotiza en Torreón, Gómez Palacio y Durango.`;
+  `${nombre} en ${sitio.nombre}: ${tiposTexto.join(', ')}. Cotiza en Torreón, Gómez Palacio y Durango.`;
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -103,10 +101,7 @@ const jsonLd = {
           </p>
           <h1 class="titulo-tienda mt-1 text-5xl sm:text-6xl">{nombre}</h1>
           {marca.data.descripcion && <p class="mt-5 max-w-[60ch] text-lg">{marca.data.descripcion}</p>}
-          <p class="dato-tecnico mt-6 text-base">
-            {tiposTexto.join(' · ')} — {lineas.length} {lineas.length === 1 ? 'línea' : 'líneas'}
-            {disenos.length > 0 && `, ${disenos.length} diseños`}
-          </p>
+          <p class="dato-tecnico mt-6 text-base">{tiposTexto.join(' · ')}</p>
           <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 lg:mt-auto lg:pt-8">
             <a href={urlCotizar(`marca-${marca.id}`, nombre)} class="boton-tienda">
               Cotizar {nombre}
@@ -168,9 +163,6 @@ const jsonLd = {
                 class="pestana-tienda texto-menu inline-flex min-h-14 items-center whitespace-nowrap"
               >
                 {g.tipo.data.nombre}
-                <span class="dato-tecnico ml-2 text-suave normal-case">
-                  {g.disenos.length || g.lineas.length}
-                </span>
               </a>
             </li>
           ))}
@@ -232,7 +224,7 @@ const jsonLd = {
     />
 
     {otras.length > 0 && (
-      <section class="bg-fondo-alt py-14" aria-labelledby="titulo-otras">
+      <section class="py-14" aria-labelledby="titulo-otras">
         <div class="contenedor">
           <div class="flex flex-wrap items-baseline justify-between gap-4">
             <h2 id="titulo-otras" class="text-2xl">
@@ -242,9 +234,9 @@ const jsonLd = {
               Todas las marcas <span aria-hidden="true">→</span>
             </a>
           </div>
-          <ul class="mt-6 grid grid-cols-2 border-t border-l border-borde sm:grid-cols-3 lg:grid-cols-6">
+          <ul class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
             {otras.map((m) => (
-              <li class="border-r border-b border-borde">
+              <li>
                 <a
                   href={urlMarca(m.id)}
                   class="logo-celda flex h-28 items-center justify-center bg-fondo-alt px-6"
