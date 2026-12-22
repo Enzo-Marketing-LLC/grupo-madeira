@@ -6,9 +6,11 @@
 
 /* Helvetica es de pago y Windows y Android no la traen. TeX Gyre Heros es su equivalente libre (mismas formas y
    medidas; licencia GUST, junto al archivo): así todos los visitantes ven lo mismo. Helvetica no tiene un 800
-   propio: el navegador usa la negrita, y por eso este archivo cubre de 700 a 900. */
+   propio: el navegador usa la negrita, y por eso este archivo cubre de 700 a 900.
+   Para usar la Helvetica comprada basta con cambiar el `src`. Antes: confirmar que la licencia cubre uso web y no
+   subir el archivo mientras el repositorio sea público (docs/pendientes-cliente.md). */
 @font-face {
-  font-family: 'TeX Gyre Heros';
+  font-family: 'Titulos de marca';
   src: url('../assets/fuentes/texgyreheros-bold.woff2') format('woff2');
   font-weight: 700 900;
   font-style: normal;
@@ -31,7 +33,7 @@
   --color-verde: #3bbd00; /* verde del logo, SOLO detalles: íconos, rayitas y estado activo. Sobre blanco 2.48: nunca texto */
 
   --font-sans: 'Lato', ui-sans-serif, system-ui, sans-serif;
-  --font-titulos: 'TeX Gyre Heros', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-titulos: 'Titulos de marca', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --font-weight-medium: 700; /* Lato no tiene 500: el énfasis (font-medium) va en 700 */
 
   /* Esquinas rectas y cero sombras en todo el sitio (decisión 0002). */

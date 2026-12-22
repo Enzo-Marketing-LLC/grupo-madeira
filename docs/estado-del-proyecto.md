@@ -153,7 +153,7 @@ Detalle y medidas en `0002-direccion-visual.md`. Resumen:
 
 | PR | Fecha | Qué cambió |
 |---|---|---|
-| (rama `claude/project-thread-3rxq7l`) | 2026-12-22 | Tipografías de marca (Helvetica 800 y Lato 400) y verde `#3BBD00` en detalles |
+| (rama `claude/project-thread-3rxq7l`) | 2026-12-22 | Tipografías de marca (Helvetica 800 y Lato 400) y verde `#3BBD00` en detalles; favicon con el isotipo |
 | #42 | 2026-12-22 | Menú centrado a la altura de la lupa y Cotizar; Aglomerado con sus 2 productos (Duraplay y Arauco) |
 | #41 | 2026-12-22 | 11 cambios de Josué: Cotizar y lupa con color, submenú de marcas en Melaminas, Mademel y Madelam primero, todas las marcas con logo, MDF con sus 4 productos, banda Cotizar clara, pie compacto, sin conteos |
 | #40 | 2026-12-22 | Este documento de contexto para el equipo; «Closes #N» en `CLAUDE.md` y en la plantilla de PR |
