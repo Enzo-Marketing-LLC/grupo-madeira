@@ -1,6 +1,6 @@
 ## Qué cambia
 
-<!-- Resumen en 1-3 líneas. Enlaza el issue: "Cierra #123" -->
+<!-- Resumen en 1-3 líneas. Enlaza el issue: "Closes #123" (en inglés; «Cierra» no cierra el issue) -->
 
 ## Cómo probarlo
 
