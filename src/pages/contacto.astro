@@ -42,7 +42,7 @@ const telefonoPrincipal = sitio.telefono || sitio.sucursales[0]?.telefonos[0] ||
               data-evento="whatsapp"
               class="group flex min-h-16 items-center gap-4"
             >
-              <IconoWhatsApp clase="size-6 text-marca" />
+              <IconoWhatsApp clase="size-6 text-verde" />
               <span class="font-medium group-hover:underline">Escríbenos por WhatsApp</span>
             </a>
           </li>
@@ -54,7 +54,7 @@ const telefonoPrincipal = sitio.telefono || sitio.sucursales[0]?.telefonos[0] ||
 
               class="group flex min-h-16 items-center gap-4"
             >
-              <Icono nombre="telefono" clase="size-6 text-marca" />
+              <Icono nombre="telefono" clase="size-6 text-verde" />
               <span>
                 <span class="block font-medium group-hover:underline">Llámanos</span>
                 <span class="dato-tecnico block text-base text-suave">
@@ -67,7 +67,7 @@ const telefonoPrincipal = sitio.telefono || sitio.sucursales[0]?.telefonos[0] ||
         {sitio.email && (
           <li class="border-b border-borde">
             <a href={`mailto:${sitio.email}`} class="group flex min-h-16 items-center gap-4">
-              <Icono nombre="correo" clase="size-6 text-marca" />
+              <Icono nombre="correo" clase="size-6 text-verde" />
               <span>
                 <span class="block font-medium group-hover:underline">Escríbenos un correo</span>
                 <span class="block text-suave">{sitio.email}</span>
@@ -77,7 +77,7 @@ const telefonoPrincipal = sitio.telefono || sitio.sucursales[0]?.telefonos[0] ||
         )}
         <li class="border-b border-borde">
           <a href="#sucursales" class="group flex min-h-16 items-center gap-4">
-            <Icono nombre="ubicacion" clase="size-6 text-marca" />
+            <Icono nombre="ubicacion" clase="size-6 text-verde" />
             <span class="font-medium group-hover:underline">
               Visítanos en una de nuestras {sitio.sucursales.length} sucursales
             </span>
@@ -104,14 +104,14 @@ const telefonoPrincipal = sitio.telefono || sitio.sucursales[0]?.telefonos[0] ||
           <li class="flex flex-col border-t-[3px] border-marca pt-6">
             <h3 class="text-xl">{s.nombre}</h3>
             <p class="mt-3 flex gap-3 text-suave">
-              <Icono nombre="ubicacion" clase="mt-0.5 size-5 shrink-0" />
+              <Icono nombre="ubicacion" clase="mt-0.5 size-5 shrink-0 text-verde" />
               <span>{s.direccion}</span>
             </p>
             {s.telefonos.length > 0 && (
               <ul class="mt-4 space-y-1">
                 {s.telefonos.map((t) => (
                   <li class="flex items-center gap-3">
-                    <Icono nombre="telefono" clase="size-5 shrink-0 text-suave" />
+                    <Icono nombre="telefono" clase="size-5 shrink-0 text-verde" />
                     <a
                       href={`tel:+52${t}`}
 
@@ -125,7 +125,7 @@ const telefonoPrincipal = sitio.telefono || sitio.sucursales[0]?.telefonos[0] ||
             )}
             {s.correo && (
               <p class="mt-1 flex items-center gap-3">
-                <Icono nombre="correo" clase="size-5 shrink-0 text-suave" />
+                <Icono nombre="correo" clase="size-5 shrink-0 text-verde" />
                 <a
                   href={`mailto:${s.correo}`}
 

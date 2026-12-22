@@ -40,7 +40,7 @@
 - **Tono:** cercano y profesional, de "tú", con lenguaje técnico del oficio (espesores, sustratos, formatos).
 - **Palabras que sí / que no:** [POR CONFIRMAR]
 - **Logo y manual de marca:** solo tenemos el PNG del sitio actual (`docs/marca/logo-sitio-anterior.png`). Falta el vector y el manual.
-- **Colores del sitio actual** (tema de Elementor, no confirmados como paleta oficial): azul marino `#00325F`, azul `#00A2E3`, verde `#3BBD00` (el del logo y los acentos), gris `#54595F`. Tipografía actual: Roboto / Roboto Slab.
+- **Colores del sitio actual** (tema de Elementor, no confirmados como paleta oficial): azul marino `#00325F`, azul `#00A2E3`, verde `#3BBD00` (el del logo y los acentos), gris `#54595F`. Tipografías de marca (Josué, 2026-12-22): Helvetica 800 en títulos y Lato 400 en textos.
 - **Fotos disponibles:** fotos aéreas de la matriz y el centro de distribución, fotos de producto y ambientes, muestras de cada diseño (en el sitio actual). [POR CONFIRMAR derechos de uso de las fotos de fabricantes y de los "renders" de Brucco.]
 
 ## Referencias visuales

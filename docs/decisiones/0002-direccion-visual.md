@@ -46,6 +46,12 @@ Una sola familia con eje de ancho: **Archivo** (variable, autoalojada con `@font
 
 > **Ajuste del 2026-12-21 (Luis Alan): tipografía como Cosentino.** Lo de arriba queda como historial. Cosentino usa **Diagramm** (fuente de pago); se compararon 5 fuentes libres con su misma composición y Luis Alan eligió **Hanken Grotesk** (variable, peso 100 a 900, OFL, `@fontsource-variable/hanken-grotesk`), la más parecida. Reemplaza a Archivo, que sale del proyecto. Como en Cosentino, la elegancia viene del **peso delgado**, no del ancho: `h1` y `h2` en **mayúsculas, peso 300**, sin espaciado extra; `h3` y `h4` en frase normal, peso 400; textos en peso normal; botones y énfasis en peso 500 (nada en 600 o más, salvo el aviso de cookies, que no se toca sin consultar). Sin eje de ancho: los datos técnicos (`.dato-tecnico`) pasan a 13 px normal con números tabulares. El menú a 13 px sigue cabiendo en una fila desde 1280 px con 14 px entre entradas (28 px desde 1440 px), y se volvió a medir la alineación del texto con la base del logo (`--descenso: 4px`).
 
+> **Ajuste del 2026-12-22 (Josué, a pedido de su jefe): tipografías y verde de marca.** Reemplaza a Hanken Grotesk y a las mayúsculas delgadas.
+>
+> - **Títulos: Helvetica 800**, en marino y frase normal, como en el sitio anterior. Helvetica es de pago y Windows y Android no la traen (el sitio anterior no la carga: ahí cae a Verdana o Arial, según el equipo). Se sirve **TeX Gyre Heros Bold**, su equivalente libre (licencia GUST, `src/assets/fuentes/`). Helvetica no tiene un corte 800: se usa la negrita, igual que en el sitio anterior.
+> - **Textos: Lato 400** (`@fontsource/lato`, OFL). Lato 700 solo en botones y énfasis.
+> - **Verde `#3BBD00` en detalles**: línea bajo el título de cada página, menú activo, íconos de contacto y redes, rayitas del pie y barras de avance. Contraste 2.48 sobre blanco: nunca en texto sobre fondo claro. El azul `#00A2E3` queda para el foco y las marcas sin color.
+
 ### Paleta
 
 [POR CONFIRMAR con el cliente que estos son sus colores oficiales; hoy salen del tema del sitio anterior.]
@@ -58,7 +64,7 @@ Una sola familia con eje de ancho: **Archivo** (variable, autoalojada con `@font
 | `fondo` | `#F4F2EE` hueso | Fondo general (cálido, como pide la propuesta de ENZO) | — |
 | `fondo-alt` | `#FFFFFF` | Bandas de catálogo (las muestras se ven fieles sobre blanco) | — |
 | `acento` | `#00A2E3` azul | **Solo decoración** (línea activa del menú, línea de cota, foco) | 2.89 sobre blanco: **nunca texto pequeño** |
-| `verde` | `#3BBD00` verde del logo | Solo en el logo y, sobre marino, el estado activo (5.22) | 2.48 sobre blanco: nunca texto sobre claro |
+| `verde` | `#3BBD00` verde del logo | Logo y detalles: íconos, rayitas y estado activo (5.22 sobre marino; ver ajuste del 2026-12-22) | 2.48 sobre blanco: nunca texto sobre claro |
 | `borde` | `#D9D5CC` | Líneas de 1 px | — |
 
 - El color lo ponen **las muestras y las fotos**. La interfaz se queda en hueso, blanco, marino y casi negro.
