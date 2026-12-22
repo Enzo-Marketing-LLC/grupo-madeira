@@ -128,6 +128,7 @@ En este orden; cada sección con una estructura distinta a la anterior:
 
 > **Ajuste del 2026-12-22 (Josué, 11 cambios al rediseño).** Donde contradiga lo anterior, manda esto:
 > - **Encabezado:** Cotizar y la lupa van **centrados en la barra** (ya no en la base del menú) y con color: Cotizar marino con texto blanco (blanco con texto marino sobre la foto), 40 px de alto; la lupa, en un círculo con borde.
+> - **Menú en el mismo eje** (segundo ajuste del día): el texto de las 11 entradas también va centrado en la barra, a la altura de la lupa y Cotizar. Ya no se alinea con la base del logo.
 > - **Submenú solo en Melaminas:** lista de marcas con su logo y «Todas», que lleva al buscador completo. Es la única excepción a «sin desplegables». Se abre con el cursor, con la flecha o con el teclado; en celular se despliega dentro del panel. Por la flecha, el menú mide 13 px de 1280 a 1365 px.
 > - **Mademel y Madelam primero en todo**, con el campo `orden` de la marca (1 y 2; las demás 99, alfabético).
 > - **Logos en las muestras de línea:** el logo sustituye al nombre si la línea se llama como la marca; si no, va a la derecha del nombre.

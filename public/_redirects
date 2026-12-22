@@ -15,8 +15,8 @@
 # --- Catálogo del sitio anterior (generado por scripts/generar-redirecciones.mjs) ---
 /producto/aglomerado-arauco/  /aglomerado/aglomerado-arauco  301
 /producto/aglomerado-arauco  /aglomerado/aglomerado-arauco  301
-/producto/aglomerado-duraplay/  /aglomerado  301
-/producto/aglomerado-duraplay  /aglomerado  301
+/producto/aglomerado-duraplay/  /aglomerado/aglomerado-duraplay  301
+/producto/aglomerado-duraplay  /aglomerado/aglomerado-duraplay  301
 /producto/arauco/  /melaminas/arauco  301
 /producto/arauco  /melaminas/arauco  301
 /producto/blum/  /herrajes-y-complementos/blum  301

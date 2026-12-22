@@ -76,7 +76,7 @@ const intro =
   (esExplorador
     ? 'Busca por marca o por color y abre cada diseño para verlo en grande. Si no lo encuentras, pregúntanos: tenemos más de lo que está publicado.'
     : lineas.length > 0
-      ? 'Elige una línea para ver sus medidas, espesores y diseños. Si no encuentras lo que buscas, pregúntanos.'
+      ? `Elige una línea para ver sus medidas${disenos.length > 0 ? ', espesores y diseños' : ' y espesores'}. Si no encuentras lo que buscas, pregúntanos.`
       : 'Estamos preparando esta sección del catálogo. Mientras tanto, pregúntanos por lo que buscas y te decimos si lo tenemos en existencia.');
 // Si casi todos los grupos tienen una sola línea, se muestran juntas en una cuadrícula
 // con el grupo en el renglón técnico (evita una columna larga de títulos con una tarjeta cada uno).

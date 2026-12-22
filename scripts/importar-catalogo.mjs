@@ -38,6 +38,7 @@ const PRUEBA = new Set([
   'make-mirror',
   'mdf-nogal',
   'panel-ranurado',
+  'aglomerado-duraplay',
   'aglomerado-arauco',
   'okume',
   'cimbra',
