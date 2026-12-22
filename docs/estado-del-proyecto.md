@@ -152,6 +152,7 @@ Detalle y medidas en `0002-direccion-visual.md`. Resumen:
 
 | PR | Fecha | Qué cambió |
 |---|---|---|
+| #40 | 2026-12-22 | Este documento de contexto para el equipo; «Closes #N» en `CLAUDE.md` y en la plantilla de PR |
 | #38 | 2026-12-21 | Menú del encabezado un poco más grande según el ancho, con la misma alineación |
 | #36 | 2026-12-21 | Cuerpo a casi todo el ancho (margen 20/38 px); «Lo más nuevo» en el inicio |
 | #33 | 2026-12-21 | Encabezado compacto de 76 px, Cotizar en pastilla, lupa alineada, Hanken Grotesk, galería de inspiración, Servicios en una sola página |
